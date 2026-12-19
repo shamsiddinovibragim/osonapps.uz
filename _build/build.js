@@ -41,26 +41,37 @@ ${alt}
 <body>`;
 }
 
-function header(l, page, sections) {
-  const t = T[l];
-  const links = sections
-    ? sections.map(([id, k]) => `<a href="#${id}">${esc(t.nav[k])}</a>`).join("")
-    : `<a href="${pre(l)}/cad/">OsonCAD</a><a href="${pre(l)}/pdf/">OsonPDF</a>`;
+// Umumiy yuqori panel (qorong'i). Mahsulot sahifasida ostida yopishqoq ichki menyu (subnav) bo'ladi.
+function header(l, page, sticky = true) {
   const langs = LANGS.map(x => `<a href="${pre(x)}/${page}" data-lang="${x}"${x === l ? ' class="on" aria-current="true"' : ""}>${x.toUpperCase()}</a>`).join("");
-  return `<header class="top"><div class="wrap">
+  const on = p => (page === p ? ' class="on"' : "");
+  return `<header class="top${sticky ? " sticky" : ""}"><div class="wrap">
 <a class="brand" href="${pre(l)}/">${LOGO}<b>oson</b><i>apps</i></a>
-<nav class="menu" id="menu">${links}</nav>
+<nav class="menu" id="menu"><a href="${pre(l)}/cad/"${on("cad/")}>OsonCAD</a><a href="${pre(l)}/pdf/"${on("pdf/")}>OsonPDF</a><a href="${pre(l)}/cad/#contact">${esc(T[l].nav.contact)}</a></nav>
 <div class="langs">${langs}</div>
-<button class="burger" aria-label="menu" aria-controls="menu">☰</button>
+<button class="burger" aria-label="menu" aria-controls="menu"><i></i><i></i><i></i></button>
 </div></header>`;
+}
+
+function subnav(l, sections) {
+  const t = T[l];
+  return `<nav class="subnav"><div class="wrap">
+<a class="sn-brand" href="#top"><img src="/assets/img/osoncad.png" alt="" width="24" height="24">OsonCAD</a>
+<div class="sn-links">${sections.map(([id, k]) => `<a href="#${id}">${esc(t.nav[k])}</a>`).join("")}</div>
+<a class="btn sm" href="${CFG.download}" data-dl>${ICON.dl}${esc(t.cad.download)}</a>
+</div></nav>`;
 }
 
 function footer(l) {
   const t = T[l];
+  const tg = CFG.telegram ? `<a href="${CFG.telegram}" target="_blank" rel="noopener">Telegram</a>` : "";
+  const mail = CFG.email ? `<a href="mailto:${CFG.email}">${esc(CFG.email)}</a>` : "";
   return `<footer class="foot"><div class="wrap">
-<div><a class="brand" href="${pre(l)}/">${LOGO}<b>oson</b><i>apps</i></a><p>${esc(t.footer)}</p></div>
-<div class="flinks"><a href="${pre(l)}/cad/">OsonCAD</a><a href="${pre(l)}/pdf/">OsonPDF</a></div>
-<p class="copy">© ${new Date().getFullYear()} Oson</p>
+<div class="fcol fmain"><a class="brand" href="${pre(l)}/">${LOGO}<b>oson</b><i>apps</i></a><p>${esc(t.footer)}</p></div>
+<div class="fcol"><h4>${esc(t.home.products)}</h4><a href="${pre(l)}/cad/">OsonCAD</a><a href="${pre(l)}/pdf/">OsonPDF</a></div>
+<div class="fcol"><h4>OsonCAD</h4><a href="${pre(l)}/cad/#features">${esc(t.nav.features)}</a><a href="${pre(l)}/cad/#install">${esc(t.nav.install)}</a><a href="${pre(l)}/cad/#buy">${esc(t.nav.buy)}</a><a href="${pre(l)}/cad/#faq">${esc(t.nav.faq)}</a></div>
+<div class="fcol"><h4>${esc(t.nav.contact)}</h4>${tg}${mail}</div>
+<div class="copy"><span>© ${new Date().getFullYear()} Oson</span><span class="langs flangs">${LANGS.map(x => `<a href="${pre(x)}/" data-lang="${x}"${x === l ? ' class="on"' : ""}>${esc(T[x].name)}</a>`).join("")}</span></div>
 </div></footer>
 </body></html>
 `;
@@ -72,66 +83,89 @@ function contacts(l) {
   if (CFG.telegram) items.push(`<a class="contact" href="${CFG.telegram}" target="_blank" rel="noopener">${ICON.tg}<span>Telegram</span><small>@${CFG.telegram.split("/").pop()}</small></a>`);
   if (CFG.email) items.push(`<a class="contact" href="mailto:${CFG.email}">${ICON.mail}<span>E-mail</span><small>${esc(CFG.email)}</small></a>`);
   if (CFG.phone) items.push(`<a class="contact" href="tel:${CFG.phone.replace(/[^+\d]/g, "")}">${ICON.phone}<span>${esc(T[l].nav.contact)}</span><small>${esc(CFG.phone)}</small></a>`);
-  return `<section id="contact" class="sec alt"><div class="wrap">
-<h2>${esc(t.contactH)}</h2><p class="center">${esc(t.contactText)}</p>
+  return `<section id="contact" class="sec"><div class="wrap narrow center">
+<h2>${esc(t.contactH)}</h2><p class="lead">${esc(t.contactText)}</p>
 <div class="contacts">${items.join("")}</div></div></section>`;
 }
 
+// Chizma oynasi: oq fondagi chizma qorong'i "model" fonida ko'rsatiladi (CSS invert).
+const cadWin = (img, alt, title, w, h, lazy) =>
+  `<figure class="cadwin"><div class="bar"><i></i><i></i><i></i><span>${esc(title)}</span></div><div class="canvas"><img src="/assets/img/${img}.png" alt="${esc(alt)}"${w ? ` width="${w}" height="${h}"` : ""}${lazy ? ' loading="lazy"' : ""}></div></figure>`;
+
+function ctaBand(l) {
+  const c = T[l].cad;
+  return `<section class="band"><div class="wrap band-in">
+<div><h2>${esc(c.trial)}</h2><p>AutoCAD 2019–2026 · Windows 10/11 · ${esc(c.version)} ${CFG.cadVersion}</p></div>
+<div class="cta"><a class="btn big light" href="${CFG.download}" data-dl>${ICON.dl}${esc(c.download)}</a><a class="btn big outline" href="${pre(l)}/cad/#buy">${esc(c.buy)}</a></div>
+</div></section>`;
+}
+
 function homePage(l) {
-  const t = T[l], h = t.home;
+  const t = T[l], h = t.home, c = t.cad;
   return head(l, h.title, h.desc, "") + header(l, "") + `
 <main>
-<section class="hero"><div class="wrap narrow center">
+<section class="hero dark"><div class="wrap hero-grid">
+<div>
+<p class="eyebrow">OsonCAD · OsonPDF</p>
 <h1>${h.h1}</h1><p class="lead">${esc(h.lead)}</p>
+<div class="cta"><a class="btn big" href="${pre(l)}/cad/">${esc(h.more)}: OsonCAD →</a><a class="btn big outline" href="${CFG.download}" data-dl>${ICON.dl}${esc(c.download)}</a></div>
+</div>
+${cadWin("vinoska_gost", c.featuresH, "OsonCAD — AutoCAD", 1280, 689)}
 </div></section>
+<section class="stats"><div class="wrap"><ul>${c.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></section>
 <section class="sec"><div class="wrap">
-<h2>${esc(h.products)}</h2>
+<h2 class="left">${esc(h.products)}</h2>
 <div class="products">
-<a class="product" href="${pre(l)}/cad/"><img src="/assets/img/osoncad.png" alt="" width="64" height="64"><h3>OsonCAD</h3><p>${esc(h.cadText)}</p><span class="btn">${esc(h.more)} →</span></a>
-<a class="product" href="${pre(l)}/pdf/"><div class="pico pdf">${ICON.doc}</div><h3>OsonPDF</h3><p>${esc(h.pdfText)}</p><span class="btn ghost">${esc(h.soon)}</span></a>
+<a class="product" href="${pre(l)}/cad/"><div class="pimg">${cadWin("kolonna_km", c.gallery[0], "OsonCAD", 0, 0, true)}</div><div class="pbody"><img class="plogo" src="/assets/img/osoncad.png" alt="" width="48" height="48"><h3>OsonCAD</h3><p>${esc(h.cadText)}</p><span class="link">${esc(h.more)} →</span></div></a>
+<a class="product soon" href="${pre(l)}/pdf/"><div class="pimg pdfbg">${ICON.doc}</div><div class="pbody"><div class="pico pdf">${ICON.doc}</div><h3>OsonPDF</h3><p>${esc(h.pdfText)}</p><span class="link muted">${esc(h.soon)}</span></div></a>
 </div></div></section>
+${ctaBand(l)}
 </main>` + footer(l);
 }
 
 function cadPage(l) {
   const t = T[l], c = t.cad;
-  const gal = ["kolonna_km", "lift_shaxta_reja_yoyilma", "sxema_K1_gost", "gp_balans"];
-  const sections = [["features", "features"], ["install", "install"], ["buy", "buy"], ["faq", "faq"], ["contact", "contact"]];
-  return head(l, c.title, c.desc, "cad/") + header(l, "cad/", sections) + `
-<main>
-<section class="hero"><div class="wrap hero-grid">
+  const gal = [["kolonna_km", 1275, 804], ["lift_shaxta_reja_yoyilma", 1280, 740], ["sxema_K1_gost", 566, 1472], ["gp_balans", 1252, 690]];
+  const sections = [["features", "features"], ["gallery", "features"], ["install", "install"], ["buy", "buy"], ["faq", "faq"], ["contact", "contact"]];
+  const navSections = sections.filter(([id]) => id !== "gallery");
+  return head(l, c.title, c.desc, "cad/") + header(l, "cad/", false) + subnav(l, navSections) + `
+<main id="top">
+<section class="hero dark"><div class="wrap hero-grid">
 <div>
-<div class="pill"><img src="/assets/img/osoncad.png" alt="" width="22" height="22"> OsonCAD ${CFG.cadVersion}</div>
+<p class="eyebrow"><img src="/assets/img/osoncad.png" alt="" width="20" height="20"> OsonCAD ${CFG.cadVersion}</p>
 <h1>${c.h1}</h1>
 <p class="lead">${esc(c.lead)}</p>
 <div class="cta">
 <a class="btn big" href="${CFG.download}" data-dl>${ICON.dl}${esc(c.download)}</a>
-<a class="btn big ghost" href="#buy">${esc(c.buy)}</a>
+<a class="btn big outline" href="#buy">${esc(c.buy)}</a>
 </div>
-<p class="muted small">${esc(c.trial)} · AutoCAD 2019–2026 · Windows 10/11</p>
+<p class="note">${esc(c.trial)} · AutoCAD 2019–2026 · Windows 10/11</p>
 </div>
-<figure class="shot"><div class="bar"><i></i><i></i><i></i><span>OsonCAD — AutoCAD</span></div><img src="/assets/img/lift_shaxta_reja_yoyilma.png" alt="${esc(c.gallery[1])}" width="1280" height="740"></figure>
-</div>
-<div class="wrap"><ul class="facts">${c.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>
-</section>
+${cadWin("lift_shaxta_reja_yoyilma", c.gallery[1], "OsonCAD — AutoCAD", 1280, 740)}
+</div></section>
+<section class="stats"><div class="wrap"><ul>${c.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></section>
 
 <section id="features" class="sec"><div class="wrap">
-<h2>${esc(c.featuresH)}</h2>
-<div class="cards">${c.features.map(([b, h, p]) => `<article class="card"><span class="badge">${esc(b)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join("")}</div>
+<h2 class="left">${esc(c.featuresH)}</h2>
+<div class="cards">${c.features.map(([b, h, p]) => `<article class="card"><span class="code">${esc(b)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join("")}</div>
 </div></section>
 
-<section class="sec alt"><div class="wrap">
-<h2>${esc(c.whyH)}</h2>
-<div class="why">${c.why.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("")}</div>
+<section id="gallery" class="sec dark"><div class="wrap">
+<h2 class="left">${esc(c.galleryH)}</h2>
+<div class="tabs">
+${gal.map((g, i) => `<input type="radio" name="g" id="g${i}"${i ? "" : " checked"}>`).join("")}
+<div class="tablist">${gal.map((g, i) => `<label for="g${i}">${esc(c.gallery[i])}</label>`).join("")}</div>
+<div class="panes">${gal.map(([g, w, h], i) => `<div class="pane p${i}">${cadWin(g, c.gallery[i], c.gallery[i], w, h, true)}</div>`).join("")}</div>
+</div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-<h2>${esc(c.galleryH)}</h2>
-<div class="gallery">${gal.map((g, i) => `<figure><a href="/assets/img/${g}.png" target="_blank"><img src="/assets/img/${g}.png" alt="${esc(c.gallery[i])}" loading="lazy"></a><figcaption>${esc(c.gallery[i])}</figcaption></figure>`).join("")}</div>
+<h2 class="left">${esc(c.whyH)}</h2>
+<div class="why">${c.why.map(([h, p], i) => `<div><span class="num">0${i + 1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("")}</div>
 </div></section>
 
 <section id="install" class="sec alt"><div class="wrap">
-<h2>${esc(c.installH)}</h2>
+<h2 class="left">${esc(c.installH)}</h2>
 <ol class="steps">${c.steps.map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join("")}</ol>
 <div class="install-row">
 <div class="req"><h3>${esc(c.reqH)}</h3><ul>${c.req.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
@@ -140,32 +174,33 @@ function cadPage(l) {
 </div>
 </div></section>
 
-<section id="buy" class="sec"><div class="wrap narrow center">
-<h2>${esc(c.buyH)}</h2><p>${esc(c.buyText)}</p>
-<div class="mods">${["АР", "КЖ", "ВК · ОВ", "ЭО", "ГП"].map(m => `<span class="badge">${m}</span>`).join("")}</div>
-<a class="btn big" href="#contact">${esc(t.nav.contact)}</a>
+<section id="buy" class="sec"><div class="wrap buy">
+<div><h2 class="left">${esc(c.buyH)}</h2><p class="lead">${esc(c.buyText)}</p><a class="btn big" href="#contact">${esc(t.nav.contact)}</a></div>
+<div class="mods">${["АР", "КЖ", "ВК · ОВ", "ЭО", "ГП"].map(m => `<span class="code">${m}</span>`).join("")}</div>
 </div></section>
 
 <section id="faq" class="sec alt"><div class="wrap narrow">
-<h2>${esc(c.faqH)}</h2>
+<h2 class="left">${esc(c.faqH)}</h2>
 ${c.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
 </div></section>
 ${contacts(l)}
+${ctaBand(l)}
 </main>` + footer(l);
 }
 
 function pdfPage(l) {
   const p = T[l].pdf;
   return head(l, p.title, p.desc, "pdf/") + header(l, "pdf/") + `
-<main><section class="hero"><div class="wrap narrow center">
+<main><section class="hero dark tall"><div class="wrap narrow center">
 <div class="pico pdf big">${ICON.doc}</div><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>
+<div class="cta center"><a class="btn big outline" href="${pre(l)}/cad/">OsonCAD →</a></div>
 </div></section></main>` + footer(l);
 }
 
 function notFound() {
   const l = "uz", n = T[l].notFound;
   return head(l, n.title, n.text, "404.html") + header(l, "") + `
-<main><section class="hero"><div class="wrap narrow center"><h1>404</h1>
+<main><section class="hero dark tall"><div class="wrap narrow center"><h1 class="huge">404</h1>
 ${LANGS.map(x => `<p>${esc(T[x].notFound.text)} <a href="${pre(x)}/">${esc(T[x].notFound.back)}</a></p>`).join("")}
 </div></section></main>` + footer(l);
 }

@@ -5,6 +5,17 @@
     b.addEventListener("click", function () { m.classList.toggle("open"); });
     m.addEventListener("click", function (e) { if (e.target.tagName === "A") m.classList.remove("open"); });
   }
+  // Ichki menyu: ko'rinib turgan bo'lim belgilanadi
+  var sn = document.querySelectorAll(".sn-links a");
+  if (sn.length && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        sn.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sn.forEach(function (a) { var s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
+  }
   document.querySelectorAll(".langs a").forEach(function (a) {
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.dataset.lang); } catch (e) {} });
   });
