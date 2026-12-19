@@ -9,7 +9,7 @@ const CFG = {
   telegram: "https://t.me/OsonCAD_bot",
   email: "",   // masalan "info@osonapps.uz" - bo'sh bo'lsa ko'rsatilmaydi
   phone: "",
-  cname: false, // domen DNS sozlangach true
+  cname: true,  // domen DNS Cloudflare orqali GitHub Pages ga ulangan (2026-12-19)
 };
 
 const T = {
