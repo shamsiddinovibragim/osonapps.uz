@@ -1,2 +1,7 @@
 CLAUDE.local.md
 .claude/settings.local.json
+
+# Statistika serveri: sozlamalar (akkaunt resurslari) va wrangler keshi
+_stats/wrangler.toml
+_stats/.wrangler/
+_stats/.dev.vars

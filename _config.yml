@@ -1,1 +1,1 @@
-exclude: [CLAUDE.md, CLAUDE.local.md, README.md, _build, .claude]
+exclude: [CLAUDE.md, CLAUDE.local.md, README.md, _build, _stats, .claude]

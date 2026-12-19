@@ -11,6 +11,11 @@ const CFG = {
   // OsonPDF to'g'ridan-to'g'ri yuklab olish: OsonPDF serverining /api/download (botda /release qilingan oxirgi zip).
   // Faqat osonapps.uz dagi manzil (workers.dev emas). Bo'sh bo'lsa - tugmalar botga olib boradi.
   pdfDownload: "https://pdf.osonapps.uz/api/download",
+  // Cloudflare Web Analytics (tashriflar statistikasi, cookie'siz). Token ochiq - sahifada baribir ko'rinadi. Bo'sh bo'lsa - o'chiq.
+  cfBeacon: "c050b5c1fc034065aa07e61cf24dac78",
+  // Statistika serveri (_stats/, alohida Worker): yuklab olish tugmalari shu orqali o'tadi (sanaydi va asl manzilga
+  // yo'naltiradi), site.js tashrif signalini shu yerga yuboradi. Bo'sh bo'lsa - to'g'ridan-to'g'ri havolalar, signal yo'q.
+  stats: "https://dl.osonapps.uz",
   // Silai Rahm (Android) Google Play sahifasi
   silaiPlay: "https://play.google.com/store/apps/details?id=uz.silairahm.app",
   // AimPad (Android): Google Play havolasi ilova chiqqach yoziladi; bo'sh bo'lsa "Tez orada" ko'rsatiladi

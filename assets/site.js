@@ -1,4 +1,4 @@
-// Mobil menyu, mavzu (yorug'/qorong'i), til ro'yxati, bir vaqtda bitta video, til tanlovini eslab qolish, birinchi kirishda brauzer tiliga yo'naltirish.
+// Mobil menyu, mavzu (yorug'/qorong'i), til ro'yxati, bir vaqtda bitta video, tashrif statistikasi (data-stats), til tanlovini eslab qolish, birinchi kirishda brauzer tiliga yo'naltirish.
 (function () {
   var b = document.querySelector(".burger"), m = document.getElementById("menu");
   if (b && m) {
@@ -32,19 +32,44 @@
   // Videolar: biri yoqilsa, qolganlari to'xtaydi
   var vs = document.querySelectorAll("video");
   vs.forEach(function (v) { v.addEventListener("play", function () { vs.forEach(function (o) { if (o !== v) o.pause(); }); }); });
-  // Til tanlovi eslab qolinadi; birinchi kirishda brauzer tiliga yo'naltiriladi (oxirida - return bilan chiqadi)
+  // Tashrif statistikasi (statistika serveri, data-stats): sahifa yo'li va qayerdan kelgani; cookie, IP saqlanmaydi.
+  // Faqat haqiqiy saytda (localhost'da emas). Tilga yo'naltirilgan sahifa ikki marta sanalmaydi.
+  var me = document.querySelector("script[data-stats]");
+  function ping(path) {
+    try {
+      if (!me || !/(^|\.)osonapps\.uz$/.test(location.hostname) || !navigator.sendBeacon) return;
+      if (sessionStorage.getItem("pv-skip") === location.pathname) { sessionStorage.removeItem("pv-skip"); return; }
+      var rh = "";
+      try { rh = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+      var own = /(^|\.)osonapps\.uz$/.test(rh);
+      navigator.sendBeacon(me.dataset.stats + "/v", JSON.stringify({ p: path, r: own ? "" : rh, v: own ? 0 : 1 }));
+    } catch (e) {}
+  }
+  // Til tanlovi eslab qolinadi; birinchi kirishda brauzer tiliga yo'naltiriladi
   document.querySelectorAll(".langs a").forEach(function (a) {
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.dataset.lang); } catch (e) {} });
   });
   try {
-    if (localStorage.getItem("lang")) return;
-    var on = document.querySelector(".langs a.on");
-    if (on && on.dataset.lang !== "uz") { localStorage.setItem("lang", on.dataset.lang); return; }
-    var n = (navigator.language || "").slice(0, 2).toLowerCase();
-    var map = { ru: "ru", be: "ru", kk: "ru", ky: "ru", uk: "ru", tg: "tg" };
-    var to = map[n];
-    var a = to && document.querySelector(".langs a[data-lang=" + to + "]");
-    if (a) { localStorage.setItem("lang", to); location.replace(a.href + location.hash); }
-    else localStorage.setItem("lang", "uz");
+    if (!localStorage.getItem("lang")) {
+      var on = document.querySelector(".langs a.on");
+      if (on && on.dataset.lang !== "uz") localStorage.setItem("lang", on.dataset.lang);
+      else {
+        var n = (navigator.language || "").slice(0, 2).toLowerCase();
+        var map = { ru: "ru", be: "ru", kk: "ru", ky: "ru", uk: "ru", tg: "tg" };
+        var to = map[n];
+        var a = to && document.querySelector(".langs a[data-lang=" + to + "]");
+        if (a) {
+          localStorage.setItem("lang", to);
+          // Kirish yo'naltirilgan sahifa nomidan sanaladi (asl referrer bilan), o'sha sahifa qayta sanamaydi
+          var target = new URL(a.href, location.href).pathname;
+          ping(target);
+          try { sessionStorage.setItem("pv-skip", target); } catch (e) {}
+          location.replace(a.href + location.hash);
+          return;
+        }
+        localStorage.setItem("lang", "uz");
+      }
+    }
   } catch (e) {}
+  ping(location.pathname);
 })();

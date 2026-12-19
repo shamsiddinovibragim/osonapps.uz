@@ -19,8 +19,15 @@ parol, token, server manzillari, akkaunt ma'lumotlari, egasining shaxsiy ma'lumo
   `robots.txt`, `CNAME` yoziladi. `write()` ichida `/...` havolalar nisbiyga aylantiriladi (404 dan tashqari).
 - `_build/serve.js` — mahalliy ko'rish serveri (:8090, Range so'rovlari bilan — video surish uchun). Yangi fayl turi
   (.webp ...) qo'shilsa, `MIME` ga ham yoz. `write()` `href`, `src`, `poster` dagi `/...` ni nisbiyga aylantiradi.
-- `assets/style.css` — butun uslub (tashqi shrift / CDN yo'q). `assets/site.js` — mobil menyu, mavzu tugmasi, til ro'yxatini yopish, ichki menyuda joriy
-  bo'limni belgilash, bir vaqtda bitta video, til tanlovini eslab qolish, birinchi kirishda brauzer tiliga yo'naltirish (ru/be/kk/ky/uk → ru, tg → tg).
+- `assets/style.css` — butun uslub (tashqi shrift / CDN yo'q). Yagona tashqi skript — Cloudflare Web Analytics hisoblagichi
+  (`CFG.cfBeacon`, `head()` da; cookie'siz). localhost'da konsolda CORS xatosi chiqadi — bu normal, faqat osonapps.uz sanaladi. `assets/site.js` — mobil menyu, mavzu tugmasi, til ro'yxatini yopish, ichki menyuda joriy
+  bo'limni belgilash, bir vaqtda bitta video, tashrif signali (`ping`, faqat osonapps.uz da), til tanlovini eslab qolish,
+  birinchi kirishda brauzer tiliga yo'naltirish (ru/be/kk/ky/uk → ru, tg → tg; yo'naltirilgan sahifa ikki marta sanalmaydi).
+- `_stats/` — statistika serveri (alohida Cloudflare Worker `osonapps-stats`, D1 baza `osonapps-stats`; Pages'da chiqmaydi).
+  `dl.osonapps.uz/cad|pdf` — yuklab olishni sanab, asl manzilga 302; `dl.osonapps.uz/v` — site.js tashrif signali;
+  `stats.osonapps.uz` — egasi paneli (parol — Worker secret `PANEL_PASSWORD`, egasi o'zi kiritadi). Saqlanadi: kunlik
+  yig'indilar (sahifa, davlat, qayerdan, til), IP / cookie emas. Joylash: `_stats` da `npx wrangler deploy`
+  (`wrangler.toml` git'da yo'q). Sanash xato bersa ham yo'naltirish ishlashi shart — yuklab olish to'xtamasin.
 - `assets/img/` — `osoncad.png` (128px), `osonpdf.png` (256px), `favicon.svg`, chizma rasmlari (oq fonda qora chiziq),
   `osonpdf_list.png` / `osonpdf_ribbon.png` (OsonPDF qo'llanmasidagi skrinshotlar, o'zbekcha interfeys),
   `silairahm.png` (192px belgi), `silairahm_banner.jpg` (Play banneri 1024×500); `aimpad.png` (192px), `aimpad_banner.jpg`,
@@ -81,9 +88,10 @@ Boshqa kompaniyalarning logosi, shrifti, matni, rasmlari **ko'chirilmaydi**.
 - Raqobatchi dasturlar nomi va ularga ishoralar saytda yozilmaydi (solishtirish ham yo'q).
 - Muallif / egasining ismi, familiyasi, shaxsiy ma'lumotlari saytda ko'rsatilmaydi — brend faqat "Oson" va mahsulot nomlari
   (OsonCAD, OsonPDF, Silai Rahm, AimPad). Egasining GitHub foydalanuvchi nomi bor manzillar (`*.github.io/...`) ham saytga qo'yilmaydi.
-- OsonCAD yuklab olish havolasi faqat `https://api.osonapps.uz/api/download`. Server (`*.workers.dev`) manzilini saytga
-  qo'yma. OsonPDF yuklab olish faqat `https://pdf.osonapps.uz/api/download` (`CFG.pdfDownload`; OsonPDF serveri,
-  botda `/release` qilingan oxirgi zip). Sotib olish — Telegram bot (`CFG.pdfBot`). OsonPDF serveri jonli litsenziya
+- OsonCAD yuklab olish manzili faqat `https://api.osonapps.uz/api/download` (`CFG.download`), OsonPDF —
+  `https://pdf.osonapps.uz/api/download` (`CFG.pdfDownload`; botda `/release` qilingan oxirgi zip). Saytdagi tugmalar
+  ularga statistika serveri orqali boradi (`dlHref()` → `dl.osonapps.uz/cad|pdf?l=til`, `CFG.stats` bo'sh bo'lsa —
+  to'g'ridan-to'g'ri). Server (`*.workers.dev`) manzilini saytga qo'yma. Sotib olish — Telegram bot (`CFG.pdfBot`). OsonPDF serveri jonli litsenziya
   serveri: kodini, o'zgaruvchilarini, `workers.dev` manzilini (plaginlar shu orqali ishlaydi) o'zgartirma. OsonPDF faktlari (imkoniyatlar, talablar, litsenziya) uning README / foydalanuvchi qo'llanmasidan;
   OsonPDF versiya raqami saytda ko'rsatilmaydi.
 - Silai Rahm: faqat Google Play havolasi (`CFG.silaiPlay`). Matnlar ilovaning Play do'kon tavsifidan; oyat / hadis matnini

@@ -7,6 +7,8 @@ const { CFG, T } = require("./content");
 const ROOT = path.join(__dirname, "..");
 const LANGS = ["uz", "ru", "en", "tg"];
 const pre = l => (l === "uz" ? "" : "/" + l);
+// Yuklab olish havolasi: statistika serveri orqali (sanaladi, sayt tili bilan) yoki to'g'ridan-to'g'ri
+const dlHref = (prod, l) => (CFG.stats ? `${CFG.stats}/${prod}?l=${l}` : prod === "cad" ? CFG.download : CFG.pdfDownload);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const fmtDate = (d, l) => { const [y, m, dd] = d.split("-"); return l === "en" ? `${y}-${m}-${dd}` : `${dd}.${m}.${y}`; };
 
@@ -42,8 +44,9 @@ ${alt}`}
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="/assets/style.css">
-<script defer src="/assets/site.js"></script>
-</head>
+<script defer src="/assets/site.js"${CFG.stats ? ` data-stats="${CFG.stats}"` : ""}></script>
+${CFG.cfBeacon ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CFG.cfBeacon}"}'></script>
+` : ""}</head>
 <body>`;
 }
 
@@ -111,7 +114,7 @@ function ctaBand(l) {
   const c = T[l].cad;
   return `<section class="band"><div class="wrap band-in">
 <div><h2>${esc(c.trial)}</h2><p>AutoCAD 2019–2026 · Windows 10/11 · ${esc(c.version)} ${CFG.cadVersion}</p></div>
-<div class="cta"><a class="btn big light" href="${CFG.download}" data-dl>${ICON.dl}${esc(c.download)}</a><a class="btn big outline" href="${pre(l)}/cad/#buy">${esc(c.buy)}</a></div>
+<div class="cta"><a class="btn big light" href="${dlHref("cad", l)}" data-dl>${ICON.dl}${esc(c.download)}</a><a class="btn big outline" href="${pre(l)}/cad/#buy">${esc(c.buy)}</a></div>
 </div></section>`;
 }
 
@@ -123,7 +126,7 @@ function homePage(l) {
 <div>
 <p class="eyebrow">OsonCAD · OsonPDF</p>
 <h1>${h.h1}</h1><p class="lead">${esc(h.lead)}</p>
-<div class="cta"><a class="btn big" href="${pre(l)}/cad/">${esc(h.more)}: OsonCAD →</a><a class="btn big outline" href="${CFG.download}" data-dl>${ICON.dl}${esc(c.download)}</a></div>
+<div class="cta"><a class="btn big" href="${pre(l)}/cad/">${esc(h.more)}: OsonCAD →</a><a class="btn big outline" href="${dlHref("cad", l)}" data-dl>${ICON.dl}${esc(c.download)}</a></div>
 </div>
 ${cadWin("vinoska_gost", c.featuresH, "OsonCAD — AutoCAD", 1280, 689)}
 </div></section>
@@ -146,7 +149,7 @@ function cadPage(l) {
   const vids = ["cad_bosh_reja", "cad_fundament", "cad_yopma"];
   const sections = [["features", "features"], ["video", "video"], ["gallery", "features"], ["install", "install"], ["buy", "buy"], ["faq", "faq"], ["contact", "contact"]];
   const navSections = sections.filter(([id]) => id !== "gallery");
-  return head(l, c.title, c.desc, "cad/") + header(l, "cad/", false) + subnav(l, navSections, { name: "OsonCAD", logo: "osoncad.png", href: CFG.download, label: c.download, attrs: "data-dl" }) + `
+  return head(l, c.title, c.desc, "cad/") + header(l, "cad/", false) + subnav(l, navSections, { name: "OsonCAD", logo: "osoncad.png", href: dlHref("cad", l), label: c.download, attrs: "data-dl" }) + `
 <main id="top">
 <section class="hero classic"><div class="wrap hero-grid">
 <div>
@@ -154,7 +157,7 @@ function cadPage(l) {
 <h1>${c.h1}</h1>
 <p class="lead">${esc(c.lead)}</p>
 <div class="cta">
-<a class="btn big" href="${CFG.download}" data-dl>${ICON.dl}${esc(c.download)}</a>
+<a class="btn big" href="${dlHref("cad", l)}" data-dl>${ICON.dl}${esc(c.download)}</a>
 <a class="btn big outline" href="#buy">${esc(c.buy)}</a>
 </div>
 <p class="note">${esc(c.trial)} · AutoCAD 2019–2026 · Windows 10/11</p>
@@ -194,7 +197,7 @@ ${gal.map((g, i) => `<input type="radio" name="g" id="g${i}"${i ? "" : " checked
 <div class="install-row">
 <div class="req"><h3>${esc(c.reqH)}</h3><ul>${c.req.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
 <div class="dlbox"><p class="muted">${esc(c.version)}</p><p class="ver">${CFG.cadVersion} <small>${fmtDate(CFG.cadDate, l)}</small></p>
-<a class="btn big" href="${CFG.download}" data-dl>${ICON.dl}${esc(c.download)}</a><p class="muted small">${esc(c.trial)}</p></div>
+<a class="btn big" href="${dlHref("cad", l)}" data-dl>${ICON.dl}${esc(c.download)}</a><p class="muted small">${esc(c.trial)}</p></div>
 </div>
 </div></section>
 
@@ -216,10 +219,10 @@ function pdfPage(l) {
   const t = T[l], p = t.pdf;
   const bot = `href="${CFG.pdfBot}" target="_blank" rel="noopener"`;
   // Yuklab olish: to'g'ridan-to'g'ri (CFG.pdfDownload) yoki bot orqali
-  const dl = CFG.pdfDownload ? `href="${CFG.pdfDownload}"` : bot, dlIcon = CFG.pdfDownload ? ICON.dl : ICON.tg;
+  const dl = CFG.pdfDownload ? `href="${dlHref("pdf", l)}"` : bot, dlIcon = CFG.pdfDownload ? ICON.dl : ICON.tg;
   const faq = CFG.pdfDownload ? p.faq.map((f, i) => (i === p.faq.length - 1 ? [f[0], p.faqTgDirect] : f)) : p.faq;
   const navSections = [["features", "features"], ["install", "install"], ["buy", "buy"], ["faq", "faq"], ["contact", "contact"]];
-  return head(l, p.title, p.desc, "pdf/") + header(l, "pdf/", false) + subnav(l, navSections, { name: "OsonPDF", logo: "osonpdf.png", href: CFG.pdfDownload || CFG.pdfBot, label: p.download, attrs: CFG.pdfDownload ? "" : 'target="_blank" rel="noopener"' }) + `
+  return head(l, p.title, p.desc, "pdf/") + header(l, "pdf/", false) + subnav(l, navSections, { name: "OsonPDF", logo: "osonpdf.png", href: CFG.pdfDownload ? dlHref("pdf", l) : CFG.pdfBot, label: p.download, attrs: CFG.pdfDownload ? "" : 'target="_blank" rel="noopener"' }) + `
 <main id="top">
 <section class="hero classic pdf"><div class="wrap hero-grid">
 <div>
