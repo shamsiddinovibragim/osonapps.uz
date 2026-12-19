@@ -117,7 +117,7 @@ ${cadWin("vinoska_gost", c.featuresH, "OsonCAD — AutoCAD", 1280, 689)}
 <h2 class="left">${esc(h.products)}</h2>
 <div class="products">
 <a class="product" href="${pre(l)}/cad/"><div class="pimg">${cadWin("kolonna_km", c.gallery[0], "OsonCAD", 0, 0, true)}</div><div class="pbody"><img class="plogo" src="/assets/img/osoncad.png" alt="" width="48" height="48"><h3>OsonCAD</h3><p>${esc(h.cadText)}</p><span class="link">${esc(h.more)} →</span></div></a>
-<a class="product soon" href="${pre(l)}/pdf/"><div class="pimg pdfbg">${ICON.doc}</div><div class="pbody"><div class="pico pdf">${ICON.doc}</div><h3>OsonPDF</h3><p>${esc(h.pdfText)}</p><span class="link muted">${esc(h.soon)}</span></div></a>
+<a class="product soon" href="${pre(l)}/pdf/"><div class="pimg pdfbg"><img src="/assets/img/osonpdf.png" alt="OsonPDF" width="150" height="150" loading="lazy"></div><div class="pbody"><img class="plogo" src="/assets/img/osonpdf.png" alt="" width="48" height="48"><h3>OsonPDF</h3><p>${esc(h.pdfText)}</p><span class="link muted">${esc(h.soon)}</span></div></a>
 </div></div></section>
 ${ctaBand(l)}
 </main>` + footer(l);
@@ -192,7 +192,7 @@ function pdfPage(l) {
   const p = T[l].pdf;
   return head(l, p.title, p.desc, "pdf/") + header(l, "pdf/") + `
 <main><section class="hero dark tall"><div class="wrap narrow center">
-<div class="pico pdf big">${ICON.doc}</div><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>
+<img class="biglogo" src="/assets/img/osonpdf.png" alt="OsonPDF" width="112" height="112"><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>
 <div class="cta center"><a class="btn big outline" href="${pre(l)}/cad/">OsonCAD →</a></div>
 </div></section></main>` + footer(l);
 }

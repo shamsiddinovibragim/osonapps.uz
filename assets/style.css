@@ -184,8 +184,8 @@ details p { color: var(--muted); padding-bottom: 10px; }
 .pimg { background: var(--dark); height: 280px; display: grid; place-items: center; padding: 26px; overflow: hidden; }
 .pimg .cadwin { height: 100%; width: 100%; box-shadow: none; }
 .pimg .cadwin .canvas { height: calc(100% - 37px); display: grid; place-items: center; }
-.pimg.pdfbg { background: linear-gradient(135deg, #eef2f5, #dfe6ec); color: #a9b6c1; }
-.pimg.pdfbg svg { width: 120px; height: 120px; }
+.pimg.pdfbg { background: radial-gradient(500px 300px at 50% 40%, #4a1518, var(--dark)); }
+.pimg.pdfbg img { border-radius: 32px; box-shadow: 0 24px 60px rgba(220,60,60,.35); }
 .pbody { padding: 30px; }
 .plogo { border-radius: 11px; margin-bottom: 16px; }
 .product p { color: var(--muted); }
@@ -193,6 +193,7 @@ details p { color: var(--muted); padding-bottom: 10px; }
 .pico.pdf { background: #eef2f5; color: #8a99a6; }
 .pico svg { width: 60%; height: 60%; }
 .pico.big { width: 96px; height: 96px; border-radius: 20px; margin: 0 auto 26px; background: rgba(255,255,255,.08); color: var(--accent); }
+.biglogo { border-radius: 26px; margin: 0 auto 28px; box-shadow: 0 24px 70px rgba(220,60,60,.4); }
 
 /* Pastki qism */
 .foot { background: var(--dark); color: #8a9ba8; padding: 64px 0 28px; }
