@@ -82,8 +82,9 @@ Boshqa kompaniyalarning logosi, shrifti, matni, rasmlari **ko'chirilmaydi**.
 - Muallif / egasining ismi, familiyasi, shaxsiy ma'lumotlari saytda ko'rsatilmaydi — brend faqat "Oson" va mahsulot nomlari
   (OsonCAD, OsonPDF, Silai Rahm, AimPad). Egasining GitHub foydalanuvchi nomi bor manzillar (`*.github.io/...`) ham saytga qo'yilmaydi.
 - OsonCAD yuklab olish havolasi faqat `https://api.osonapps.uz/api/download`. Server (`*.workers.dev`) manzilini saytga
-  qo'yma. OsonPDF to'g'ridan-to'g'ri yuklab olish havolasi yo'q — yuklab olish va sotib olish Telegram bot orqali
-  (`CFG.pdfBot`). OsonPDF faktlari (imkoniyatlar, talablar, litsenziya) uning README / foydalanuvchi qo'llanmasidan;
+  qo'yma. OsonPDF yuklab olish faqat `https://pdf.osonapps.uz/api/download` (`CFG.pdfDownload`; OsonPDF serveri,
+  botda `/release` qilingan oxirgi zip). Sotib olish — Telegram bot (`CFG.pdfBot`). OsonPDF serveri jonli litsenziya
+  serveri: kodini, o'zgaruvchilarini, `workers.dev` manzilini (plaginlar shu orqali ishlaydi) o'zgartirma. OsonPDF faktlari (imkoniyatlar, talablar, litsenziya) uning README / foydalanuvchi qo'llanmasidan;
   OsonPDF versiya raqami saytda ko'rsatilmaydi.
 - Silai Rahm: faqat Google Play havolasi (`CFG.silaiPlay`). Matnlar ilovaning Play do'kon tavsifidan; oyat / hadis matnini
   o'zingdan yozma — faqat do'kon matnidagisi (tojikchasi tarjima, foydalanuvchi tekshiradi).

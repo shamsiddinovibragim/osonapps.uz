@@ -215,8 +215,11 @@ ${ctaBand(l)}
 function pdfPage(l) {
   const t = T[l], p = t.pdf;
   const bot = `href="${CFG.pdfBot}" target="_blank" rel="noopener"`;
+  // Yuklab olish: to'g'ridan-to'g'ri (CFG.pdfDownload) yoki bot orqali
+  const dl = CFG.pdfDownload ? `href="${CFG.pdfDownload}"` : bot, dlIcon = CFG.pdfDownload ? ICON.dl : ICON.tg;
+  const faq = CFG.pdfDownload ? p.faq.map((f, i) => (i === p.faq.length - 1 ? [f[0], p.faqTgDirect] : f)) : p.faq;
   const navSections = [["features", "features"], ["install", "install"], ["buy", "buy"], ["faq", "faq"], ["contact", "contact"]];
-  return head(l, p.title, p.desc, "pdf/") + header(l, "pdf/", false) + subnav(l, navSections, { name: "OsonPDF", logo: "osonpdf.png", href: CFG.pdfBot, label: p.download, attrs: 'target="_blank" rel="noopener"' }) + `
+  return head(l, p.title, p.desc, "pdf/") + header(l, "pdf/", false) + subnav(l, navSections, { name: "OsonPDF", logo: "osonpdf.png", href: CFG.pdfDownload || CFG.pdfBot, label: p.download, attrs: CFG.pdfDownload ? "" : 'target="_blank" rel="noopener"' }) + `
 <main id="top">
 <section class="hero classic pdf"><div class="wrap hero-grid">
 <div>
@@ -224,7 +227,7 @@ function pdfPage(l) {
 <h1>${p.h1}</h1>
 <p class="lead">${esc(p.lead)}</p>
 <div class="cta">
-<a class="btn big" ${bot}>${ICON.tg}${esc(p.download)}</a>
+<a class="btn big" ${dl}>${dlIcon}${esc(p.download)}</a>
 <a class="btn big outline" href="#buy">${esc(p.buy)}</a>
 </div>
 <p class="note">${esc(p.trial)} · AutoCAD 2015–2026 · Windows 10/11</p>
@@ -248,8 +251,11 @@ function pdfPage(l) {
 <h2 class="left">${esc(t.nav.install)}</h2>
 <div class="install-row">
 <div class="req"><h3>${esc(p.reqH)}</h3><ul>${p.req.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
-<div class="dlbox"><p class="muted">${esc(p.dlLabel)}</p><p class="ver sm">@${CFG.pdfBot.split("/").pop()}</p>
-<a class="btn big" ${bot}>${ICON.tg}${esc(p.download)}</a><p class="muted small">${esc(p.trial)}</p></div>
+<div class="dlbox">${CFG.pdfDownload
+  ? `<p class="muted">${esc(p.dlLabelDirect)}</p><p class="ver sm">OsonPDF</p>
+<a class="btn big" ${dl}>${ICON.dl}${esc(p.download)}</a><p class="muted small">${esc(p.trial)} · ${esc(p.botAlt)} <a ${bot}>@${CFG.pdfBot.split("/").pop()}</a></p>`
+  : `<p class="muted">${esc(p.dlLabel)}</p><p class="ver sm">@${CFG.pdfBot.split("/").pop()}</p>
+<a class="btn big" ${bot}>${ICON.tg}${esc(p.download)}</a><p class="muted small">${esc(p.trial)}</p>`}</div>
 </div>
 </div></section>
 
@@ -261,7 +267,7 @@ function pdfPage(l) {
 
 <section id="faq" class="sec alt faq"><div class="wrap narrow">
 <h2 class="left">${esc(p.faqH)}</h2>
-${p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
+${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
 </div></section>
 ${contacts(l)}
 </main>` + footer(l);

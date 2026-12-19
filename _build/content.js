@@ -8,6 +8,9 @@ const CFG = {
   download: "https://api.osonapps.uz/api/download",
   telegram: "https://t.me/OsonApps_support",  // aloqa (support akkaunt)
   pdfBot: "https://t.me/OsonPDF1_bot",
+  // OsonPDF to'g'ridan-to'g'ri yuklab olish: OsonPDF serverining /api/download (botda /release qilingan oxirgi zip).
+  // Faqat osonapps.uz dagi manzil (workers.dev emas). Bo'sh bo'lsa - tugmalar botga olib boradi.
+  pdfDownload: "https://pdf.osonapps.uz/api/download",
   // Silai Rahm (Android) Google Play sahifasi
   silaiPlay: "https://play.google.com/store/apps/details?id=uz.silairahm.app",
   // AimPad (Android): Google Play havolasi ilova chiqqach yoziladi; bo'sh bo'lsa "Tez orada" ko'rsatiladi
@@ -114,6 +117,9 @@ const T = {
       reqH: "Tizim talablari",
       req: ["AutoCAD 2015–2026; Civil 3D, Architecture, MEP va boshqa AutoCAD asosidagi dasturlar ham","AutoCAD LT va Mac uchun AutoCAD'da ishlamaydi","Windows 10 yoki 11, 64-bit","Internet faqat sinovni boshlash va kalitni faollashtirish uchun bir marta kerak"],
       dlLabel: "Yuklab olish — Telegram bot orqali",
+      // CFG.pdfDownload bo'lsa (to'g'ridan-to'g'ri yuklab olish): yuklab olish bloki va "Telegram ochilmasa" javobi
+      dlLabelDirect: "Yuklab olish — to'g'ridan-to'g'ri, oxirgi versiya", botAlt: "Telegram bot orqali ham:",
+      faqTgDirect: "Yuklab olish Telegram'siz ishlaydi — «Yuklab olish» tugmasini bosing. Sotib olish uchun bizga e-mail orqali yozing.",
       buyH: "Litsenziya",
       buyText: "Sotib olish — Telegram botda yoki plagindagi OsonPDF → Litsenziya oynasida. Savollar bo'lsa, biz bilan bog'laning.",
       lic: ["15 kunlik bepul sinov — barcha imkoniyatlar bilan","1 kalit = 1 kompyuter, 1 yil","Internetsiz ishlaydi","Litsenziya davrida yangilanishlar bepul"],
@@ -294,6 +300,9 @@ const T = {
       reqH: "Системные требования",
       req: ["AutoCAD 2015–2026; также Civil 3D, Architecture, MEP и другие программы на базе AutoCAD","Не работает в AutoCAD LT и AutoCAD для Mac","Windows 10 или 11, 64-bit","Интернет нужен один раз — чтобы начать пробный период и активировать ключ"],
       dlLabel: "Скачивание — через Telegram-бот",
+      // CFG.pdfDownload bo'lsa (to'g'ridan-to'g'ri yuklab olish): yuklab olish bloki va "Telegram ochilmasa" javobi
+      dlLabelDirect: "Скачать — напрямую, последняя версия", botAlt: "Также через Telegram-бот:",
+      faqTgDirect: "Скачивание работает без Telegram — нажмите «Скачать». Для покупки напишите нам на e-mail.",
       buyH: "Лицензия",
       buyText: "Купить можно в Telegram-боте или в окне плагина OsonPDF → Лицензия. Если есть вопросы — свяжитесь с нами.",
       lic: ["15 дней бесплатно — со всеми возможностями","1 ключ = 1 компьютер, 1 год","Работает без интернета","Обновления бесплатны, пока действует лицензия"],
@@ -474,6 +483,9 @@ const T = {
       reqH: "System requirements",
       req: ["AutoCAD 2015–2026; also Civil 3D, Architecture, MEP and other AutoCAD-based products","Does not work in AutoCAD LT or AutoCAD for Mac","Windows 10 or 11, 64-bit","Internet is needed once — to start the trial and activate the key"],
       dlLabel: "Download via the Telegram bot",
+      // CFG.pdfDownload bo'lsa (to'g'ridan-to'g'ri yuklab olish): yuklab olish bloki va "Telegram ochilmasa" javobi
+      dlLabelDirect: "Download — direct, latest version", botAlt: "Also via the Telegram bot:",
+      faqTgDirect: "Downloading works without Telegram — just press “Download”. To buy, write to us by e-mail.",
       buyH: "License",
       buyText: "Buy in the Telegram bot or in the plugin's OsonPDF → License window. Questions? Contact us.",
       lic: ["15-day free trial with all features","1 key = 1 computer, 1 year","Works offline","Free updates while the license is active"],
@@ -654,6 +666,9 @@ const T = {
       reqH: "Талаботи система",
       req: ["AutoCAD 2015–2026; инчунин Civil 3D, Architecture, MEP ва дигар барномаҳо дар асоси AutoCAD","Дар AutoCAD LT ва AutoCAD барои Mac кор намекунад","Windows 10 ё 11, 64-bit","Интернет як бор лозим аст — барои оғози озмоиш ва фаъол кардани калид"],
       dlLabel: "Боргирӣ — тавассути боти Telegram",
+      // CFG.pdfDownload bo'lsa (to'g'ridan-to'g'ri yuklab olish): yuklab olish bloki va "Telegram ochilmasa" javobi
+      dlLabelDirect: "Боргирӣ — мустақим, версияи охирин", botAlt: "Инчунин тавассути боти Telegram:",
+      faqTgDirect: "Боргирӣ бе Telegram кор мекунад — тугмаи «Боргирӣ»-ро пахш кунед. Барои харидан ба мо тавассути e-mail нависед.",
       buyH: "Иҷозатнома",
       buyText: "Харидан мумкин аст дар боти Telegram ё дар равзанаи «Иҷозатнома»-и плагин. Агар савол бошад, бо мо тамос гиред.",
       lic: ["15 рӯз озмоиши ройгон — бо ҳамаи имкониятҳо","1 калид = 1 компютер, 1 сол","Бе интернет кор мекунад","Дар давраи иҷозатнома навсозиҳо ройгон"],

@@ -208,6 +208,7 @@ p { margin: 0 0 1em; }
 /* Yuklab olish qutisi ikkala mavzuda ham qorong'i */
 .dlbox { text-align: center; background: var(--inv); color: #c4c4c4; }
 .dlbox p { margin: 0 0 6px; }
+.dlbox .small a { color: #fff; border-bottom: 1px solid var(--accent); }
 .dlbox .muted { color: #8c8c8c; }
 .ver { font-size: 44px; font-weight: 700; letter-spacing: -.03em; color: #fff; }
 .ver small { font-size: 14px; color: #8c8c8c; font-weight: 500; letter-spacing: 0; }
