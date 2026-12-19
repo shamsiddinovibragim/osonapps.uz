@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OsonPDF</title>
-<meta name="description" content="OsonPDF — software for working with PDF documents.">
-<meta property="og:title" content="OsonPDF">
-<meta property="og:description" content="OsonPDF — software for working with PDF documents.">
+<title>OsonPDF — AutoCAD sheets to PDF in one click</title>
+<meta name="description" content="OsonPDF: a plugin for AutoCAD 2015–2026. Finds the sheets in Model space, merges them into one PDF and prints them. 15 days free.">
+<meta property="og:title" content="OsonPDF — AutoCAD sheets to PDF in one click">
+<meta property="og:description" content="OsonPDF: a plugin for AutoCAD 2015–2026. Finds the sheets in Model space, merges them into one PDF and prints them. 15 days free.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://osonapps.uz/en/pdf/">
 <link rel="alternate" hreflang="uz" href="https://osonapps.uz/pdf/">
@@ -14,23 +14,77 @@
 <link rel="alternate" hreflang="en" href="https://osonapps.uz/en/pdf/">
 <link rel="alternate" hreflang="tg" href="https://osonapps.uz/tg/pdf/">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="../../assets/style.css">
 <script defer src="../../assets/site.js"></script>
 </head>
-<body><header class="top sticky"><div class="wrap">
+<body><div class="beta" role="note"><div class="wrap"><span class="beta-tag">BETA</span><span class="beta-l">This site is in beta — if you spot a bug or a mistake, please let us know.</span><span class="beta-s">The site is in beta</span> <a href="https://t.me/OsonApps_support" target="_blank" rel="noopener">Write to us →</a></div></div><header class="top"><div class="wrap">
 <a class="brand" href="../../en/"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f5f8b"/><circle cx="16" cy="15" r="7.5" fill="none" stroke="#fff" stroke-width="3"/><path d="M8 25.5h16" stroke="#7cc4f5" stroke-width="2.4" stroke-linecap="round"/></svg><b>oson</b><i>apps</i></a>
-<nav class="menu" id="menu"><a href="../../en/cad/">OsonCAD</a><a href="../../en/pdf/" class="on">OsonPDF</a><a href="../../en/cad/#contact">Contact</a></nav>
-<div class="langs"><a href="../../pdf/" data-lang="uz">UZ</a><a href="../../ru/pdf/" data-lang="ru">RU</a><a href="../../en/pdf/" data-lang="en" class="on" aria-current="true">EN</a><a href="../../tg/pdf/" data-lang="tg">TG</a></div>
-<button class="burger" aria-label="menu" aria-controls="menu"><i></i><i></i><i></i></button>
-</div></header>
-<main><section class="hero dark tall"><div class="wrap narrow center">
-<img class="biglogo" src="../../assets/img/osonpdf.png" alt="OsonPDF" width="112" height="112"><h1>OsonPDF</h1><p class="lead">Details will appear on this page soon.</p>
-<div class="cta center"><a class="btn big outline" href="../../en/cad/">OsonCAD →</a></div>
-</div></section></main><footer class="foot"><div class="wrap">
+<nav class="menu" id="menu"><a href="../../en/cad/">OsonCAD</a><a href="../../en/pdf/" class="on">OsonPDF</a><a href="../../en/silai/">Silai Rahm</a><a href="../../en/aimpad/">AimPad</a><a href="#contact">Contact</a></nav>
+<div class="hdr-r">
+<details class="lang"><summary aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.6 5.7 3.6 9s-1.1 6.3-3.6 9c-2.5-2.7-3.6-5.7-3.6-9S9.5 5.7 12 3z"/></g></svg>EN<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary><div class="lmenu langs"><a href="../../pdf/" hreflang="uz" data-lang="uz">O'zbekcha<small>UZ</small></a><a href="../../ru/pdf/" hreflang="ru" data-lang="ru">Русский<small>RU</small></a><a href="../../en/pdf/" hreflang="en" data-lang="en" class="on" aria-current="true">English<small>EN</small></a><a href="../../tg/pdf/" hreflang="tg" data-lang="tg">Тоҷикӣ<small>TG</small></a></div></details>
+<button class="tbtn" type="button" aria-label="Light / dark mode" title="Light / dark mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+</div>
+<button class="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header><nav class="subnav"><div class="wrap">
+<a class="sn-brand" href="#top"><img src="../../assets/img/osonpdf.png" alt="" width="24" height="24">OsonPDF</a>
+<div class="sn-links"><a href="#features">Features</a><a href="#install">Install</a><a href="#buy">Buy</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+<a class="btn sm" href="https://t.me/OsonPDF1_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download</a>
+</div></nav>
+<main id="top">
+<section class="hero classic pdf"><div class="wrap hero-grid">
+<div>
+<p class="eyebrow"><img src="../../assets/img/osonpdf.png" alt="" width="20" height="20"> OsonPDF</p>
+<h1>AutoCAD sheets to PDF <span>in one click</span></h1>
+<p class="lead">OsonPDF finds every drawing sheet in Model space and outputs them to a single PDF file or to a printer. No need to plot each sheet separately.</p>
+<div class="cta">
+<a class="btn big" href="https://t.me/OsonPDF1_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.2z"/></svg>Download</a>
+<a class="btn big outline" href="#buy">Buy</a>
+</div>
+<p class="note">15-day free trial · AutoCAD 2015–2026 · Windows 10/11</p>
+</div>
+<figure class="shot"><img src="../../assets/img/osonpdf_list.png" alt="OsonPDF: list of found sheets" width="596" height="579"></figure>
+</div></section>
+<section class="stats"><div class="wrap"><ul><li>AutoCAD 2015–2026</li><li>16 interface languages</li><li>15 days free</li><li>Works offline</li></ul></div></section>
+
+<section id="features" class="sec"><div class="wrap">
+<h2 class="left">Features</h2>
+<div class="cards"><article class="card"><span class="code">Model</span><h3>Finds sheets automatically</h3><p>Whatever the frame is drawn with: Line, Polyline, blocks, dynamic blocks, СПДС formats. Nested and duplicated frames count as one.</p></article><article class="card"><span class="code">A2 1:120</span><h3>Sheet size and scale</h3><p>A4 … A0, extended sizes like A4x3 and non-standard sizes. The scale of an enlarged sheet is detected automatically; one drawing can mix scales.</p></article><article class="card"><span class="code">PDF</span><h3>One PDF file</h3><p>All sheets in your chosen order in one file, or each in its own file. Every page at its real size. Existing files are kept: new ones get _01, _02.</p></article><article class="card"><span class="code">Print</span><h3>Printer and plotter</h3><p>Auto paper: A3 sheets on A3 paper, A2 on A2. Fit to paper or 1:1, number of copies, reverse order.</p></article><article class="card"><span class="code">№</span><h3>Sheet list</h3><p>Sort, tick, reorder and zoom to the sheets found. Only the ticked ones go to PDF or the printer.</p></article><article class="card"><span class="code">⚡</span><h3>Quick PDF</h3><p>Creates one PDF with saved settings without opening a window — it only asks where to save the file.</p></article></div>
+</div></section>
+
+<section class="sec blueprint"><div class="wrap">
+<h2 class="left">PDF in 3 steps</h2>
+<ol class="steps"><li><h3>Open the DWG</h3><p>Open a drawing whose sheets are drawn in Model space.</p></li><li><h3>Check the scale</h3><p>Open the OsonPDF main window from the ribbon. If the drawing is 1:100, enter 100 or turn on the automatic mode.</p></li><li><h3>Press PDF</h3><p>The PDF is saved next to the DWG under the same name and opens when ready.</p></li></ol>
+<figure class="ribbon"><img src="../../assets/img/osonpdf_ribbon.png" alt="OsonPDF ribbon in AutoCAD" width="804" height="150" loading="lazy"></figure>
+</div></section>
+
+<section id="install" class="sec alt"><div class="wrap">
+<h2 class="left">Install</h2>
+<div class="install-row">
+<div class="req"><h3>System requirements</h3><ul><li>AutoCAD 2015–2026; also Civil 3D, Architecture, MEP and other AutoCAD-based products</li><li>Does not work in AutoCAD LT or AutoCAD for Mac</li><li>Windows 10 or 11, 64-bit</li><li>Internet is needed once — to start the trial and activate the key</li></ul></div>
+<div class="dlbox"><p class="muted">Download via the Telegram bot</p><p class="ver sm">@OsonPDF1_bot</p>
+<a class="btn big" href="https://t.me/OsonPDF1_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.2z"/></svg>Download</a><p class="muted small">15-day free trial</p></div>
+</div>
+</div></section>
+
+<section id="buy" class="sec"><div class="wrap buy">
+<div><h2 class="left">License</h2><p class="lead">Buy in the Telegram bot or in the plugin's OsonPDF → License window. Questions? Contact us.</p>
+<div class="cta"><a class="btn big" href="https://t.me/OsonPDF1_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.2z"/></svg>Telegram</a><a class="btn big outline" href="#contact">Contact</a></div></div>
+<ul class="lic"><li>15-day free trial with all features</li><li>1 key = 1 computer, 1 year</li><li>Works offline</li><li>Free updates while the license is active</li></ul>
+</div></section>
+
+<section id="faq" class="sec alt faq"><div class="wrap narrow">
+<h2 class="left">Frequently asked questions</h2>
+<details><summary>What if no sheets are found?</summary><p>Check the scale: an A3 sheet at 1:100 is drawn as 42000×29700, so with a wrong scale no sheets are found. The automatic mode detects the scale of each sheet separately.</p></details><details><summary>Do I always need internet?</summary><p>No. It is needed once to start the trial and activate the key; after that the plugin works offline.</p></details><details><summary>Can I use it on several computers?</summary><p>One key is for one computer. Each computer needs its own key.</p></details><details><summary>How do updates arrive?</summary><p>When a new version is out, AutoCAD tells you. Updates are free while the license is active; settings and license are kept.</p></details><details><summary>What if Telegram doesn't open?</summary><p>Write to us by e-mail — we'll help you download and buy.</p></details>
+</div></section>
+<section id="contact" class="sec"><div class="wrap narrow center">
+<h2>Contact</h2><p class="lead">Questions, suggestions and purchases:</p>
+<div class="contacts"><a class="contact" href="https://t.me/OsonApps_support" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.2z"/></svg><span>Telegram</span><small>@OsonApps_support</small></a><a class="contact" href="mailto:osonapps@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>E-mail</span><small>osonapps@gmail.com</small></a></div></div></section>
+</main><footer class="foot"><div class="wrap">
 <div class="fcol fmain"><a class="brand" href="../../en/"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f5f8b"/><circle cx="16" cy="15" r="7.5" fill="none" stroke="#fff" stroke-width="3"/><path d="M8 25.5h16" stroke="#7cc4f5" stroke-width="2.4" stroke-linecap="round"/></svg><b>oson</b><i>apps</i></a><p>Software for designers</p></div>
-<div class="fcol"><h4>Our products</h4><a href="../../en/cad/">OsonCAD</a><a href="../../en/pdf/">OsonPDF</a></div>
+<div class="fcol"><h4>Our products</h4><a href="../../en/cad/">OsonCAD</a><a href="../../en/pdf/">OsonPDF</a><a href="../../en/silai/">Silai Rahm</a><a href="../../en/aimpad/">AimPad</a></div>
 <div class="fcol"><h4>OsonCAD</h4><a href="../../en/cad/#features">Features</a><a href="../../en/cad/#install">Install</a><a href="../../en/cad/#buy">Buy</a><a href="../../en/cad/#faq">FAQ</a></div>
-<div class="fcol"><h4>Contact</h4><a href="https://t.me/OsonCAD_bot" target="_blank" rel="noopener">Telegram</a></div>
+<div class="fcol"><h4>Contact</h4><a href="https://t.me/OsonApps_support" target="_blank" rel="noopener">Telegram</a><a href="mailto:osonapps@gmail.com">osonapps@gmail.com</a></div>
 <div class="copy"><span>© 2026 Oson</span><span class="langs flangs"><a href="../../" data-lang="uz">O'zbekcha</a><a href="../../ru/" data-lang="ru">Русский</a><a href="../../en/" data-lang="en" class="on">English</a><a href="../../tg/" data-lang="tg">Тоҷикӣ</a></span></div>
 </div></footer>
 </body></html>

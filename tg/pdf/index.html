@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OsonPDF</title>
-<meta name="description" content="OsonPDF — барнома барои кор бо ҳуҷҷатҳои PDF.">
-<meta property="og:title" content="OsonPDF">
-<meta property="og:description" content="OsonPDF — барнома барои кор бо ҳуҷҷатҳои PDF.">
+<title>OsonPDF — форматҳои AutoCAD ба PDF бо як пахш</title>
+<meta name="description" content="OsonPDF: плагин барои AutoCAD 2015–2026. Форматҳоро дар Model худаш меёбад, ба як файли PDF муттаҳид мекунад ва ба принтер мебарорад. 15 рӯз ройгон.">
+<meta property="og:title" content="OsonPDF — форматҳои AutoCAD ба PDF бо як пахш">
+<meta property="og:description" content="OsonPDF: плагин барои AutoCAD 2015–2026. Форматҳоро дар Model худаш меёбад, ба як файли PDF муттаҳид мекунад ва ба принтер мебарорад. 15 рӯз ройгон.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://osonapps.uz/tg/pdf/">
 <link rel="alternate" hreflang="uz" href="https://osonapps.uz/pdf/">
@@ -14,23 +14,77 @@
 <link rel="alternate" hreflang="en" href="https://osonapps.uz/en/pdf/">
 <link rel="alternate" hreflang="tg" href="https://osonapps.uz/tg/pdf/">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="../../assets/style.css">
 <script defer src="../../assets/site.js"></script>
 </head>
-<body><header class="top sticky"><div class="wrap">
+<body><div class="beta" role="note"><div class="wrap"><span class="beta-tag">BETA</span><span class="beta-l">Сайт дар версияи бета кор мекунад — агар хато ё камбудӣ бинед, ба мо нависед.</span><span class="beta-s">Сайт дар версияи бета</span> <a href="https://t.me/OsonApps_support" target="_blank" rel="noopener">Навиштан →</a></div></div><header class="top"><div class="wrap">
 <a class="brand" href="../../tg/"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f5f8b"/><circle cx="16" cy="15" r="7.5" fill="none" stroke="#fff" stroke-width="3"/><path d="M8 25.5h16" stroke="#7cc4f5" stroke-width="2.4" stroke-linecap="round"/></svg><b>oson</b><i>apps</i></a>
-<nav class="menu" id="menu"><a href="../../tg/cad/">OsonCAD</a><a href="../../tg/pdf/" class="on">OsonPDF</a><a href="../../tg/cad/#contact">Тамос</a></nav>
-<div class="langs"><a href="../../pdf/" data-lang="uz">UZ</a><a href="../../ru/pdf/" data-lang="ru">RU</a><a href="../../en/pdf/" data-lang="en">EN</a><a href="../../tg/pdf/" data-lang="tg" class="on" aria-current="true">TG</a></div>
-<button class="burger" aria-label="menu" aria-controls="menu"><i></i><i></i><i></i></button>
-</div></header>
-<main><section class="hero dark tall"><div class="wrap narrow center">
-<img class="biglogo" src="../../assets/img/osonpdf.png" alt="OsonPDF" width="112" height="112"><h1>OsonPDF</h1><p class="lead">Маълумоти муфассал ба наздикӣ дар ин саҳифа пайдо мешавад.</p>
-<div class="cta center"><a class="btn big outline" href="../../tg/cad/">OsonCAD →</a></div>
-</div></section></main><footer class="foot"><div class="wrap">
+<nav class="menu" id="menu"><a href="../../tg/cad/">OsonCAD</a><a href="../../tg/pdf/" class="on">OsonPDF</a><a href="../../tg/silai/">Silai Rahm</a><a href="../../tg/aimpad/">AimPad</a><a href="#contact">Тамос</a></nav>
+<div class="hdr-r">
+<details class="lang"><summary aria-label="Забон"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.6 5.7 3.6 9s-1.1 6.3-3.6 9c-2.5-2.7-3.6-5.7-3.6-9S9.5 5.7 12 3z"/></g></svg>TG<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary><div class="lmenu langs"><a href="../../pdf/" hreflang="uz" data-lang="uz">O'zbekcha<small>UZ</small></a><a href="../../ru/pdf/" hreflang="ru" data-lang="ru">Русский<small>RU</small></a><a href="../../en/pdf/" hreflang="en" data-lang="en">English<small>EN</small></a><a href="../../tg/pdf/" hreflang="tg" data-lang="tg" class="on" aria-current="true">Тоҷикӣ<small>TG</small></a></div></details>
+<button class="tbtn" type="button" aria-label="Ҳолати равшан / торик" title="Ҳолати равшан / торик"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+</div>
+<button class="burger" type="button" aria-label="Меню" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header><nav class="subnav"><div class="wrap">
+<a class="sn-brand" href="#top"><img src="../../assets/img/osonpdf.png" alt="" width="24" height="24">OsonPDF</a>
+<div class="sn-links"><a href="#features">Имкониятҳо</a><a href="#install">Насб</a><a href="#buy">Харидан</a><a href="#faq">Саволҳо</a><a href="#contact">Тамос</a></div>
+<a class="btn sm" href="https://t.me/OsonPDF1_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Боргирӣ</a>
+</div></nav>
+<main id="top">
+<section class="hero classic pdf"><div class="wrap hero-grid">
+<div>
+<p class="eyebrow"><img src="../../assets/img/osonpdf.png" alt="" width="20" height="20"> OsonPDF</p>
+<h1>Форматҳои AutoCAD ба PDF <span>бо як пахш</span></h1>
+<p class="lead">OsonPDF ҳамаи варақҳои нақшаро дар Model худаш меёбад ва онҳоро ба як файли PDF ё ба принтер мебарорад. Ҳар як варақро алоҳида чоп кардан лозим нест.</p>
+<div class="cta">
+<a class="btn big" href="https://t.me/OsonPDF1_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.2z"/></svg>Боргирӣ</a>
+<a class="btn big outline" href="#buy">Харидан</a>
+</div>
+<p class="note">15 рӯз ройгон · AutoCAD 2015–2026 · Windows 10/11</p>
+</div>
+<figure class="shot"><img src="../../assets/img/osonpdf_list.png" alt="OsonPDF: рӯйхати форматҳои ёфтшуда" width="596" height="579"></figure>
+</div></section>
+<section class="stats"><div class="wrap"><ul><li>AutoCAD 2015–2026</li><li>Интерфейс бо 16 забон</li><li>15 рӯз ройгон</li><li>Бе интернет кор мекунад</li></ul></div></section>
+
+<section id="features" class="sec"><div class="wrap">
+<h2 class="left">Имкониятҳо</h2>
+<div class="cards"><article class="card"><span class="code">Model</span><h3>Форматҳоро худаш меёбад</h3><p>Чаҳорчӯба бо чӣ кашида шуда бошад ҳам: Line, Polyline, блокҳо, блокҳои динамикӣ, форматҳои СПДС. Чаҳорчӯбаҳои дарунӣ ва дубора кашидашуда як ҳисоб мешаванд.</p></article><article class="card"><span class="code">A2 1:120</span><h3>Номи формат ва миқёс</h3><p>A4 … A0, форматҳои дарозшуда мисли A4x3 ва андозаҳои ғайристандартӣ. Миқёси формати калоншуда худкор муайян мешавад; дар як нақша миқёсҳои гуногун низ мумкин аст.</p></article><article class="card"><span class="code">PDF</span><h3>Як файли PDF</h3><p>Ҳамаи форматҳо бо тартиби интихобшуда дар як файл ё ҳар кадом дар файли алоҳида. Ҳар саҳифа бо андозаи воқеии худ. Файли кӯҳна нест намешавад: ба файли нав _01, _02 илова мешавад.</p></article><article class="card"><span class="code">Print</span><h3>Принтер ва плоттер</h3><p>Коғази худкор: формати A3 ба коғази A3, A2 — ба A2. Ба коғаз ҷо кардан ё 1:1, шумораи нусхаҳо, чоп бо тартиби баръакс.</p></article><article class="card"><span class="code">№</span><h3>Рӯйхати форматҳо</h3><p>Форматҳои ёфтшударо мураттаб кунед, қайд кунед, тартибашонро иваз кунед ва дар экран бинед. Танҳо қайдшудаҳо ба PDF ё принтер фиристода мешаванд.</p></article><article class="card"><span class="code">⚡</span><h3>PDF-и зуд</h3><p>Бе кушодани равзана, бо танзимоти захирашуда як PDF месозад — танҳо мепурсад, ки файл куҷо захира шавад.</p></article></div>
+</div></section>
+
+<section class="sec blueprint"><div class="wrap">
+<h2 class="left">PDF дар 3 қадам</h2>
+<ol class="steps"><li><h3>DWG-ро кушоед</h3><p>Нақшаеро, ки форматҳояш дар Model кашида шудаанд, дар AutoCAD кушоед.</p></li><li><h3>Миқёсро санҷед</h3><p>Равзанаи асосии OsonPDF-ро аз лента кушоед. Агар нақша дар миқёси 1:100 бошад, 100 нависед ё речаи худкорро фаъол кунед.</p></li><li><h3>PDF-ро пахш кунед</h3><p>PDF дар паҳлӯи DWG бо ҳамон ном захира мешавад ва вақте тайёр шуд, худаш кушода мешавад.</p></li></ol>
+<figure class="ribbon"><img src="../../assets/img/osonpdf_ribbon.png" alt="Лентаи OsonPDF дар AutoCAD" width="804" height="150" loading="lazy"></figure>
+</div></section>
+
+<section id="install" class="sec alt"><div class="wrap">
+<h2 class="left">Насб</h2>
+<div class="install-row">
+<div class="req"><h3>Талаботи система</h3><ul><li>AutoCAD 2015–2026; инчунин Civil 3D, Architecture, MEP ва дигар барномаҳо дар асоси AutoCAD</li><li>Дар AutoCAD LT ва AutoCAD барои Mac кор намекунад</li><li>Windows 10 ё 11, 64-bit</li><li>Интернет як бор лозим аст — барои оғози озмоиш ва фаъол кардани калид</li></ul></div>
+<div class="dlbox"><p class="muted">Боргирӣ — тавассути боти Telegram</p><p class="ver sm">@OsonPDF1_bot</p>
+<a class="btn big" href="https://t.me/OsonPDF1_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.2z"/></svg>Боргирӣ</a><p class="muted small">15 рӯз ройгон</p></div>
+</div>
+</div></section>
+
+<section id="buy" class="sec"><div class="wrap buy">
+<div><h2 class="left">Иҷозатнома</h2><p class="lead">Харидан мумкин аст дар боти Telegram ё дар равзанаи «Иҷозатнома»-и плагин. Агар савол бошад, бо мо тамос гиред.</p>
+<div class="cta"><a class="btn big" href="https://t.me/OsonPDF1_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.2z"/></svg>Telegram</a><a class="btn big outline" href="#contact">Тамос</a></div></div>
+<ul class="lic"><li>15 рӯз озмоиши ройгон — бо ҳамаи имкониятҳо</li><li>1 калид = 1 компютер, 1 сол</li><li>Бе интернет кор мекунад</li><li>Дар давраи иҷозатнома навсозиҳо ройгон</li></ul>
+</div></section>
+
+<section id="faq" class="sec alt faq"><div class="wrap narrow">
+<h2 class="left">Саволҳои маъмул</h2>
+<details><summary>Агар форматҳо ёфт нашаванд?</summary><p>Миқёсро санҷед: формати A3 дар миқёси 1:100 бо андозаи 42000×29700 кашида мешавад, бинобар ин бо миқёси нодуруст форматҳо ёфт намешаванд. Речаи худкор миқёси ҳар форматро алоҳида муайян мекунад.</p></details><details><summary>Оё интернет ҳамеша лозим аст?</summary><p>Не. Он як бор лозим аст — барои оғози озмоиш ва фаъол кардани калид, баъд плагин бе интернет кор мекунад.</p></details><details><summary>Оё дар якчанд компютер истифода бурдан мумкин аст?</summary><p>Як калид барои як компютер. Барои ҳар компютер калиди алоҳида лозим аст.</p></details><details><summary>Навсозиҳо чӣ тавр меоянд?</summary><p>Вақте версияи нав мебарояд, AutoCAD худаш хабар медиҳад. Дар давраи иҷозатнома навсозиҳо ройгонанд; танзимот ва иҷозатнома нигоҳ дошта мешаванд.</p></details><details><summary>Агар Telegram кушода нашавад?</summary><p>Ба мо тавассути e-mail нависед — дар боргирӣ ва харид кумак мекунем.</p></details>
+</div></section>
+<section id="contact" class="sec"><div class="wrap narrow center">
+<h2>Тамос</h2><p class="lead">Савол, пешниҳод ва харид:</p>
+<div class="contacts"><a class="contact" href="https://t.me/OsonApps_support" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.2z"/></svg><span>Telegram</span><small>@OsonApps_support</small></a><a class="contact" href="mailto:osonapps@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>E-mail</span><small>osonapps@gmail.com</small></a></div></div></section>
+</main><footer class="foot"><div class="wrap">
 <div class="fcol fmain"><a class="brand" href="../../tg/"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f5f8b"/><circle cx="16" cy="15" r="7.5" fill="none" stroke="#fff" stroke-width="3"/><path d="M8 25.5h16" stroke="#7cc4f5" stroke-width="2.4" stroke-linecap="round"/></svg><b>oson</b><i>apps</i></a><p>Барномаҳо барои лоиҳакашон</p></div>
-<div class="fcol"><h4>Барномаҳои мо</h4><a href="../../tg/cad/">OsonCAD</a><a href="../../tg/pdf/">OsonPDF</a></div>
+<div class="fcol"><h4>Барномаҳои мо</h4><a href="../../tg/cad/">OsonCAD</a><a href="../../tg/pdf/">OsonPDF</a><a href="../../tg/silai/">Silai Rahm</a><a href="../../tg/aimpad/">AimPad</a></div>
 <div class="fcol"><h4>OsonCAD</h4><a href="../../tg/cad/#features">Имкониятҳо</a><a href="../../tg/cad/#install">Насб</a><a href="../../tg/cad/#buy">Харидан</a><a href="../../tg/cad/#faq">Саволҳо</a></div>
-<div class="fcol"><h4>Тамос</h4><a href="https://t.me/OsonCAD_bot" target="_blank" rel="noopener">Telegram</a></div>
+<div class="fcol"><h4>Тамос</h4><a href="https://t.me/OsonApps_support" target="_blank" rel="noopener">Telegram</a><a href="mailto:osonapps@gmail.com">osonapps@gmail.com</a></div>
 <div class="copy"><span>© 2026 Oson</span><span class="langs flangs"><a href="../../" data-lang="uz">O'zbekcha</a><a href="../../ru/" data-lang="ru">Русский</a><a href="../../en/" data-lang="en">English</a><a href="../../tg/" data-lang="tg" class="on">Тоҷикӣ</a></span></div>
 </div></footer>
 </body></html>

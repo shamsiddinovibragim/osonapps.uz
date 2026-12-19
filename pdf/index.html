@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OsonPDF</title>
-<meta name="description" content="OsonPDF — PDF hujjatlar bilan ishlash uchun dastur.">
-<meta property="og:title" content="OsonPDF">
-<meta property="og:description" content="OsonPDF — PDF hujjatlar bilan ishlash uchun dastur.">
+<title>OsonPDF — AutoCAD formatlarini bir bosishda PDF qilish</title>
+<meta name="description" content="OsonPDF: AutoCAD 2015–2026 uchun plagin. Model'dagi formatlarni o'zi topadi, bitta PDF faylga birlashtiradi va printerga chiqaradi. 15 kun bepul.">
+<meta property="og:title" content="OsonPDF — AutoCAD formatlarini bir bosishda PDF qilish">
+<meta property="og:description" content="OsonPDF: AutoCAD 2015–2026 uchun plagin. Model'dagi formatlarni o'zi topadi, bitta PDF faylga birlashtiradi va printerga chiqaradi. 15 kun bepul.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://osonapps.uz/pdf/">
 <link rel="alternate" hreflang="uz" href="https://osonapps.uz/pdf/">
@@ -14,23 +14,77 @@
 <link rel="alternate" hreflang="en" href="https://osonapps.uz/en/pdf/">
 <link rel="alternate" hreflang="tg" href="https://osonapps.uz/tg/pdf/">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css">
 <script defer src="../assets/site.js"></script>
 </head>
-<body><header class="top sticky"><div class="wrap">
+<body><div class="beta" role="note"><div class="wrap"><span class="beta-tag">BETA</span><span class="beta-l">Sayt beta versiyada ishlamoqda — xato yoki kamchilik ko'rsangiz, bizga yozing.</span><span class="beta-s">Sayt beta versiyada</span> <a href="https://t.me/OsonApps_support" target="_blank" rel="noopener">Yozish →</a></div></div><header class="top"><div class="wrap">
 <a class="brand" href="../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f5f8b"/><circle cx="16" cy="15" r="7.5" fill="none" stroke="#fff" stroke-width="3"/><path d="M8 25.5h16" stroke="#7cc4f5" stroke-width="2.4" stroke-linecap="round"/></svg><b>oson</b><i>apps</i></a>
-<nav class="menu" id="menu"><a href="../cad/">OsonCAD</a><a href="../pdf/" class="on">OsonPDF</a><a href="../cad/#contact">Aloqa</a></nav>
-<div class="langs"><a href="../pdf/" data-lang="uz" class="on" aria-current="true">UZ</a><a href="../ru/pdf/" data-lang="ru">RU</a><a href="../en/pdf/" data-lang="en">EN</a><a href="../tg/pdf/" data-lang="tg">TG</a></div>
-<button class="burger" aria-label="menu" aria-controls="menu"><i></i><i></i><i></i></button>
-</div></header>
-<main><section class="hero dark tall"><div class="wrap narrow center">
-<img class="biglogo" src="../assets/img/osonpdf.png" alt="OsonPDF" width="112" height="112"><h1>OsonPDF</h1><p class="lead">Batafsil ma'lumot tez orada shu sahifada bo'ladi.</p>
-<div class="cta center"><a class="btn big outline" href="../cad/">OsonCAD →</a></div>
-</div></section></main><footer class="foot"><div class="wrap">
+<nav class="menu" id="menu"><a href="../cad/">OsonCAD</a><a href="../pdf/" class="on">OsonPDF</a><a href="../silai/">Silai Rahm</a><a href="../aimpad/">AimPad</a><a href="#contact">Aloqa</a></nav>
+<div class="hdr-r">
+<details class="lang"><summary aria-label="Til"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.6 5.7 3.6 9s-1.1 6.3-3.6 9c-2.5-2.7-3.6-5.7-3.6-9S9.5 5.7 12 3z"/></g></svg>UZ<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary><div class="lmenu langs"><a href="../pdf/" hreflang="uz" data-lang="uz" class="on" aria-current="true">O'zbekcha<small>UZ</small></a><a href="../ru/pdf/" hreflang="ru" data-lang="ru">Русский<small>RU</small></a><a href="../en/pdf/" hreflang="en" data-lang="en">English<small>EN</small></a><a href="../tg/pdf/" hreflang="tg" data-lang="tg">Тоҷикӣ<small>TG</small></a></div></details>
+<button class="tbtn" type="button" aria-label="Yorug' / qorong'i rejim" title="Yorug' / qorong'i rejim"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+</div>
+<button class="burger" type="button" aria-label="Menyu" aria-controls="menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header><nav class="subnav"><div class="wrap">
+<a class="sn-brand" href="#top"><img src="../assets/img/osonpdf.png" alt="" width="24" height="24">OsonPDF</a>
+<div class="sn-links"><a href="#features">Imkoniyatlar</a><a href="#install">O'rnatish</a><a href="#buy">Sotib olish</a><a href="#faq">Savollar</a><a href="#contact">Aloqa</a></div>
+<a class="btn sm" href="https://t.me/OsonPDF1_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Yuklab olish</a>
+</div></nav>
+<main id="top">
+<section class="hero classic pdf"><div class="wrap hero-grid">
+<div>
+<p class="eyebrow"><img src="../assets/img/osonpdf.png" alt="" width="20" height="20"> OsonPDF</p>
+<h1>AutoCAD formatlarini <span>bir bosishda</span> PDF qiling</h1>
+<p class="lead">OsonPDF Model'dagi barcha chizma varaqlarini o'zi topadi va ularni bitta PDF faylga yoki printerga chiqaradi. Har bir listni alohida plot qilish shart emas.</p>
+<div class="cta">
+<a class="btn big" href="https://t.me/OsonPDF1_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.2z"/></svg>Yuklab olish</a>
+<a class="btn big outline" href="#buy">Sotib olish</a>
+</div>
+<p class="note">15 kun bepul sinov · AutoCAD 2015–2026 · Windows 10/11</p>
+</div>
+<figure class="shot"><img src="../assets/img/osonpdf_list.png" alt="OsonPDF: topilgan formatlar ro'yxati" width="596" height="579"></figure>
+</div></section>
+<section class="stats"><div class="wrap"><ul><li>AutoCAD 2015–2026</li><li>16 tilda interfeys</li><li>15 kun bepul</li><li>Internetsiz ishlaydi</li></ul></div></section>
+
+<section id="features" class="sec"><div class="wrap">
+<h2 class="left">Imkoniyatlar</h2>
+<div class="cards"><article class="card"><span class="code">Model</span><h3>Formatlarni o'zi topadi</h3><p>Ramka nima bilan chizilganidan qat'i nazar: Line, Polyline, bloklar, dinamik bloklar, СПДС formatlari. Bir-birining ichidagi va ikki marta chizilgan ramkalar bitta deb olinadi.</p></article><article class="card"><span class="code">A2 1:120</span><h3>Format nomi va masshtab</h3><p>A4 … A0, A4x3 kabi cho'zilgan va nostandart formatlar. Kattalashtirilgan formatning masshtabini o'zi aniqlaydi, bitta chizmada turli masshtablar ham bo'lishi mumkin.</p></article><article class="card"><span class="code">PDF</span><h3>Bitta PDF fayl</h3><p>Barcha formatlar tanlangan tartibda bitta faylga yoki har biri alohida faylga. Har bir sahifa o'z haqiqiy o'lchamida. Eski fayl o'chmaydi: yangisiga _01, _02 qo'shiladi.</p></article><article class="card"><span class="code">Print</span><h3>Printer va plotter</h3><p>Avto qog'oz: A3 format A3 qog'ozga, A2 — A2 ga chiqadi. Qog'ozga sig'dirish yoki 1:1, nusxalar soni, teskari tartibda chop etish.</p></article><article class="card"><span class="code">№</span><h3>Formatlar ro'yxati</h3><p>Topilgan formatlarni saralang, belgilang, tartibini o'zgartiring va ekranda ko'ring. PDF yoki printerga faqat belgilanganlari yuboriladi.</p></article><article class="card"><span class="code">⚡</span><h3>Tez PDF</h3><p>Oyna ochmasdan, saqlangan sozlamalar bilan bitta PDF yaratadi — faqat fayl qayerga saqlanishini so'raydi.</p></article></div>
+</div></section>
+
+<section class="sec blueprint"><div class="wrap">
+<h2 class="left">3 qadamda PDF</h2>
+<ol class="steps"><li><h3>DWG faylni oching</h3><p>Formatlari Model'da chizilgan chizmani AutoCAD'da oching.</p></li><li><h3>Masshtabni tekshiring</h3><p>Lentadagi «Formatlarni PDF qilish» tugmasini bosing. Chizma 1:100 da bo'lsa, masshtabga 100 yozing yoki «Avto» ni belgilang.</p></li><li><h3>PDF tugmasini bosing</h3><p>PDF fayl DWG yonida, shu nom bilan saqlanadi va tayyor bo'lgach o'zi ochiladi.</p></li></ol>
+<figure class="ribbon"><img src="../assets/img/osonpdf_ribbon.png" alt="AutoCAD'dagi OsonPDF lentasi" width="804" height="150" loading="lazy"></figure>
+</div></section>
+
+<section id="install" class="sec alt"><div class="wrap">
+<h2 class="left">O'rnatish</h2>
+<div class="install-row">
+<div class="req"><h3>Tizim talablari</h3><ul><li>AutoCAD 2015–2026; Civil 3D, Architecture, MEP va boshqa AutoCAD asosidagi dasturlar ham</li><li>AutoCAD LT va Mac uchun AutoCAD'da ishlamaydi</li><li>Windows 10 yoki 11, 64-bit</li><li>Internet faqat sinovni boshlash va kalitni faollashtirish uchun bir marta kerak</li></ul></div>
+<div class="dlbox"><p class="muted">Yuklab olish — Telegram bot orqali</p><p class="ver sm">@OsonPDF1_bot</p>
+<a class="btn big" href="https://t.me/OsonPDF1_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.2z"/></svg>Yuklab olish</a><p class="muted small">15 kun bepul sinov</p></div>
+</div>
+</div></section>
+
+<section id="buy" class="sec"><div class="wrap buy">
+<div><h2 class="left">Litsenziya</h2><p class="lead">Sotib olish — Telegram botda yoki plagindagi OsonPDF → Litsenziya oynasida. Savollar bo'lsa, biz bilan bog'laning.</p>
+<div class="cta"><a class="btn big" href="https://t.me/OsonPDF1_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.2z"/></svg>Telegram</a><a class="btn big outline" href="#contact">Aloqa</a></div></div>
+<ul class="lic"><li>15 kunlik bepul sinov — barcha imkoniyatlar bilan</li><li>1 kalit = 1 kompyuter, 1 yil</li><li>Internetsiz ishlaydi</li><li>Litsenziya davrida yangilanishlar bepul</li></ul>
+</div></section>
+
+<section id="faq" class="sec alt faq"><div class="wrap narrow">
+<h2 class="left">Ko'p beriladigan savollar</h2>
+<details><summary>Formatlar topilmasa nima qilaman?</summary><p>Masshtabni tekshiring: 1:100 dagi A3 format chizmada 42000×29700 bo'lib chiziladi, shuning uchun masshtab noto'g'ri bo'lsa formatlar topilmaydi. «Avto» rejimi har bir formatning masshtabini alohida aniqlaydi.</p></details><details><summary>Internet doim kerakmi?</summary><p>Yo'q. Faqat sinovni boshlash va kalitni faollashtirish uchun bir marta kerak, keyin plagin internetsiz ishlaydi.</p></details><details><summary>Bir nechta kompyuterda ishlatsa bo'ladimi?</summary><p>Bitta kalit bitta kompyuter uchun. Har bir kompyuterga alohida kalit kerak.</p></details><details><summary>Yangilanishlar qanday keladi?</summary><p>Yangi versiya chiqsa, AutoCAD o'zi xabar beradi. Litsenziya amal qilgan davrda yangilanishlar bepul; sozlamalar va litsenziya saqlanib qoladi.</p></details><details><summary>Telegram ochilmasa-chi?</summary><p>Bizga e-mail orqali yozing — yuklab olish va sotib olishda yordam beramiz.</p></details>
+</div></section>
+<section id="contact" class="sec"><div class="wrap narrow center">
+<h2>Aloqa</h2><p class="lead">Savol, taklif yoki xarid bo'yicha yozing:</p>
+<div class="contacts"><a class="contact" href="https://t.me/OsonApps_support" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.2z"/></svg><span>Telegram</span><small>@OsonApps_support</small></a><a class="contact" href="mailto:osonapps@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>E-mail</span><small>osonapps@gmail.com</small></a></div></div></section>
+</main><footer class="foot"><div class="wrap">
 <div class="fcol fmain"><a class="brand" href="../"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f5f8b"/><circle cx="16" cy="15" r="7.5" fill="none" stroke="#fff" stroke-width="3"/><path d="M8 25.5h16" stroke="#7cc4f5" stroke-width="2.4" stroke-linecap="round"/></svg><b>oson</b><i>apps</i></a><p>Loyihachilar uchun dasturlar</p></div>
-<div class="fcol"><h4>Dasturlarimiz</h4><a href="../cad/">OsonCAD</a><a href="../pdf/">OsonPDF</a></div>
+<div class="fcol"><h4>Dasturlarimiz</h4><a href="../cad/">OsonCAD</a><a href="../pdf/">OsonPDF</a><a href="../silai/">Silai Rahm</a><a href="../aimpad/">AimPad</a></div>
 <div class="fcol"><h4>OsonCAD</h4><a href="../cad/#features">Imkoniyatlar</a><a href="../cad/#install">O'rnatish</a><a href="../cad/#buy">Sotib olish</a><a href="../cad/#faq">Savollar</a></div>
-<div class="fcol"><h4>Aloqa</h4><a href="https://t.me/OsonCAD_bot" target="_blank" rel="noopener">Telegram</a></div>
+<div class="fcol"><h4>Aloqa</h4><a href="https://t.me/OsonApps_support" target="_blank" rel="noopener">Telegram</a><a href="mailto:osonapps@gmail.com">osonapps@gmail.com</a></div>
 <div class="copy"><span>© 2026 Oson</span><span class="langs flangs"><a href="../" data-lang="uz" class="on">O'zbekcha</a><a href="../ru/" data-lang="ru">Русский</a><a href="../en/" data-lang="en">English</a><a href="../tg/" data-lang="tg">Тоҷикӣ</a></span></div>
 </div></footer>
 </body></html>
