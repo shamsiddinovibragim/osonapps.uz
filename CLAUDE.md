@@ -2,7 +2,7 @@
 
 "Oson" dasturlari oilasining rasmiy sayti: **OsonCAD** (AutoCAD plagini), **OsonPDF** (AutoCAD plagini) va
 **Silai Rahm** (Android ilova: oila shajarasi va qarindoshlar bilan bog'lanish eslatmasi, Google Play'da) va **AimPad**
-(Android ilova: o'yinlarda klaviatura / sichqoncha / gamepad'ni ekranga teginishga aylantiradi; Play'ga hali chiqmagan). Asosiy maqsad — Telegram
+(Android ilova: o'yinlarda klaviatura / sichqoncha / gamepad'ni ekranga teginishga aylantiradi; Google Play'da). Asosiy maqsad — Telegram
 bloklangan mamlakatlardagi (Rossiya va b.) foydalanuvchilar ham dasturni yuklab olishi, ma'lumot olishi va sotib olish
 uchun bog'lanishi. Foydalanuvchiga **o'zbekcha (lotin)**, qisqa javob ber. Kod izohlari o'zbekcha.
 
@@ -97,7 +97,7 @@ Boshqa kompaniyalarning logosi, shrifti, matni, rasmlari **ko'chirilmaydi**.
 - Silai Rahm: faqat Google Play havolasi (`CFG.silaiPlay`). Matnlar ilovaning Play do'kon tavsifidan; oyat / hadis matnini
   o'zingdan yozma — faqat do'kon matnidagisi (tojikchasi tarjima, foydalanuvchi tekshiradi).
 - AimPad: matnlar Play do'kon tavsifidan. O'yin nomlari / logotiplari yozilmaydi; "cheat", "aimbot" kabi so'zlar ishlatilmaydi;
-  "Muhim" bo'limidagi ogohlantirish (o'yin qoidalari, javobgarlik) olib tashlanmaydi. `CFG.aimpadPlay` bo'sh — "Tez orada".
+  "Muhim" bo'limidagi ogohlantirish (o'yin qoidalari, javobgarlik) olib tashlanmaydi. Faqat Google Play havolasi (`CFG.aimpadPlay`; bo'sh bo'lsa — "Tez orada").
 - OsonCAD versiyasi saytda **botda chop etilgan** versiya bilan bir xil bo'lsin (yuklab olish aynan shuni beradi).
   Tekshirish: `curl -s https://api.osonapps.uz/api/latest` (2-qator — versiya). Mos kelmasa `CFG.cadVersion`/`cadDate`
   ni yangilab, qayta yig'.

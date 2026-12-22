@@ -18,8 +18,8 @@ const CFG = {
   stats: "https://dl.osonapps.uz",
   // Silai Rahm (Android) Google Play sahifasi
   silaiPlay: "https://play.google.com/store/apps/details?id=uz.silairahm.app",
-  // AimPad (Android): Google Play havolasi ilova chiqqach yoziladi; bo'sh bo'lsa "Tez orada" ko'rsatiladi
-  aimpadPlay: "",  // OsonPDF: yuklab olish va sotib olish (bot)
+  // AimPad (Android) Google Play sahifasi; bo'sh bo'lsa "Tez orada" ko'rsatiladi
+  aimpadPlay: "https://play.google.com/store/apps/details?id=uz.ibrohim.gamemapper",
   email: "osonapps@gmail.com",   // bo'sh bo'lsa ko'rsatilmaydi
   phone: "",
   cname: true,  // domen DNS Cloudflare orqali GitHub Pages ga ulangan (2026-12-19)

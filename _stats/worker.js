@@ -217,7 +217,7 @@ async function panel(request, env, url) {
   const maxV = Math.max(1, ...Object.values(byDay).map((o) => o.visit));
   const rows = days.map((day) => {
     const o = byDay[day] || { visit: 0, pv: 0, cad: 0, pdf: 0 };
-    return `<tr><td>${day.slice(5)}</td><td class="bar"><span style="width:${(o.visit / maxV) * 100}%"></span><b>${o.visit}</b></td><td>${o.pv}</td><td>${o.cad || ""}</td><td>${o.pdf || ""}</td></tr>`;
+    return `<tr><td>${dayLabel(day)}</td><td class="bar"><span style="width:${(o.visit / maxV) * 100}%"></span><b>${o.visit}</b></td><td>${o.pv}</td><td>${o.cad || ""}</td><td>${o.pdf || ""}</td></tr>`;
   }).join("");
 
   const list = (title, items) => `<section><h2>${title}</h2>${items.length
@@ -233,10 +233,10 @@ async function panel(request, env, url) {
   const langName = (v) => ({ uz: "O'zbekcha", ru: "Русский", en: "English", tg: "Тоҷикӣ" })[v] || "noma'lum";
 
   return page("osonapps — statistika", `<div class="wrap">
-<header><h1>oson<span>apps</span> — statistika</h1><nav class="tabs">${[7, 30, 90, 365].map((n) => `<a href="?d=${n}"${n === d ? ' class="on"' : ""}>${n} kun</a>`).join("")}</nav></header>
+<header><h1>oson<span>apps</span> — statistika</h1><div class="hr"><nav class="tabs">${[7, 30, 90, 365].map((n) => `<a href="?d=${n}"${n === d ? ' class="on"' : ""}>${n} kun</a>`).join("")}</nav><a class="out" href="/logout">Chiqish</a></div></header>
 <div class="cards">${cards}</div>
 <div class="grid">
-<section style="grid-row:span 3"><h2>Kunlar bo'yicha</h2><table><tr><th>Kun</th><th>Tashriflar</th><th>Ko'rishlar</th><th>CAD</th><th>PDF</th></tr>${rows}</table></section>
+<section style="grid-row:span 3"><h2>Kunlar bo'yicha</h2><table><tr><th>Sana</th><th>Tashriflar</th><th>Ko'rishlar</th><th>CAD</th><th>PDF</th></tr>${rows}</table></section>
 ${list("Qayerdan kelishgan", refs.map((r) => [esc(r.ref || "To'g'ridan-to'g'ri / noma'lum"), r.s]))}
 ${list("Davlatlar (tashriflar)", vCountries.map((r) => [countryName(r.country), r.s]))}
 ${list("Sahifalar (ko'rishlar)", pages.map((r) => [esc(r.k), r.s]))}
@@ -244,7 +244,7 @@ ${list("Yuklab olish — davlatlar", dlBy(dlCountries, "country", countryName))}
 ${list("Yuklab olish — sayt tili", dlBy(dlLangs, "ref", langName))}
 </div>
 <p class="foot">Vaqt — Toshkent (UTC+5). Tashrif — saytga tashqaridan kirish (bir kishi bir kunda bir necha marta kirsa, har biri sanaladi).
-Yuklab olish — saytdagi tugma bosilishi; plagin ichidan yangilash bu yerga kirmaydi. Botlar sanalmaydi. · <a href="/logout">Chiqish</a></p>
+Yuklab olish — saytdagi tugma bosilishi; plagin ichidan yangilash bu yerga kirmaydi. Botlar sanalmaydi.</p>
 </div>`, 200);
 }
 
@@ -257,6 +257,8 @@ header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:s
 h1{margin:0;font-size:22px}h1 span{color:#4aa6f2}h2{font-size:15px;margin:0 0 10px;color:#ffd23f;font-weight:600}
 .tabs a{color:#bbb;text-decoration:none;padding:6px 12px;border:1px solid #2a2f36;border-radius:20px;margin-left:6px;font-size:14px}
 .tabs a.on{background:#ffd23f;color:#000;border-color:#ffd23f}
+.hr{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.out{padding:9px 22px;border:1px solid #ff8a80;border-radius:8px;color:#ff8a80;text-decoration:none;font-weight:600;font-size:15px}.out:hover{background:#ff8a80;color:#000}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
 .card{background:#14181d;border:1px solid #23282f;border-radius:10px;padding:16px}
 .lbl{color:#9aa3ad;font-size:13px}.big{font-size:32px;font-weight:700;margin:4px 0}.sub{color:#9aa3ad;font-size:12px}
@@ -285,6 +287,16 @@ function page(title, body, status) {
       "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
     },
   });
+}
+
+// Sana: "Bugun", "Kecha", qolganlari "17-dekabr, payshanba"
+const OY = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+const HAFTA = ["yakshanba", "dushanba", "seshanba", "chorshanba", "payshanba", "juma", "shanba"];
+function dayLabel(day) {
+  if (day === today()) return "Bugun";
+  if (day === daysAgo(1)) return "Kecha";
+  const dt = new Date(day + "T00:00:00Z");
+  return `${dt.getUTCDate()}-${OY[dt.getUTCMonth()]}, ${HAFTA[dt.getUTCDay()]}`;
 }
 
 const fmt = (n) => String(n || 0).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
