@@ -10,6 +10,7 @@
   --hdr: #000; --hdr-t: #e6e6e6; --sub: rgba(8,8,8,.92);
   --bp: #000; --grid: rgba(255,255,255,.035);
   --draw-f: invert(1) brightness(1.15); --draw-b: screen;
+  --b3d-bg: radial-gradient(circle at 50% 40%, #1f2a35, #0d1217 75%);
   --canvas: #0b0b0b; --bar: #161616; --inv: #1a1a1a; --band: #1a1a1a; --pdf-glow: #4a1518;
   --radius: 8px; --pop: 0 16px 40px rgba(0,0,0,.5);
   --font: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
@@ -23,6 +24,7 @@ html[data-theme="light"] {
   --hdr: #fff; --hdr-t: #1a1a1a; --sub: rgba(255,255,255,.95);
   --bp: #f3f3f3; --grid: rgba(0,0,0,.05);
   --draw-f: none; --draw-b: multiply;
+  --b3d-bg: radial-gradient(circle at 50% 40%, #fff, #e6eaee 80%);
   --canvas: #fff; --bar: #ececec; --inv: #000; --band: #f5f5f5; --pdf-glow: #ffd6d6;
   --pop: 0 16px 40px rgba(0,0,0,.14);
 }
@@ -238,6 +240,39 @@ p { margin: 0 0 1em; }
 .vid figcaption { padding: 20px 22px 24px; }
 .vid h3 { margin: 0 0 6px; }
 .vid p { color: var(--muted); margin: 0; font-size: 15px; }
+/* OsonPDF: chapda vertikal video, o'ngda qadamlar */
+.howvid { display: grid; grid-template-columns: 350px 1fr; gap: 40px; align-items: center; margin-bottom: 32px; }
+.howvid .steps { grid-template-columns: 1fr; }
+/* Interaktiv 3D bino (assets/bino.js) */
+.b3d-sec .lead { margin-top: -14px; }
+.b3d { display: grid; grid-template-columns: 1.75fr 1fr; gap: 24px; align-items: start; margin: 32px 0 18px; }
+.b3d-stage { position: sticky; top: 76px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--b3d-bg); }
+.b3d-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; touch-action: pan-y; cursor: grab; }
+.b3d-stage canvas:active { cursor: grabbing; }
+.b3d-stage img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; transition: opacity .5s; }
+.b3d.ready canvas { opacity: 1; } .b3d.ready .b3d-stage img { opacity: 0; }
+.b3d-bar { position: absolute; left: 14px; right: 14px; bottom: 14px; display: none; align-items: center; justify-content: space-between; gap: 14px; pointer-events: none; }
+.b3d.ready .b3d-bar { display: flex; }
+.b3d-views, .b3d-range { pointer-events: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+.b3d-views { display: flex; padding: 4px; }
+.b3d-views button { font: 600 14px/1 var(--font); color: var(--text); background: none; border: 0; border-radius: 999px; padding: 9px 15px; cursor: pointer; }
+.b3d-views button:hover { color: var(--ink); }
+.b3d-views button[aria-pressed="true"] { background: var(--accent); color: #000; }
+.b3d-range { display: flex; align-items: center; gap: 12px; padding: 8px 18px; font-size: 14px; font-weight: 600; color: var(--text); }
+.b3d-range input { width: 130px; accent-color: var(--accent); cursor: pointer; }
+.b3d-range input:disabled { opacity: .35; cursor: default; }
+.b3d-parts { display: grid; gap: 8px; }
+.b3d-parts details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.b3d-parts details[open] { border-color: var(--accent); }
+.b3d-parts summary { list-style: none; display: flex; align-items: center; gap: 14px; padding: 13px 16px; cursor: pointer; color: var(--ink); font-weight: 700; }
+.b3d-parts summary::-webkit-details-marker { display: none; }
+.b3d-parts summary .code { margin: 0; min-width: 46px; text-align: center; }
+.b3d-parts ul { list-style: none; margin: 0; padding: 2px 16px 16px; display: grid; gap: 12px; }
+.b3d-parts li { display: grid; gap: 5px; justify-items: start; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.b3d-parts li button { font: 600 13px/1 Consolas, ui-monospace, monospace; color: var(--ink); background: var(--hover-bg); border: 1px solid var(--line-2); border-radius: 5px; padding: 6px 9px; cursor: pointer; }
+.b3d-parts li button:hover { border-color: var(--ink); }
+.b3d-parts li button.ok::after { content: " ✓"; }
+.b3d button:focus-visible, .b3d summary:focus-visible, .b3d input:focus-visible { outline: 2px solid var(--accent-t); outline-offset: 2px; }
 /* Beta lentasi (har sahifa tepasida) */
 .beta { background: var(--bg-alt); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.45; }
 .beta .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; padding-top: 7px; padding-bottom: 7px; }
@@ -309,7 +344,9 @@ p { margin: 0 0 1em; }
 .flangs a.on { color: #fff; background: rgba(255,255,255,.12); }
 
 @media (max-width: 980px) {
-  .install-row, .buy { grid-template-columns: 1fr; }
+  .install-row, .buy, .b3d { grid-template-columns: 1fr; }
+  .b3d-stage { z-index: 5; top: 68px; }
+  .howvid { grid-template-columns: 300px 1fr; gap: 24px; }
   .hero { padding: 64px 0 72px; }
   .hero-grid { grid-template-columns: 1fr; }
   .cards, .why { grid-template-columns: repeat(2, 1fr); }
@@ -322,8 +359,8 @@ p { margin: 0 0 1em; }
   .subnav .btn span, .subnav .btn { font-size: 0; gap: 0; padding: 8px; }
   .subnav .btn svg { width: 20px; height: 20px; }
 }
-@media (max-width: 760px) {
-  .wrap { padding: 0 20px; }
+/* Header burgerga planshetdayoq o'tadi: ruscha menyu ~800px dan torda sig'maydi */
+@media (max-width: 880px) {
   .top .wrap { gap: 10px; }
   .hdr-r { gap: 0; }
   .burger { display: block; margin-right: -8px; }
@@ -331,8 +368,17 @@ p { margin: 0 0 1em; }
   .menu.open { display: flex; }
   .menu a { padding: 15px 20px; border-top: 1px solid var(--line); border-bottom: 0; }
   .menu a.on { box-shadow: inset 3px 0 var(--accent); }
+}
+@media (max-width: 760px) {
+  .wrap { padding: 0 20px; }
   .cards, .why, .products { grid-template-columns: 1fr; }
-  .shots2 { grid-template-columns: 1fr; }
+  .shots2, .howvid { grid-template-columns: 1fr; }
+  .howvid .vid { width: 100%; max-width: 360px; margin: 0 auto; }
+  .b3d { gap: 14px; }
+  .b3d-stage img { aspect-ratio: 1 / 1; }
+  .b3d-bar { left: 8px; right: 8px; bottom: 8px; gap: 8px; }
+  .b3d-views button { padding: 9px 11px; font-size: 13px; }
+  .b3d-range { padding: 9px 12px; flex: 1; } .b3d-range span { display: none; } .b3d-range input { width: 100%; }
   .videos { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
   .beta { font-size: 12px; }
   .beta-l { display: none; } .beta-s { display: inline; }
@@ -344,4 +390,30 @@ p { margin: 0 0 1em; }
   .stats li { padding: 22px 14px; font-size: 16px; }
   .band-in { padding-top: 52px; padding-bottom: 52px; }
 }
+/* Tor telefonlar (320-400px): header bir qatorga sig'sin */
+@media (max-width: 400px) {
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  .btn.big { padding: 13px 18px; white-space: normal; text-align: center; }
+  .top .wrap { gap: 4px; }
+  .brand { font-size: 19px; }
+  .logo { width: 26px; height: 26px; }
+  .lang summary { padding: 8px 6px; gap: 4px; }
+  .tbtn { width: 34px; }
+}
+/* Katta monitorlar: kontent kengayadi, yozuv va tugmalar mutanosib kattalashadi (ekranning ~80%) */
+@media (min-width: 1680px) {
+  html { scroll-padding-top: 78px; }
+  body { zoom: 1.1; }
+  .wrap { max-width: 1420px; }
+}
+@media (min-width: 2200px) {
+  html { scroll-padding-top: 92px; }
+  body { zoom: 1.35; }
+  .wrap { max-width: 1500px; }
+}
+@media (min-width: 3200px) {
+  html { scroll-padding-top: 130px; }
+  body { zoom: 1.9; }
+}
+@media (min-width: 1680px) { .narrow { max-width: 960px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }

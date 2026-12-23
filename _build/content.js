@@ -64,6 +64,12 @@ const T = {
         ["Jadvallar o'zi yangilanadi", "Chizmani o'zgartirsangiz, spetsifikatsiya, eksplikatsiya va qaydnomalar yangilanadi."],
         ["To'rt tilda", "Interfeys o'zbek, rus, ingliz va tojik tillarida. Chizmadagi yozuvlar — ГОСТ bo'yicha rus tilida."],
       ],
+      // Interaktiv 3D bino (assets/bino.js); buyruqlar - CAD_PARTS / CAD_CMDS
+      b3d: { h: "Bino qismini bosing — qaysi buyruq chizishini ko'ring", lead: "Modelni aylantiring, qismlarga ajrating yoki rejaga o'ting.",
+        views: ["3D","Reja","Fasad"], explode: "Qismlarga ajratish", copy: "Buyruqni nusxalash",
+        alt: "Uch qavatli bino modeli: fundament, kolonnalar, yopma, devorlar, zinapoya va tom",
+        note: "Model — ko'rgazma. OsonCAD shu qismlarning chizma va jadvallarini AutoCAD'da tayyorlaydi.",
+        parts: ["Bosh reja","Fundament","O'qlar va kolonnalar","Yopma plitalari","Devor, eshik va deraza","Zinapoya va shaxta","Tom"] },
       videosH: "OsonCAD qanday ishlaydi", videosNote: "",
       videos: [
         ["Bosh reja (ГП)","Yo'llar, avtoturargoh, qoplama, loyiha va mavjud otmetkalar, kartogramma — qazish va to'kish hajmi avtomatik."],
@@ -118,6 +124,7 @@ const T = {
         ["PDF tugmasini bosing","PDF fayl DWG yonida, shu nom bilan saqlanadi va tayyor bo'lgach o'zi ochiladi."],
       ],
       listAlt: "OsonPDF: topilgan formatlar ro'yxati",
+      videoNote: "",
       ribbonAlt: "AutoCAD'dagi OsonPDF lentasi",
       reqH: "Tizim talablari",
       req: ["AutoCAD 2015–2026; Civil 3D, Architecture, MEP va boshqa AutoCAD asosidagi dasturlar ham","AutoCAD LT va Mac uchun AutoCAD'da ishlamaydi","Windows 10 yoki 11, 64-bit","Internet faqat sinovni boshlash va kalitni faollashtirish uchun bir marta kerak"],
@@ -247,6 +254,12 @@ const T = {
         ["Таблицы обновляются сами", "Изменили чертёж — спецификации, экспликации и ведомости обновятся."],
         ["Четыре языка", "Интерфейс на узбекском, русском, английском и таджикском. Надписи на чертеже — по ГОСТ на русском."],
       ],
+      // Interaktiv 3D bino (assets/bino.js); buyruqlar - CAD_PARTS / CAD_CMDS
+      b3d: { h: "Нажмите на часть здания — увидите, какой командой она чертится", lead: "Вращайте модель, разберите её на части или переключитесь на план.",
+        views: ["3D","План","Фасад"], explode: "Разобрать на части", copy: "Скопировать команду",
+        alt: "Модель трёхэтажного здания: фундамент, колонны, перекрытия, стены, лестница и кровля",
+        note: "Модель — для наглядности. Чертежи и таблицы этих частей OsonCAD готовит в AutoCAD.",
+        parts: ["Генплан","Фундамент","Оси и колонны","Плиты перекрытия","Стены, двери и окна","Лестница и шахта","Кровля"] },
       videosH: "Как работает OsonCAD", videosNote: "Надписи в видео — на узбекском языке.",
       videos: [
         ["Генплан (ГП)","Дороги, парковки, покрытия, проектные и существующие отметки, картограмма — объёмы выемки и насыпи автоматически."],
@@ -301,6 +314,7 @@ const T = {
         ["Нажмите PDF","PDF сохраняется рядом с DWG под тем же именем и открывается сам, когда готов."],
       ],
       listAlt: "OsonPDF: список найденных форматов",
+      videoNote: "Надписи в видео — на узбекском языке.",
       ribbonAlt: "Лента OsonPDF в AutoCAD",
       reqH: "Системные требования",
       req: ["AutoCAD 2015–2026; также Civil 3D, Architecture, MEP и другие программы на базе AutoCAD","Не работает в AutoCAD LT и AutoCAD для Mac","Windows 10 или 11, 64-bit","Интернет нужен один раз — чтобы начать пробный период и активировать ключ"],
@@ -430,6 +444,12 @@ const T = {
         ["Tables update themselves", "Change the drawing and schedules, room lists and bar schedules update."],
         ["Four languages", "Interface in Uzbek, Russian, English and Tajik. Drawing annotation follows GOST in Russian."],
       ],
+      // Interaktiv 3D bino (assets/bino.js); buyruqlar - CAD_PARTS / CAD_CMDS
+      b3d: { h: "Click a part of the building to see the command that draws it", lead: "Rotate the model, take it apart or switch to the plan.",
+        views: ["3D","Plan","Elevation"], explode: "Take apart", copy: "Copy command",
+        alt: "Model of a three-storey building: foundation, columns, slabs, walls, stairs and roof",
+        note: "The model is for illustration. OsonCAD prepares the drawings and tables of these parts in AutoCAD.",
+        parts: ["Site plan","Foundation","Axes and columns","Floor slabs","Walls, doors and windows","Stairs and shaft","Roof"] },
       videosH: "How OsonCAD works", videosNote: "On-screen text in the videos is in Uzbek.",
       videos: [
         ["Site plan (ГП)","Roads, parking, paving, design and existing levels, cut-and-fill cartogram — volumes calculated automatically."],
@@ -484,6 +504,7 @@ const T = {
         ["Press PDF","The PDF is saved next to the DWG under the same name and opens when ready."],
       ],
       listAlt: "OsonPDF: list of found sheets",
+      videoNote: "On-screen text in the video is in Uzbek.",
       ribbonAlt: "OsonPDF ribbon in AutoCAD",
       reqH: "System requirements",
       req: ["AutoCAD 2015–2026; also Civil 3D, Architecture, MEP and other AutoCAD-based products","Does not work in AutoCAD LT or AutoCAD for Mac","Windows 10 or 11, 64-bit","Internet is needed once — to start the trial and activate the key"],
@@ -613,6 +634,12 @@ const T = {
         ["Ҷадвалҳо худашон нав мешаванд", "Нақшаро тағйир диҳед — мушаххасот, экспликатсия ва қайдномаҳо нав мешаванд."],
         ["Бо чор забон", "Интерфейс бо забонҳои ӯзбекӣ, русӣ, англисӣ ва тоҷикӣ. Навиштаҷоти нақша — мувофиқи ГОСТ бо русӣ."],
       ],
+      // Interaktiv 3D bino (assets/bino.js); buyruqlar - CAD_PARTS / CAD_CMDS
+      b3d: { h: "Қисми биноро пахш кунед — бинед, ки кадом фармон онро мекашад", lead: "Моделро гардонед, ба қисмҳо ҷудо кунед ё ба нақша гузаред.",
+        views: ["3D","Нақша","Фасад"], explode: "Ба қисмҳо ҷудо кардан", copy: "Нусхаи фармон",
+        alt: "Модели бинои сеошёна: таҳкурсӣ, сутунҳо, болопӯш, деворҳо, зинапоя ва бом",
+        note: "Модель барои намоиш аст. Нақшаҳо ва ҷадвалҳои ин қисмҳоро OsonCAD дар AutoCAD тайёр мекунад.",
+        parts: ["Нақшаи генералӣ","Таҳкурсӣ","Тирҳо ва сутунҳо","Плитаҳои болопӯш","Девор, дар ва тиреза","Зинапоя ва шахта","Бом"] },
       videosH: "OsonCAD чӣ тавр кор мекунад", videosNote: "Навиштаҳои видео бо забони ӯзбекӣ.",
       videos: [
         ["Нақшаи генералӣ (ГП)","Роҳҳо, таваққуфгоҳ, рӯйпӯш, нишонаҳои лоиҳавӣ ва мавҷуда, картограмма — ҳаҷми кандан ва рехтан худкор."],
@@ -667,6 +694,7 @@ const T = {
         ["PDF-ро пахш кунед","PDF дар паҳлӯи DWG бо ҳамон ном захира мешавад ва вақте тайёр шуд, худаш кушода мешавад."],
       ],
       listAlt: "OsonPDF: рӯйхати форматҳои ёфтшуда",
+      videoNote: "Навиштаҳои видео бо забони ӯзбекӣ.",
       ribbonAlt: "Лентаи OsonPDF дар AutoCAD",
       reqH: "Талаботи система",
       req: ["AutoCAD 2015–2026; инчунин Civil 3D, Architecture, MEP ва дигар барномаҳо дар асоси AutoCAD","Дар AutoCAD LT ва AutoCAD барои Mac кор намекунад","Windows 10 ё 11, 64-bit","Интернет як бор лозим аст — барои оғози озмоиш ва фаъол кардани калид"],
@@ -759,4 +787,38 @@ const T = {
   },
 };
 
-module.exports = { CFG, T };
+// 3D bino qismlari (tartibi - bino.js dagi qism raqami, T[l].cad.b3d.parts bilan bir xil): bo'lim va buyruqlar.
+// Faqat botda chop etilgan versiyada bor buyruqlar yoziladi; tavsiflar - plaginning o'z tarjimalari (strings.tsv, tip.OC_...).
+const CAD_PARTS = [
+  ["ГП",["OC_GPBUILDING","OC_ROAD","OC_PARKING"]],
+  ["КЖ",["OC_FOUNDATION","OC_COLF","OC_STRIPF","OC_COLFSPEC"]],
+  ["АР",["OC_AXISGRID","OC_COLUMN","OC_EXPL_COLUMNS"]],
+  ["КЖ",["OC_SLAB","OC_SLABSPEC"]],
+  ["АР",["OC_WALL","OC_DOOR","OC_WINDOW","OC_LINTEL","OC_EXPL_FILL"]],
+  ["АР",["OC_STAIR","OC_SHAFT"]],
+  ["АР",["OC_ROOF"]],
+];
+const CAD_CMDS = {
+  OC_GPBUILDING: { uz: "Bosh rejadagi bino: kontur, rejadagi raqam, qavatlar. Eksplikatsiya va qaydnomaga o'zi tushadi.", ru: "Здание на генплане: контур, номер на плане, этажность. Само попадает в экспликацию и ведомость.", en: "Building on the site plan: outline, number, storeys. Goes to the explication and schedule automatically.", tg: "Бино дар нақшаи генералӣ: контур, рақам, ошёнаҳо. Худаш ба экспликатсия ва ведомост меафтад." },
+  OC_ROAD: { uz: "Yo'llar tarmog'i: eni, trotuari va razmetkasi bilan.", ru: "Сеть дорог с шириной, тротуарами и разметкой.", en: "Road network with width, sidewalks and markings.", tg: "Шабакаи роҳҳо бо паҳнӣ, пиёдагард ва хатҳо." },
+  OC_PARKING: { uz: "Avtomobil to'xtash joylari qatorlari.", ru: "Ряды машино-мест.", en: "Rows of parking spaces.", tg: "Қаторҳои ҷойҳои истгоҳи мошин." },
+  OC_FOUNDATION: { uz: "Binoni tanlang — mos fundament va kotlovan avtomatik yaratiladi.", ru: "Выберите здание — фундамент и котлован создаются автоматически.", en: "Select a building — foundation and excavation are created automatically.", tg: "Биноро интихоб кунед — таҳкурсӣ ва чуқурӣ худкор сохта мешаванд." },
+  OC_COLF: { uz: "Ustunli fundament: o'lchamlari va armaturasi bilan.", ru: "Столбчатый фундамент с размерами и армированием.", en: "Pad foundation with dimensions and reinforcement.", tg: "Таҳкурсии сутунӣ бо андоза ва арматура." },
+  OC_STRIPF: { uz: "Lentali fundament: devor kabi chiziladi.", ru: "Ленточный фундамент: рисуется как стена.", en: "Strip foundation, drawn like a wall.", tg: "Таҳкурсии тасмагӣ: монанди девор кашида мешавад." },
+  OC_COLFSPEC: { uz: "Ustunli fundament elementlari spetsifikatsiyasi.", ru: "Спецификация столбчатых фундаментов.", en: "Pad foundation specification.", tg: "Мушаххасоти таҳкурсиҳои сутунӣ." },
+  OC_AXISGRID: { uz: "To'rtburchak o'qlar to'rini bir oynada yaratadi.", ru: "Создаёт прямоугольную сетку осей в одном окне.", en: "Creates a rectangular grid of axes in one dialog.", tg: "Тӯри росткунҷаи тирҳоро дар як равзана месозад." },
+  OC_COLUMN: { uz: "Kolonna: kesimi va markasi bilan.", ru: "Колонна с сечением и маркой.", en: "Column with section and mark.", tg: "Сутун бо бурриш ва марка." },
+  OC_EXPL_COLUMNS: { uz: "Ustunlar spetsifikatsiyasi.", ru: "Спецификация колонн.", en: "Column specification.", tg: "Мушаххасоти сутунҳо." },
+  OC_SLAB: { uz: "Yopma plitalarini yotqizish rejasi.", ru: "Схема расположения плит перекрытия.", en: "Floor slab layout.", tg: "Нақшаи ҷойгиршавии плитаҳои болопӯш." },
+  OC_SLABSPEC: { uz: "Yopma plitalari spetsifikatsiyasi.", ru: "Спецификация плит перекрытия.", en: "Floor slab specification.", tg: "Мушаххасоти плитаҳои болопӯш." },
+  OC_WALL: { uz: "Devorlarni chizadi. Eshik va derazalar devorga joylanadi va u bilan birga suriladi.", ru: "Рисует стены. Двери и окна вставляются в стену и перемещаются вместе с ней.", en: "Draws walls. Doors and windows are placed in the wall and move with it.", tg: "Деворҳоро мекашад. Дару тиреза ба девор гузошта мешаванд ва бо он ҳаракат мекунанд." },
+  OC_DOOR: { uz: "Eshik: devorga joylanadi va vedomostga tushadi.", ru: "Дверь: вставляется в стену и попадает в ведомость.", en: "Door: placed in a wall and listed in the schedule.", tg: "Дар: ба девор гузошта мешавад ва ба ведомост меафтад." },
+  OC_WINDOW: { uz: "Deraza: devorga joylanadi va vedomostga tushadi.", ru: "Окно: вставляется в стену и попадает в ведомость.", en: "Window: placed in a wall and listed in the schedule.", tg: "Тиреза: ба девор гузошта мешавад ва ба ведомост меафтад." },
+  OC_LINTEL: { uz: "Eshik va derazalar ustidagi peremichkalar.", ru: "Перемычки над проёмами.", en: "Lintels over openings.", tg: "Перемичкаҳо болои дару тиреза." },
+  OC_EXPL_FILL: { uz: "Teshiklarni to'ldirish spetsifikatsiyasi.", ru: "Спецификация заполнения проёмов.", en: "Opening fill specification.", tg: "Мушаххасоти пуркунии сӯрохиҳо." },
+  OC_STAIR: { uz: "Zinapoya: marshlar va maydonchalar bilan.", ru: "Лестница с маршами и площадками.", en: "Stair with flights and landings.", tg: "Зинапоя бо маршҳо ва майдончаҳо." },
+  OC_SHAFT: { uz: "Shaxta: kontur, diagonal xoch va marka.", ru: "Шахта с контуром, крестом и маркой.", en: "Shaft with outline, cross and mark.", tg: "Шахта бо контур, салиб ва марка." },
+  OC_ROOF: { uz: "Tom rejasi: nishablar, konyok, otmetkalar va voronkalar.", ru: "План кровли: уклоны, коньки, отметки, воронки.", en: "Roof plan: slopes, ridges, levels and drains.", tg: "Плани бом: нишебиҳо, тег, нишонаҳо ва қифҳо." },
+};
+
+module.exports = { CFG, T, CAD_PARTS, CAD_CMDS };

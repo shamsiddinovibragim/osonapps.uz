@@ -23,6 +23,9 @@ parol, token, server manzillari, akkaunt ma'lumotlari, egasining shaxsiy ma'lumo
   (`CFG.cfBeacon`, `head()` da; cookie'siz). localhost'da konsolda CORS xatosi chiqadi — bu normal, faqat osonapps.uz sanaladi. `assets/site.js` — mobil menyu, mavzu tugmasi, til ro'yxatini yopish, ichki menyuda joriy
   bo'limni belgilash, bir vaqtda bitta video, tashrif signali (`ping`, faqat osonapps.uz da), til tanlovini eslab qolish,
   birinchi kirishda brauzer tiliga yo'naltirish (ru/be/kk/ky/uk → ru, tg → tg; yo'naltirilgan sahifa ikki marta sanalmaydi).
+- `assets/bino.js` — OsonCAD sahifasidagi interaktiv 3D bino (`bino3d()` / `.b3d`): sof WebGL, kutubxonasiz; site.js faqat bo'lim yaqinlashganda
+  yuklaydi. Qismlar va buyruqlar — `CAD_PARTS` / `CAD_CMDS` (content.js), matnlar `T[l].cad.b3d`. Buyruq faqat botda **chop etilgan**
+  versiyada bo'lsa yoziladi, tavsifi plaginning o'z tarjimasidan. Muqova (JS / WebGL yo'q bo'lsa) — `assets/img/bino.webp`.
 - `_stats/` — statistika serveri (alohida Cloudflare Worker `osonapps-stats`, D1 baza `osonapps-stats`; Pages'da chiqmaydi).
   `dl.osonapps.uz/cad|pdf` — yuklab olishni sanab, asl manzilga 302; `dl.osonapps.uz/v` — site.js tashrif signali;
   `stats.osonapps.uz` — egasi paneli (parol — Worker secret `PANEL_PASSWORD`, egasi o'zi kiritadi). Saqlanadi: kunlik
@@ -34,7 +37,7 @@ parol, token, server manzillari, akkaunt ma'lumotlari, egasining shaxsiy ma'lumo
   `aimpad_types.jpg` / `aimpad_editor.jpg` / `aimpad_menu.jpg` (ilova skrinshotlari, inglizcha interfeys).
 - `assets/video/` — OsonCAD videolari (vertikal 9:16, yozuvlari o'zbekcha): `cad_bosh_reja`, `cad_fundament`, `cad_yopma`
   (`.mp4` + `.jpg` muqova). Yangi video: ffmpeg bilan 720×1280, H.264 CRF 27, maxrate 1400k, AAC 96k, `+faststart`
-  (har biri ~5–8 MB); `<video preload="none" poster>` bilan, OsonCAD sahifasidagi `#video` bo'limiga.
+  (har biri ~5–8 MB); `<video preload="none" poster>` bilan, OsonCAD sahifasidagi `#video` bo'limiga. OsonPDF videosi — `pdf_reklama` (`.howvid`, "3 qadamda PDF" yonida).
 - Generatsiya qilingan HTML fayllar ham commit qilinadi (GitHub Pages ildizdan ko'rsatadi). **HTML'ni qo'lda tahrirlama** —
   `content.js` / `build.js` ni o'zgartir va qayta yig'.
 
@@ -81,7 +84,7 @@ Boshqa kompaniyalarning logosi, shrifti, matni, rasmlari **ko'chirilmaydi**.
   tashqariga bosilsa / Esc yopiladi) va mavzu tugmasi; telefonda burger). OsonCAD sahifasida ostida yopishqoq `.subnav`.
   Til matnlari: `T[l].ui.lang`, `T[l].ui.theme`.
 - Chizma rasmi qo'shish: oq fonli PNG, ~1200–1300px eni, `assets/img/` ga; `cadWin("nom", alt, sarlavha, w, h, lazy)`.
-- Responsive: 980px va 760px chegaralar. Har o'zgarishdan keyin **kompyuter (1366px) va telefon (375px)** o'lchamida
+- Responsive: 980px va 760px chegaralar; header 880px da burgerga o'tadi, 400px dan torda ixchamlashadi; 1680 / 2200 / 3200px dan keng monitorlarda `.wrap` kengayadi va `body { zoom }` kattalashtiradi. Har o'zgarishdan keyin **kompyuter (1366px) va telefon (375px)** o'lchamida
   ko'rib chiq; gorizontal toshib chiqish bo'lmasin. `prefers-reduced-motion` hurmat qilinadi.
 
 ## Qat'iy qoidalar

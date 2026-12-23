@@ -1,7 +1,7 @@
 // Mahalliy ko'rish: node _build/serve.js [port] -> http://localhost:8090
 const http = require("http"), fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, ".."), port = +process.argv[2] || 8090;
-const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".svg": "image/svg+xml", ".xml": "application/xml", ".txt": "text/plain" };
+const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4", ".svg": "image/svg+xml", ".xml": "application/xml", ".txt": "text/plain" };
 http.createServer((q, r) => {
   let p = decodeURIComponent(q.url.split("?")[0]);
   if (p.endsWith("/")) p += "index.html";

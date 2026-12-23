@@ -2,7 +2,7 @@
 // Sahifalar: / (uz), /ru/, /en/, /tg/ + har birida cad/, pdf/, silai/, aimpad/; 404.html, sitemap.xml, robots.txt, CNAME.
 const fs = require("fs");
 const path = require("path");
-const { CFG, T } = require("./content");
+const { CFG, T, CAD_PARTS, CAD_CMDS } = require("./content");
 
 const ROOT = path.join(__dirname, "..");
 const LANGS = ["uz", "ru", "en", "tg"];
@@ -143,6 +143,23 @@ ${ctaBand(l)}
 </main>` + footer(l);
 }
 
+// Interaktiv 3D bino: chapda model (assets/bino.js, site.js kerak bo'lganda yuklaydi), o'ngda qismlar va buyruqlar.
+// JS / WebGL bo'lmasa muqova rasmi va oddiy ochiladigan ro'yxat qoladi.
+function bino3d(l) {
+  const b = T[l].cad.b3d, views = ["3d", "plan", "front"];
+  return `<section id="bino" class="sec b3d-sec"><div class="wrap">
+<h2 class="left">${esc(b.h)}</h2><p class="lead">${esc(b.lead)}</p>
+<div class="b3d">
+<div class="b3d-stage"><img src="/assets/img/bino.webp" alt="${esc(b.alt)}" width="1200" height="900" loading="lazy"><canvas aria-hidden="true"></canvas>
+<div class="b3d-bar"><div class="b3d-views">${views.map((v, i) => `<button type="button" data-view="${v}" aria-pressed="${!i}">${esc(b.views[i])}</button>`).join("")}</div>
+<label class="b3d-range"><span>${esc(b.explode)}</span><input type="range" min="0" max="100" value="0"></label></div></div>
+<div class="b3d-parts">${CAD_PARTS.map(([code, cmds], i) => `<details name="b3d" data-part="${i + 1}"><summary><span class="code">${code}</span>${esc(b.parts[i])}</summary>
+<ul>${cmds.map(c => `<li><button type="button" data-copy="${c}" title="${esc(b.copy)}" aria-label="${esc(b.copy)}: ${c}">${c}</button><span>${esc(CAD_CMDS[c][l])}</span></li>`).join("")}</ul></details>`).join("")}</div>
+</div>
+<p class="note">${esc(b.note)}</p>
+</div></section>`;
+}
+
 function cadPage(l) {
   const t = T[l], c = t.cad;
   const gal = [["kolonna_km", 1275, 804], ["lift_shaxta_reja_yoyilma", 1280, 740], ["sxema_K1_gost", 566, 1472], ["gp_balans", 1252, 690]];
@@ -166,12 +183,14 @@ ${cadWin("lift_shaxta_reja_yoyilma", c.gallery[1], "OsonCAD — AutoCAD", 1280, 
 </div></section>
 <section class="stats"><div class="wrap"><ul>${c.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></section>
 
-<section id="features" class="sec"><div class="wrap">
+${bino3d(l)}
+
+<section id="features" class="sec alt"><div class="wrap">
 <h2 class="left">${esc(c.featuresH)}</h2>
 <div class="cards">${c.features.map(([b, h, p]) => `<article class="card"><span class="code">${esc(b)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join("")}</div>
 </div></section>
 
-<section id="video" class="sec alt"><div class="wrap">
+<section id="video" class="sec"><div class="wrap">
 <h2 class="left">${esc(c.videosH)}</h2>
 ${c.videosNote ? `<p class="muted">${esc(c.videosNote)}</p>` : ""}
 <div class="videos">${vids.map((v, i) => `<figure class="vid"><video controls playsinline preload="none" poster="/assets/video/${v}.jpg" width="720" height="1280"><source src="/assets/video/${v}.mp4" type="video/mp4"></video><figcaption><h3>${esc(c.videos[i][0])}</h3><p>${esc(c.videos[i][1])}</p></figcaption></figure>`).join("")}</div>
@@ -221,7 +240,7 @@ function pdfPage(l) {
   // Yuklab olish: to'g'ridan-to'g'ri (CFG.pdfDownload) yoki bot orqali
   const dl = CFG.pdfDownload ? `href="${dlHref("pdf", l)}"` : bot, dlIcon = CFG.pdfDownload ? ICON.dl : ICON.tg;
   const faq = CFG.pdfDownload ? p.faq.map((f, i) => (i === p.faq.length - 1 ? [f[0], p.faqTgDirect] : f)) : p.faq;
-  const navSections = [["features", "features"], ["install", "install"], ["buy", "buy"], ["faq", "faq"], ["contact", "contact"]];
+  const navSections = [["features", "features"], ["video", "video"], ["install", "install"], ["buy", "buy"], ["faq", "faq"], ["contact", "contact"]];
   return head(l, p.title, p.desc, "pdf/") + header(l, "pdf/", false) + subnav(l, navSections, { name: "OsonPDF", logo: "osonpdf.png", href: CFG.pdfDownload ? dlHref("pdf", l) : CFG.pdfBot, label: p.download, attrs: CFG.pdfDownload ? "" : 'target="_blank" rel="noopener"' }) + `
 <main id="top">
 <section class="hero classic pdf"><div class="wrap hero-grid">
@@ -244,9 +263,12 @@ function pdfPage(l) {
 <div class="cards">${p.features.map(([b, h, x]) => `<article class="card"><span class="code">${esc(b)}</span><h3>${esc(h)}</h3><p>${esc(x)}</p></article>`).join("")}</div>
 </div></section>
 
-<section class="sec blueprint"><div class="wrap">
+<section id="video" class="sec blueprint"><div class="wrap">
 <h2 class="left">${esc(p.howH)}</h2>
-<ol class="steps">${p.how.map(([h, x]) => `<li><h3>${esc(h)}</h3><p>${esc(x)}</p></li>`).join("")}</ol>
+<div class="howvid">
+<figure class="vid"><video controls playsinline preload="none" poster="/assets/video/pdf_reklama.jpg" width="720" height="1280" aria-label="OsonPDF — ${esc(p.howH)}"><source src="/assets/video/pdf_reklama.mp4" type="video/mp4"></video></figure>
+<div><ol class="steps">${p.how.map(([h, x]) => `<li><h3>${esc(h)}</h3><p>${esc(x)}</p></li>`).join("")}</ol>${p.videoNote ? `<p class="note">${esc(p.videoNote)}</p>` : ""}</div>
+</div>
 <figure class="ribbon"><img src="/assets/img/osonpdf_ribbon.png" alt="${esc(p.ribbonAlt)}" width="804" height="150" loading="lazy"></figure>
 </div></section>
 
