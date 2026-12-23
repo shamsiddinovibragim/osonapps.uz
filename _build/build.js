@@ -9,6 +9,9 @@ const LANGS = ["uz", "ru", "en", "tg"];
 const pre = l => (l === "uz" ? "" : "/" + l);
 // Yuklab olish havolasi: statistika serveri orqali (sanaladi, sayt tili bilan) yoki to'g'ridan-to'g'ri
 const dlHref = (prod, l) => (CFG.stats ? `${CFG.stats}/${prod}?l=${l}` : prod === "cad" ? CFG.download : CFG.pdfDownload);
+// Aksiya: <html class="promo"> bo'lganda (head() dagi skript, CFG.promoEnd gacha) .promo-on ko'rinadi, .promo-off yashirinadi
+const PROMO = CFG.promoEnd && Date.now() < Date.parse(CFG.promoEnd) ? Date.parse(CFG.promoEnd) : 0;
+const swap = (off, on) => (PROMO ? `<span class="promo-off">${esc(off)}</span><span class="promo-on">${esc(on)}</span>` : esc(off));
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const fmtDate = (d, l) => { const [y, m, dd] = d.split("-"); return l === "en" ? `${y}-${m}-${dd}` : `${dd}.${m}.${y}`; };
 
@@ -42,7 +45,7 @@ function head(l, t, desc, page) {
 ${page === "404.html" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="https://${CFG.domain}${pre(l)}/${page}">
 ${alt}`}
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}${PROMO ? `if(Date.now()<${PROMO})document.documentElement.classList.add("promo")` : ""}</script>
 <link rel="stylesheet" href="/assets/style.css">
 <script defer src="/assets/site.js"${CFG.stats ? ` data-stats="${CFG.stats}"` : ""}></script>
 ${CFG.cfBeacon ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CFG.cfBeacon}"}'></script>
@@ -58,7 +61,9 @@ function header(l, page, sticky = true) {
   // Beta lentasi: sayt sinov holatida - xato topilsa yozish uchun havola
   const fb = CFG.telegram ? `href="${CFG.telegram}" target="_blank" rel="noopener"` : CFG.email ? `href="mailto:${CFG.email}"` : "";
   const beta = `<div class="beta" role="note"><div class="wrap"><span class="beta-tag">BETA</span><span class="beta-l">${esc(T[l].beta)}</span><span class="beta-s">${esc(T[l].betaShort)}</span>${fb ? ` <a ${fb}>${esc(T[l].betaLink)} →</a>` : ""}</div></div>`;
-  return beta + `<header class="top${sticky ? " sticky" : ""}"><div class="wrap">
+  const pm = T[l].cad.promo;
+  const promo = PROMO && (page === "" || page === "cad/") ? `<div class="promo-strip promo-on" role="note"><div class="wrap"><span class="promo-tag">${esc(pm.tag)}</span><span class="beta-l">${esc(pm.strip)}</span><span class="beta-s">${esc(pm.short)}</span> <a href="${page === "cad/" ? "" : pre(l) + "/cad/"}#aksiya">${esc(pm.link)} →</a></div></div>` : "";
+  return promo + beta + `<header class="top${sticky ? " sticky" : ""}"><div class="wrap">
 <a class="brand" href="${pre(l)}/">${LOGO}<b>oson</b><i>apps</i></a>
 <nav class="menu" id="menu"><a href="${pre(l)}/cad/"${on("cad/")}>OsonCAD</a><a href="${pre(l)}/pdf/"${on("pdf/")}>OsonPDF</a><a href="${pre(l)}/silai/"${on("silai/")}>Silai Rahm</a><a href="${pre(l)}/aimpad/"${on("aimpad/")}>AimPad</a><a href="${contactHref}">${esc(T[l].nav.contact)}</a></nav>
 <div class="hdr-r">
@@ -113,7 +118,7 @@ const cadWin = (img, alt, title, w, h, lazy) =>
 function ctaBand(l) {
   const c = T[l].cad;
   return `<section class="band"><div class="wrap band-in">
-<div><h2>${esc(c.trial)}</h2><p>AutoCAD 2019–2026 · Windows 10/11 · ${esc(c.version)} ${CFG.cadVersion}</p></div>
+<div><h2>${swap(c.trial, c.promo.h)}</h2><p>AutoCAD 2019–2026 · Windows 10/11 · ${esc(c.version)} ${CFG.cadVersion}</p></div>
 <div class="cta"><a class="btn big light" href="${dlHref("cad", l)}" data-dl>${ICON.dl}${esc(c.download)}</a><a class="btn big outline" href="${pre(l)}/cad/#buy">${esc(c.buy)}</a></div>
 </div></section>`;
 }
@@ -130,7 +135,7 @@ function homePage(l) {
 </div>
 ${cadWin("vinoska_gost", c.featuresH, "OsonCAD — AutoCAD", 1280, 689)}
 </div></section>
-<section class="stats"><div class="wrap"><ul>${c.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></section>
+<section class="stats"><div class="wrap"><ul>${c.facts.map((f, i) => `<li>${i === 2 ? swap(f, c.promo.fact) : esc(f)}</li>`).join("")}</ul></div></section>
 <section class="sec blueprint"><div class="wrap">
 <h2 class="left">${esc(h.products)}</h2>
 <div class="products">
@@ -141,6 +146,17 @@ ${cadWin("vinoska_gost", c.featuresH, "OsonCAD — AutoCAD", 1280, 689)}
 </div></div></section>
 ${ctaBand(l)}
 </main>` + footer(l);
+}
+
+// Aksiya bloki (OsonCAD sahifasi, #aksiya); qolgan kunlarni site.js yozadi
+function promoBlock(l) {
+  if (!PROMO) return "";
+  const c = T[l].cad, p = c.promo;
+  return `<section id="aksiya" class="promo-sec promo-on"><div class="wrap"><div class="promo-box">
+<div><p class="promo-top"><span class="promo-tag">${esc(p.tag)}</span><b data-end="${PROMO}" data-left="${esc(p.left)}" data-last="${esc(p.last)}"></b></p>
+<h2 class="left">${esc(p.h)}</h2><p>${esc(p.text)}</p><p class="small">${esc(p.note)}</p></div>
+<a class="btn big" href="${dlHref("cad", l)}" data-dl>${ICON.dl}${esc(c.download)}</a>
+</div></div></section>`;
 }
 
 // Interaktiv 3D bino: chapda model (assets/bino.js, site.js kerak bo'lganda yuklaydi), o'ngda qismlar va buyruqlar.
@@ -177,12 +193,13 @@ function cadPage(l) {
 <a class="btn big" href="${dlHref("cad", l)}" data-dl>${ICON.dl}${esc(c.download)}</a>
 <a class="btn big outline" href="#buy">${esc(c.buy)}</a>
 </div>
-<p class="note">${esc(c.trial)} · AutoCAD 2019–2026 · Windows 10/11</p>
+<p class="note">${swap(c.trial, c.promo.trial)} · AutoCAD 2019–2026 · Windows 10/11</p>
 </div>
 ${cadWin("lift_shaxta_reja_yoyilma", c.gallery[1], "OsonCAD — AutoCAD", 1280, 740)}
 </div></section>
-<section class="stats"><div class="wrap"><ul>${c.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></section>
+<section class="stats"><div class="wrap"><ul>${c.facts.map((f, i) => `<li>${i === 2 ? swap(f, c.promo.fact) : esc(f)}</li>`).join("")}</ul></div></section>
 
+${promoBlock(l)}
 ${bino3d(l)}
 
 <section id="features" class="sec alt"><div class="wrap">
@@ -216,7 +233,7 @@ ${gal.map((g, i) => `<input type="radio" name="g" id="g${i}"${i ? "" : " checked
 <div class="install-row">
 <div class="req"><h3>${esc(c.reqH)}</h3><ul>${c.req.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
 <div class="dlbox"><p class="muted">${esc(c.version)}</p><p class="ver">${CFG.cadVersion} <small>${fmtDate(CFG.cadDate, l)}</small></p>
-<a class="btn big" href="${dlHref("cad", l)}" data-dl>${ICON.dl}${esc(c.download)}</a><p class="muted small">${esc(c.trial)}</p></div>
+<a class="btn big" href="${dlHref("cad", l)}" data-dl>${ICON.dl}${esc(c.download)}</a><p class="muted small">${swap(c.trial, c.promo.trial)}</p></div>
 </div>
 </div></section>
 
@@ -227,7 +244,7 @@ ${gal.map((g, i) => `<input type="radio" name="g" id="g${i}"${i ? "" : " checked
 
 <section id="faq" class="sec alt faq"><div class="wrap narrow">
 <h2 class="left">${esc(c.faqH)}</h2>
-${c.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
+${PROMO ? `<details class="promo-on"><summary>${esc(c.promo.faq[0])}</summary><p>${esc(c.promo.faq[1])}</p></details>` : ""}${c.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
 </div></section>
 ${contacts(l)}
 ${ctaBand(l)}

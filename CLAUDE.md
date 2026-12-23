@@ -26,6 +26,8 @@ parol, token, server manzillari, akkaunt ma'lumotlari, egasining shaxsiy ma'lumo
 - `assets/bino.js` — OsonCAD sahifasidagi interaktiv 3D bino (`bino3d()` / `.b3d`): sof WebGL, kutubxonasiz; site.js faqat bo'lim yaqinlashganda
   yuklaydi. Qismlar va buyruqlar — `CAD_PARTS` / `CAD_CMDS` (content.js), matnlar `T[l].cad.b3d`. Buyruq faqat botda **chop etilgan**
   versiyada bo'lsa yoziladi, tavsifi plaginning o'z tarjimasidan. Muqova (JS / WebGL yo'q bo'lsa) — `assets/img/bino.webp`.
+- Aksiya (OsonCAD): `CFG.promoEnd` va `T[l].cad.promo`. `head()` skripti shu vaqtgacha `<html class="promo">` qo'yadi — `.promo-on` ko'rinadi, `.promo-off`
+  (odatdagi "30 kun") yashirinadi; muddat tugagach o'zi eski holatga qaytadi, keyin `promoEnd: ""` qilib qayta yig'. Shart litsenziya serveriga mos bo'lsin.
 - `_stats/` — statistika serveri (alohida Cloudflare Worker `osonapps-stats`, D1 baza `osonapps-stats`; Pages'da chiqmaydi).
   `dl.osonapps.uz/cad|pdf` — yuklab olishni sanab, asl manzilga 302; `dl.osonapps.uz/v` — site.js tashrif signali;
   `stats.osonapps.uz` — egasi paneli (parol — Worker secret `PANEL_PASSWORD`, egasi o'zi kiritadi). Saqlanadi: kunlik

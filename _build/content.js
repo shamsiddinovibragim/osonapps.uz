@@ -16,6 +16,8 @@ const CFG = {
   // Statistika serveri (_stats/, alohida Worker): yuklab olish tugmalari shu orqali o'tadi (sanaydi va asl manzilga
   // yo'naltiradi), site.js tashrif signalini shu yerga yuboradi. Bo'sh bo'lsa - to'g'ridan-to'g'ri havolalar, signal yo'q.
   stats: "https://dl.osonapps.uz",
+  // OsonCAD aksiyasi (3 oy bepul) tugash vaqti, Toshkent. Shu vaqtdan keyin saytda o'zi yashirinadi; "" - aksiya yo'q (T[l].cad.promo)
+  promoEnd: "2027-01-01T00:00:00+05:00",
   // Silai Rahm (Android) Google Play sahifasi
   silaiPlay: "https://play.google.com/store/apps/details?id=uz.silairahm.app",
   // AimPad (Android) Google Play sahifasi; bo'sh bo'lsa "Tez orada" ko'rsatiladi
@@ -48,6 +50,12 @@ const T = {
       lead: "Devor, eshik, armatura, quvur yoki yo'l chizasiz — o'lcham, belgi, spetsifikatsiya va jadvallarni OsonCAD o'zi tayyorlaydi.",
       download: "Yuklab olish", trial: "30 kun bepul sinov", buy: "Sotib olish",
       facts: ["AutoCAD 2019–2026", "4 tilda interfeys", "30 kun bepul", "Muntazam yangilanishlar"],
+      // Aksiya (CFG.promoEnd gacha ko'rinadi). Shartlar litsenziya serveridagi qoidaga mos
+      promo: { tag: "Aksiya", strip: "OsonCAD'ni 31-dekabrgacha o'rnatib, faollashtiring — 3 oy bepul", short: "OsonCAD — 3 oy bepul", link: "Batafsil",
+        h: "OsonCAD — 3 oy bepul", text: "2026-yil 31-dekabrgacha (shu kun ham kiradi) OsonCAD'ni kompyuteringizga o'rnatib, bepul sinovni faollashtiring — sizga 3 oylik bepul sinov beriladi. Barcha bo'limlar ochiq.",
+        note: "Plagindagi tugmada «30 kunlik» deb yozilgan bo'lsa ham, aksiya muddati avtomatik beriladi.",
+        left: "{n} kun qoldi", last: "Oxirgi kun!", trial: "3 oy bepul sinov — 31-dekabrgacha", fact: "3 oy bepul (aksiya)",
+        faq: ["Aksiya bo'yicha 3 oy bepul sinovni qanday olaman?", "OsonCAD'ni yuklab oling, o'rnating va 2026-yil 31-dekabrgacha AutoCAD'da bepul sinovni boshlang. Kod yoki ariza kerak emas, muddat avtomatik beriladi. 2027-yil 1-yanvardan boshlab sinov muddati yana 30 kun bo'ladi."] },
       featuresH: "Bo'limlar bo'yicha imkoniyatlar",
       features: [
         ["АР", "Arxitektura", "Devorlar, eshik va derazalar, koordinatsion o'qlar, xonalar va eksplikatsiya, zinapoyalar, fasad va qirqimlar. Proyomlar va xonalar jadvali avtomatik."],
@@ -238,6 +246,12 @@ const T = {
       lead: "Вы чертите стены, двери, арматуру, трубы или дороги — размеры, обозначения, спецификации и таблицы OsonCAD готовит сам.",
       download: "Скачать", trial: "30 дней бесплатно", buy: "Купить",
       facts: ["AutoCAD 2019–2026", "Интерфейс на 4 языках", "30 дней бесплатно", "Регулярные обновления"],
+      // Aksiya (CFG.promoEnd gacha ko'rinadi). Shartlar litsenziya serveridagi qoidaga mos
+      promo: { tag: "Акция", strip: "Установите и активируйте OsonCAD до 31 декабря — 3 месяца бесплатно", short: "OsonCAD — 3 месяца бесплатно", link: "Подробнее",
+        h: "OsonCAD — 3 месяца бесплатно", text: "Установите OsonCAD на компьютер и активируйте пробный период до 31 декабря 2026 года включительно — вы получите 3 месяца бесплатно. Открыты все разделы.",
+        note: "Даже если на кнопке в плагине написано «30 дней», срок по акции начисляется автоматически.",
+        left: "Осталось дней: {n}", last: "Последний день!", trial: "3 месяца бесплатно — до 31 декабря", fact: "3 месяца бесплатно (акция)",
+        faq: ["Как получить 3 месяца бесплатно по акции?", "Скачайте и установите OsonCAD и начните пробный период в AutoCAD до 31 декабря 2026 года включительно. Код или заявка не нужны, срок начисляется автоматически. С 1 января 2027 года пробный период снова составит 30 дней."] },
       featuresH: "Возможности по разделам",
       features: [
         ["АР", "Архитектура", "Стены, двери и окна, координационные оси, помещения и экспликация, лестницы, фасады и разрезы. Ведомости проёмов и помещений — автоматически."],
@@ -428,6 +442,12 @@ const T = {
       lead: "You draw walls, doors, rebar, pipes or roads — OsonCAD prepares dimensions, symbols, schedules and tables for you.",
       download: "Download", trial: "30-day free trial", buy: "Buy",
       facts: ["AutoCAD 2019–2026", "UI in 4 languages", "30 days free", "Regular updates"],
+      // Aksiya (CFG.promoEnd gacha ko'rinadi). Shartlar litsenziya serveridagi qoidaga mos
+      promo: { tag: "Offer", strip: "Install and activate OsonCAD by December 31 — 3 months free", short: "OsonCAD — 3 months free", link: "Details",
+        h: "OsonCAD — 3 months free", text: "Install OsonCAD on your computer and activate the free trial by December 31, 2026 (inclusive) to get 3 months free. All sections are unlocked.",
+        note: "Even if the button in the plugin says “30-day”, the offer period is applied automatically.",
+        left: "Days left: {n}", last: "Last day!", trial: "3 months free — until December 31", fact: "3 months free (offer)",
+        faq: ["How do I get the 3 months free offer?", "Download and install OsonCAD and start the free trial in AutoCAD by December 31, 2026 (inclusive). No code or request is needed, the period is applied automatically. From January 1, 2027 the trial is 30 days again."] },
       featuresH: "Features by discipline",
       features: [
         ["АР", "Architecture", "Walls, doors and windows, grid axes, rooms and room schedules, stairs, elevations and sections. Opening and room schedules are automatic."],
@@ -618,6 +638,12 @@ const T = {
       lead: "Шумо девор, дар, арматура, қубур ё роҳ мекашед — андозаҳо, аломатҳо, мушаххасот ва ҷадвалҳоро OsonCAD худаш тайёр мекунад.",
       download: "Боргирӣ", trial: "30 рӯз ройгон", buy: "Харидан",
       facts: ["AutoCAD 2019–2026", "Интерфейс бо 4 забон", "30 рӯз ройгон", "Навсозиҳои мунтазам"],
+      // Aksiya (CFG.promoEnd gacha ko'rinadi). Shartlar litsenziya serveridagi qoidaga mos
+      promo: { tag: "Аксия", strip: "OsonCAD-ро то 31 декабр насб ва фаъол кунед — 3 моҳ ройгон", short: "OsonCAD — 3 моҳ ройгон", link: "Муфассал",
+        h: "OsonCAD — 3 моҳ ройгон", text: "OsonCAD-ро дар компютератон насб кунед ва озмоиши ройгонро то 31 декабри соли 2026 (худи ҳамин рӯз ҳам дохил аст) фаъол кунед — ба шумо 3 моҳи ройгон дода мешавад. Ҳамаи бахшҳо кушодаанд.",
+        note: "Ҳатто агар дар тугмаи плагин «30 рӯз» навишта шуда бошад, мӯҳлати аксия худкор дода мешавад.",
+        left: "Рӯзҳои боқимонда: {n}", last: "Рӯзи охирин!", trial: "3 моҳ ройгон — то 31 декабр", fact: "3 моҳ ройгон (аксия)",
+        faq: ["3 моҳи ройгонро аз рӯи аксия чӣ тавр гирам?", "OsonCAD-ро боргирӣ ва насб кунед ва озмоиши ройгонро дар AutoCAD то 31 декабри соли 2026 оғоз кунед. Рамз ё дархост лозим нест, мӯҳлат худкор дода мешавад. Аз 1 январи соли 2027 мӯҳлати озмоиш боз 30 рӯз мешавад."] },
       featuresH: "Имкониятҳо аз рӯи бахшҳо",
       features: [
         ["АР", "Меъморӣ", "Деворҳо, дарҳо ва тирезаҳо, тирҳои ҳамоҳангсоз, ҳуҷраҳо ва экспликатсия, зинапояҳо, фасадҳо ва буришҳо. Ҷадвалҳои кушодагиҳо ва ҳуҷраҳо — худкор."],

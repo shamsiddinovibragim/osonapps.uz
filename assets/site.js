@@ -32,6 +32,15 @@
   // Videolar: biri yoqilsa, qolganlari to'xtaydi
   var vs = document.querySelectorAll("video");
   vs.forEach(function (v) { v.addEventListener("play", function () { vs.forEach(function (o) { if (o !== v) o.pause(); }); }); });
+  // Aksiya: qolgan kunlar; sahifa ochiq turganda muddat tugasa, aksiya yashirinadi
+  var pe = document.querySelector("[data-end]");
+  if (pe) (function left() {
+    var ms = pe.dataset.end - Date.now();
+    if (ms <= 0) { document.documentElement.classList.remove("promo"); return; }
+    var n = Math.ceil(ms / 864e5);
+    pe.textContent = n === 1 ? pe.dataset.last : pe.dataset.left.replace("{n}", n);
+    setTimeout(left, Math.min(ms, 36e5));
+  })();
   // 3D bino (OsonCAD sahifasi): skript faqat bo'lim yaqinlashganda yuklanadi
   var b3 = document.querySelector(".b3d"), self = document.querySelector('script[src*="site.js"]');
   if (b3 && self && "IntersectionObserver" in window) {

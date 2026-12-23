@@ -240,6 +240,19 @@ p { margin: 0 0 1em; }
 .vid figcaption { padding: 20px 22px 24px; }
 .vid h3 { margin: 0 0 6px; }
 .vid p { color: var(--muted); margin: 0; font-size: 15px; }
+/* Aksiya: faqat html.promo bo'lganda ko'rinadi. Ikkala mavzuda sariq fon, qora matn */
+.promo-on, .promo .promo-off { display: none; }
+.promo span.promo-on { display: inline; } .promo div.promo-on, .promo section.promo-on, .promo details.promo-on { display: block; }
+.promo-strip { background: var(--accent); color: #000; font-size: 14px; line-height: 1.45; font-weight: 600; }
+.promo-strip .wrap { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 12px; padding-top: 8px; padding-bottom: 8px; }
+.promo-strip a { color: #000; font-weight: 700; border-bottom: 1px solid #000; }
+.promo-tag { background: #000; color: #ffd23f; font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 4px; }
+.promo-sec { padding: 56px 0 0; }
+.promo-box { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: center; background: var(--accent); color: #1a1a1a; border-radius: 14px; padding: 40px 44px; }
+.promo-box h2 { color: #000; margin: 0 0 .35em; }
+.promo-box p { max-width: 720px; margin: 0; font-size: 17px; } .promo-box .small { font-size: 14px; margin-top: 10px; color: #4a3d00; }
+.promo-box .promo-top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; color: #000; }
+.promo-box .btn { background: #000; border-color: #000; color: #fff; } .promo-box .btn:hover { background: #333; border-color: #333; }
 /* OsonPDF: chapda vertikal video, o'ngda qadamlar */
 .howvid { display: grid; grid-template-columns: 350px 1fr; gap: 40px; align-items: center; margin-bottom: 32px; }
 .howvid .steps { grid-template-columns: 1fr; }
@@ -372,7 +385,9 @@ p { margin: 0 0 1em; }
 @media (max-width: 760px) {
   .wrap { padding: 0 20px; }
   .cards, .why, .products { grid-template-columns: 1fr; }
-  .shots2, .howvid { grid-template-columns: 1fr; }
+  .shots2, .howvid, .promo-box { grid-template-columns: 1fr; }
+  .promo-strip { font-size: 13px; }
+  .promo-sec { padding-top: 36px; } .promo-box { padding: 28px 22px; }
   .howvid .vid { width: 100%; max-width: 360px; margin: 0 auto; }
   .b3d { gap: 14px; }
   .b3d-stage img { aspect-ratio: 1 / 1; }
