@@ -240,6 +240,10 @@ p { margin: 0 0 1em; }
 .vid figcaption { padding: 20px 22px 24px; }
 .vid h3 { margin: 0 0 6px; }
 .vid p { color: var(--muted); margin: 0; font-size: 15px; }
+/* Fasl effekti (assets/fasl.js; dekabr-yanvar - qor, mart - gullar): sahifa ustida, menyular (15+) va videolar ostida */
+.fasl { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 12; pointer-events: none; }
+video { position: relative; z-index: 13; }
+@media print { .fasl { display: none; } }
 /* Aksiya: faqat html.promo bo'lganda ko'rinadi. Ikkala mavzuda sariq fon, qora matn */
 .promo-on, .promo .promo-off { display: none; }
 .promo span.promo-on { display: inline; } .promo div.promo-on, .promo section.promo-on, .promo details.promo-on { display: block; }

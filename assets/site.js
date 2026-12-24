@@ -51,6 +51,13 @@
     }, { rootMargin: "500px" });
     bo.observe(b3);
   }
+  // Fasl effekti: har yili dekabr va yanvarda qor, martda gullar; "harakatni kamaytirish" yoqilgan qurilmada yo'q.
+  // Oldindan ko'rish faqat localhost'da: ?fasl=qish yoki ?fasl=bahor
+  var fasl = { 11: "qish", 0: "qish", 2: "bahor" }[new Date().getMonth()];
+  if (location.hostname === "localhost") fasl = new URLSearchParams(location.search).get("fasl") || fasl;
+  if (self && fasl && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var fs = document.createElement("script"); fs.src = new URL("fasl.js", self.src).href; fs.dataset.fasl = fasl; document.body.appendChild(fs);
+  }
   // Tashrif statistikasi (statistika serveri, data-stats): sahifa yo'li va qayerdan kelgani; cookie, IP saqlanmaydi.
   // Faqat haqiqiy saytda (localhost'da emas). Tilga yo'naltirilgan sahifa ikki marta sanalmaydi.
   var me = document.querySelector("script[data-stats]");
