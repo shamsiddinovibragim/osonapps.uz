@@ -283,7 +283,7 @@ function pdfPage(l) {
 <section id="video" class="sec blueprint"><div class="wrap">
 <h2 class="left">${esc(p.howH)}</h2>
 <div class="howvid">
-<figure class="vid"><video controls playsinline preload="none" poster="/assets/video/pdf_reklama.jpg" width="720" height="1280" aria-label="OsonPDF — ${esc(p.howH)}"><source src="/assets/video/pdf_reklama.mp4" type="video/mp4"></video></figure>
+<figure class="vid"><video controls playsinline preload="none" poster="/assets/video/pdf_reklama_${p.video}.jpg" width="720" height="1280" aria-label="OsonPDF — ${esc(p.howH)}"><source src="/assets/video/pdf_reklama_${p.video}.mp4" type="video/mp4"></video></figure>
 <div><ol class="steps">${p.how.map(([h, x]) => `<li><h3>${esc(h)}</h3><p>${esc(x)}</p></li>`).join("")}</ol>${p.videoNote ? `<p class="note">${esc(p.videoNote)}</p>` : ""}</div>
 </div>
 <figure class="ribbon"><img src="/assets/img/osonpdf_ribbon.png" alt="${esc(p.ribbonAlt)}" width="804" height="150" loading="lazy"></figure>
