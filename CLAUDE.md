@@ -36,7 +36,7 @@ parol, token, server manzillari, akkaunt ma'lumotlari, egasining shaxsiy ma'lumo
   yig'indilar (sahifa, davlat, qayerdan, til), IP / cookie emas. Joylash: `_stats` da `npx wrangler deploy`
   (`wrangler.toml` git'da yo'q). Sanash xato bersa ham yo'naltirish ishlashi shart — yuklab olish to'xtamasin.
 - `assets/img/` — `osoncad.png` (128px), `osonpdf.png` (256px), `favicon.svg`, chizma rasmlari (oq fonda qora chiziq),
-  `osonpdf_list.png` / `osonpdf_ribbon.png` (OsonPDF qo'llanmasidagi skrinshotlar, o'zbekcha interfeys),
+  `osonpdf_list_<til>.png` / `osonpdf_ribbon_<til>.png` (OsonPDF 1.0.12 oynasi va lentasi, 4 tilda; interfeys o'zgarsa yangilanadi),
   `silairahm.png` (192px belgi), `silairahm_banner.jpg` (Play banneri 1024×500); `aimpad.png` (192px), `aimpad_banner.jpg`,
   `aimpad_types.jpg` / `aimpad_editor.jpg` / `aimpad_menu.jpg` (ilova skrinshotlari, inglizcha interfeys).
 - `assets/video/` — OsonCAD videolari (vertikal 9:16, yozuvlari o'zbekcha): `cad_bosh_reja`, `cad_fundament`, `cad_yopma`

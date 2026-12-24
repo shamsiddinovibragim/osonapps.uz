@@ -271,7 +271,7 @@ function pdfPage(l) {
 </div>
 <p class="note">${esc(p.trial)} · AutoCAD 2015–2026 · Windows 10/11</p>
 </div>
-<figure class="shot"><img src="/assets/img/osonpdf_list.png" alt="${esc(p.listAlt)}" width="596" height="579"></figure>
+<figure class="shot"><img src="/assets/img/osonpdf_list_${l}.png" alt="${esc(p.listAlt)}" width="580" height="430"></figure>
 </div></section>
 <section class="stats"><div class="wrap"><ul>${p.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></section>
 
@@ -286,7 +286,7 @@ function pdfPage(l) {
 <figure class="vid"><video controls playsinline preload="none" poster="/assets/video/pdf_reklama_${p.video}.jpg" width="720" height="1280" aria-label="OsonPDF — ${esc(p.howH)}"><source src="/assets/video/pdf_reklama_${p.video}.mp4" type="video/mp4"></video></figure>
 <div><ol class="steps">${p.how.map(([h, x]) => `<li><h3>${esc(h)}</h3><p>${esc(x)}</p></li>`).join("")}</ol>${p.videoNote ? `<p class="note">${esc(p.videoNote)}</p>` : ""}</div>
 </div>
-<figure class="ribbon"><img src="/assets/img/osonpdf_ribbon.png" alt="${esc(p.ribbonAlt)}" width="804" height="150" loading="lazy"></figure>
+<figure class="ribbon"><img src="/assets/img/osonpdf_ribbon_${l}.png" alt="${esc(p.ribbonAlt)}" width="900" height="170" loading="lazy"></figure>
 </div></section>
 
 <section id="install" class="sec alt"><div class="wrap">
