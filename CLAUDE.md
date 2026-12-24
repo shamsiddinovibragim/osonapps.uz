@@ -42,6 +42,7 @@ parol, token, server manzillari, akkaunt ma'lumotlari, egasining shaxsiy ma'lumo
 - `assets/video/` — OsonCAD videolari (vertikal 9:16, yozuvlari o'zbekcha): `cad_bosh_reja`, `cad_fundament`, `cad_yopma`
   (`.mp4` + `.jpg` muqova). Yangi video: ffmpeg bilan 720×1280, H.264 CRF 27, maxrate 1400k, AAC 96k, `+faststart`
   (har biri ~5–8 MB); `<video preload="none" poster>` bilan, OsonCAD sahifasidagi `#video` bo'limiga. OsonPDF videosi — `pdf_reklama_uz` / `pdf_reklama_ru` (`T[l].pdf.video`: uz sahifada o'zbekcha, qolganlarida ruscha; `.howvid`, "3 qadamda PDF" yonida).
+- `yandex_7cfd286360dd7b20.html` — Yandex Webmaster egalik tasdig'i (qo'lda qo'yilgan, build tegmaydi): **o'chirilmaydi**.
 - Generatsiya qilingan HTML fayllar ham commit qilinadi (GitHub Pages ildizdan ko'rsatadi). **HTML'ni qo'lda tahrirlama** —
   `content.js` / `build.js` ni o'zgartir va qayta yig'.
 
