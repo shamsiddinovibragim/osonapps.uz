@@ -22,7 +22,7 @@ parol, token, server manzillari, akkaunt ma'lumotlari, egasining shaxsiy ma'lumo
 - `assets/style.css` — butun uslub (tashqi shrift / CDN yo'q). Yagona tashqi skript — Cloudflare Web Analytics hisoblagichi
   (`CFG.cfBeacon`, `head()` da; cookie'siz). localhost'da konsolda CORS xatosi chiqadi — bu normal, faqat osonapps.uz sanaladi. `assets/site.js` — mobil menyu, mavzu tugmasi, til ro'yxatini yopish, ichki menyuda joriy
   bo'limni belgilash, bir vaqtda bitta video, tashrif signali (`ping`, faqat osonapps.uz da), til tanlovini eslab qolish,
-  birinchi kirishda brauzer tiliga yo'naltirish (ru/be/kk/ky/uk → ru, tg → tg; yo'naltirilgan sahifa ikki marta sanalmaydi).
+  birinchi kirishda brauzer tiliga yo'naltirish (ru/be/kk/ky/uk → ru, tg → tg; qidiruv robotlari yo'naltirilmaydi; yo'naltirilgan sahifa ikki marta sanalmaydi).
 - `assets/bino.js` — OsonCAD sahifasidagi interaktiv 3D bino (`bino3d()` / `.b3d`): sof WebGL, kutubxonasiz; site.js faqat bo'lim yaqinlashganda
   yuklaydi. Qismlar va buyruqlar — `CAD_PARTS` / `CAD_CMDS` (content.js), matnlar `T[l].cad.b3d`. Buyruq faqat botda **chop etilgan**
   versiyada bo'lsa yoziladi, tavsifi plaginning o'z tarjimasidan. Muqova (JS / WebGL yo'q bo'lsa) — `assets/img/bino.webp`.

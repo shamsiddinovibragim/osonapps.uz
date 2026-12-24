@@ -76,7 +76,8 @@
     a.addEventListener("click", function () { try { localStorage.setItem("lang", a.dataset.lang); } catch (e) {} });
   });
   try {
-    if (!localStorage.getItem("lang")) {
+    // Qidiruv robotlari yo'naltirilmaydi: o'zbekcha sahifalar ham indeksga tushsin
+    if (!/bot|crawl|spider/i.test(navigator.userAgent) && !localStorage.getItem("lang")) {
       var on = document.querySelector(".langs a.on");
       if (on && on.dataset.lang !== "uz") localStorage.setItem("lang", on.dataset.lang);
       else {
