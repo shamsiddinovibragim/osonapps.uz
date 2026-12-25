@@ -6,6 +6,7 @@ const CFG = {
   cadDate: "2026-12-25",
   // Domen ulangach serverga "api.osonapps.uz" nomi beriladi (bot'siz to'g'ridan-to'g'ri yuklab olish)
   download: "https://api.osonapps.uz/api/download",
+  youtube: "https://www.youtube.com/@osoncad",  // OsonCAD kanali (darsliklar); bo'sh bo'lsa ko'rsatilmaydi
   telegram: "https://t.me/OsonApps_support",  // aloqa (support akkaunt)
   pdfBot: "https://t.me/OsonPDF1_bot",
   // OsonPDF to'g'ridan-to'g'ri yuklab olish: OsonPDF serverining /api/download (botda /release qilingan oxirgi zip).
@@ -64,6 +65,8 @@ const T = {
         ["ЭО", "Elektr", "Yoritish va kuch jihozlari, guruh liniyalari, hisoblar va elektr sxemalari."],
         ["ГП", "Bosh reja", "Binolar, yo'llar va trotuarlar, vertikal reja otmetkalari, bino burchaklari otmetkalari, kartogramma, uchastka ko'rsatkichlari va balans jadvali."],
         ["ГОСТ", "Rasmiylashtirish", "O'lchamlar, vinoskalar, otmetkalar, qirqim belgilari, ramka va shtamp. Yozuvlar masshtab bilan o'zi o'zgaradi."],
+        ["PDF", "PDF import", "Bir nechta PDF fayl va ko'p sahifali PDF bir yo'la chizmaga olinadi: podlojka yoki tahrirlanadigan chiziq va matn sifatida. PDF chizmasining masshtabi yozilsa, haqiqiy o'lchamda tushadi."],
+        ["A ↔ 文", "Chizma tarjimasi", "Chizmadagi yozuvlarni ruschadan o'zbek, ingliz va xitoy tillariga va aksincha tarjima qiladi; o'zbekcha ↔ xitoycha va inglizcha ↔ xitoycha ham bor. Ichki qurilish lug'ati bor, unda yo'q so'zlar internet orqali tarjima qilinadi."],
       ],
       whyH: "Nega OsonCAD",
       why: [
@@ -79,6 +82,7 @@ const T = {
         note: "Model — ko'rgazma. OsonCAD shu qismlarning chizma va jadvallarini AutoCAD'da tayyorlaydi.",
         parts: ["Bosh reja","Fundament","O'qlar va kolonnalar","Yopma plitalari","Devor, eshik va deraza","Zinapoya va shaxta","Tom"] },
       videosH: "OsonCAD qanday ishlaydi", videosNote: "",
+      yt: { h: "To'liq darslik YouTube'da", text: "OsonCAD bo'yicha 64 ta video dars: o'qlar va devorlardan jadvallar va rasmiylashtirishgacha.", btn: "YouTube kanalini ochish" },
       videos: [
         ["Bosh reja (ГП)","Yo'llar, avtoturargoh, qoplama, loyiha va mavjud otmetkalar, kartogramma — qazish va to'kish hajmi avtomatik."],
         ["Fundamentlar (КЖ)","Ustunli, plitali va qoziqli fundament, fundament varag'i, beton va armatura hajmlari."],
@@ -260,6 +264,8 @@ const T = {
         ["ЭО", "Электроосвещение и силовое", "Светильники и силовое оборудование, групповые линии, расчёты и электрические схемы."],
         ["ГП", "Генеральный план", "Здания, дороги и тротуары, отметки вертикальной планировки, отметки углов зданий, картограмма, показатели участка и баланс земляных масс."],
         ["ГОСТ", "Оформление", "Размеры, выноски, отметки, знаки разрезов, рамка и штамп. Надписи сами меняются вместе с масштабом."],
+        ["PDF", "Импорт PDF", "Несколько PDF-файлов и многостраничные PDF сразу попадают в чертёж: как подложка или как редактируемые линии и текст. Укажите масштаб чертежа в PDF — он ляжет в реальном размере."],
+        ["A ↔ 文", "Перевод чертежа", "Переводит надписи чертежа с русского на узбекский, английский и китайский и обратно; есть также узбекский ↔ китайский и английский ↔ китайский. Есть встроенный строительный словарь, а слова, которых в нём нет, переводятся через интернет."],
       ],
       whyH: "Почему OsonCAD",
       why: [
@@ -275,6 +281,7 @@ const T = {
         note: "Модель — для наглядности. Чертежи и таблицы этих частей OsonCAD готовит в AutoCAD.",
         parts: ["Генплан","Фундамент","Оси и колонны","Плиты перекрытия","Стены, двери и окна","Лестница и шахта","Кровля"] },
       videosH: "Как работает OsonCAD", videosNote: "Надписи в видео — на узбекском языке.",
+      yt: { h: "Полный курс на YouTube", text: "64 видеоурока по OsonCAD: от осей и стен до таблиц и оформления. Уроки на узбекском языке.", btn: "Открыть канал YouTube" },
       videos: [
         ["Генплан (ГП)","Дороги, парковки, покрытия, проектные и существующие отметки, картограмма — объёмы выемки и насыпи автоматически."],
         ["Фундаменты (КЖ)","Столбчатые, плитные и свайные фундаменты, лист фундамента, объёмы бетона и арматуры."],
@@ -456,6 +463,8 @@ const T = {
         ["ЭО", "Electrical", "Lighting and power equipment, circuits, calculations and wiring diagrams."],
         ["ГП", "Site plan", "Buildings, roads and sidewalks, grading elevations, building corner elevations, earthwork cartogram, site indicators and cut/fill balance."],
         ["ГОСТ", "Annotation", "Dimensions, leaders, elevation marks, section symbols, title block. Annotation follows the drawing scale."],
+        ["PDF", "PDF import", "Brings several PDF files and multi-page PDFs into the drawing at once: as underlays or as editable lines and text. Enter the scale of the PDF drawing and it comes in at real size."],
+        ["A ↔ 文", "Drawing translation", "Translates drawing texts from Russian into Uzbek, English and Chinese and back; Uzbek ↔ Chinese and English ↔ Chinese are also available. It has a built-in construction dictionary; words not in it are translated online."],
       ],
       whyH: "Why OsonCAD",
       why: [
@@ -471,6 +480,7 @@ const T = {
         note: "The model is for illustration. OsonCAD prepares the drawings and tables of these parts in AutoCAD.",
         parts: ["Site plan","Foundation","Axes and columns","Floor slabs","Walls, doors and windows","Stairs and shaft","Roof"] },
       videosH: "How OsonCAD works", videosNote: "On-screen text in the videos is in Uzbek.",
+      yt: { h: "Full course on YouTube", text: "64 OsonCAD video lessons: from axes and walls to schedules and annotation. The lessons are in Uzbek.", btn: "Open the YouTube channel" },
       videos: [
         ["Site plan (ГП)","Roads, parking, paving, design and existing levels, cut-and-fill cartogram — volumes calculated automatically."],
         ["Foundations (КЖ)","Pad, slab and pile foundations, the foundation sheet, concrete and rebar quantities."],
@@ -652,6 +662,8 @@ const T = {
         ["ЭО", "Барқ", "Равшанӣ ва таҷҳизоти қувваӣ, хатҳои гурӯҳӣ, ҳисобҳо ва схемаҳои барқӣ."],
         ["ГП", "Нақшаи генералӣ", "Биноҳо, роҳҳо ва пиёдагардҳо, нишонаҳои нақшаи амудӣ, нишонаҳои кунҷҳои бино, картограмма, нишондиҳандаҳои қитъа ва тавозуни хок."],
         ["ГОСТ", "Тартибдиҳӣ", "Андозаҳо, выноскаҳо, нишонаҳо, аломатҳои буриш, чорчӯба ва штамп. Навиштаҷот бо миқёс худаш тағйир меёбад."],
+        ["PDF", "Воридоти PDF", "Якчанд файли PDF ва PDF-и бисёрсаҳифа якбора ба нақша ворид мешаванд: ҳамчун зерқабат ё хатҳо ва матни таҳриршаванда. Агар миқёси нақшаи PDF навишта шавад, он бо андозаи воқеӣ меафтад."],
+        ["A ↔ 文", "Тарҷумаи нақша", "Навиштаҷоти нақшаро аз русӣ ба ӯзбекӣ, англисӣ ва хитоӣ ва баръакс тарҷума мекунад; ӯзбекӣ ↔ хитоӣ ва англисӣ ↔ хитоӣ низ ҳаст. Луғати дохилии сохтмонӣ дорад, калимаҳои дар он набуда тавассути интернет тарҷума мешаванд."],
       ],
       whyH: "Чаро OsonCAD",
       why: [
@@ -667,6 +679,7 @@ const T = {
         note: "Модель барои намоиш аст. Нақшаҳо ва ҷадвалҳои ин қисмҳоро OsonCAD дар AutoCAD тайёр мекунад.",
         parts: ["Нақшаи генералӣ","Таҳкурсӣ","Тирҳо ва сутунҳо","Плитаҳои болопӯш","Девор, дар ва тиреза","Зинапоя ва шахта","Бом"] },
       videosH: "OsonCAD чӣ тавр кор мекунад", videosNote: "Навиштаҳои видео бо забони ӯзбекӣ.",
+      yt: { h: "Дарсҳои пурра дар YouTube", text: "64 дарси видеоӣ оид ба OsonCAD: аз тирҳо ва деворҳо то ҷадвалҳо ва тартибдиҳӣ. Дарсҳо бо забони ӯзбекӣ.", btn: "Кушодани канали YouTube" },
       videos: [
         ["Нақшаи генералӣ (ГП)","Роҳҳо, таваққуфгоҳ, рӯйпӯш, нишонаҳои лоиҳавӣ ва мавҷуда, картограмма — ҳаҷми кандан ва рехтан худкор."],
         ["Таҳкурсиҳо (КЖ)","Таҳкурсии сутунӣ, плитагӣ ва поягӣ, варақи таҳкурсӣ, ҳаҷми бетон ва арматура."],

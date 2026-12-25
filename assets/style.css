@@ -190,6 +190,12 @@ p { margin: 0 0 1em; }
 .sec.alt { background: var(--bg-alt); }
 .sec.blueprint { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+/* OsonCAD imkoniyatlari: 8 karta - 3 + 3 + 2 (oxirgi ikkitasi kengroq, bo'sh joy qolmaydi) */
+@media (min-width: 981px) {
+  .cards.feat { grid-template-columns: repeat(6, 1fr); }
+  .cards.feat .card { grid-column: span 2; }
+  .cards.feat .card:nth-last-child(-n+2) { grid-column: span 3; }
+}
 .card { background: var(--surface); padding: 34px 30px; border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .2s, transform .2s; }
 .card:hover { border-color: var(--ink); transform: translateY(-2px); }
 .card p { color: var(--muted); margin: 0; }
@@ -253,6 +259,13 @@ p { margin: 0 0 1em; }
 .vid figcaption { padding: 20px 22px 24px; }
 .vid h3 { margin: 0 0 6px; }
 .vid p { color: var(--muted); margin: 0; font-size: 15px; }
+/* YouTube darsliklari: videolar ostida */
+.ytbox { display: flex; align-items: center; gap: 24px; margin-top: 24px; padding: 26px 30px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.ytbox > svg { flex: none; width: 44px; height: 44px; color: var(--ink); }
+.ytbox > div { flex: 1; }
+.ytbox h3 { margin: 0 0 6px; }
+.ytbox p { color: var(--muted); margin: 0; }
+.ytbox .btn { flex: none; }
 /* Fasl effekti (assets/fasl.js; dekabr-yanvar - qor, mart - gullar): sahifa ustida, menyular (15+) va videolar ostida */
 .fasl { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 12; pointer-events: none; }
 video { position: relative; z-index: 13; }
@@ -411,6 +424,7 @@ video { position: relative; z-index: 13; }
   .b3d-bar { left: 8px; right: 8px; bottom: 8px; gap: 8px; }
   .b3d-views button { padding: 9px 11px; font-size: 13px; }
   .b3d-range { padding: 9px 12px; flex: 1; } .b3d-range span { display: none; } .b3d-range input { width: 100%; }
+  .ytbox { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 22px; max-width: 420px; margin-left: auto; margin-right: auto; }
   .videos { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
   .beta { font-size: 12px; }
   .beta-l { display: none; } .beta-s { display: inline; }

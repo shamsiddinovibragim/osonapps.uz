@@ -12,7 +12,7 @@ parol, token, server manzillari, akkaunt ma'lumotlari, egasining shaxsiy ma'lumo
 
 ## Tuzilma
 - `_build/content.js` — **hamma matn va sozlamalar**. `CFG` (domen, OsonCAD versiyasi va sanasi, yuklab olish havolasi,
-  Telegram, email, telefon, `cname`) va `T` — 4 til lug'ati (`uz` asosiy, `ru`, `en`, `tg`). Yangi matn kaliti **to'rttala**
+  Telegram, YouTube (OsonCAD kanali: videolar ostida `.ytbox`, footer, OsonCAD aloqasi), email, telefon, `cname`) va `T` — 4 til lug'ati (`uz` asosiy, `ru`, `en`, `tg`). Yangi matn kaliti **to'rttala**
   tilga qo'shiladi. Bo'sh `email` / `phone` saytda ko'rsatilmaydi.
 - `_build/build.js` — shablonlar (`head`, `header`, `subnav`, `footer`, `contacts`, `cadWin`, `ctaBand`, `homePage`,
   `cadPage`, `pdfPage`, `silaiPage`, `aimpadPage`, `notFound`). Ildizga `index.html`, `cad/`, `pdf/`, `silai/`, `aimpad/`, `ru|en|tg/...`, `404.html`, `sitemap.xml`,

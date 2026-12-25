@@ -20,6 +20,8 @@ const ICON = {
   tg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3.1c.9-.3 1.6.2 1.4 1.2z"/></svg>`,
   mail: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>`,
   phone: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>`,
+  // video kanal (umumiy belgi, YouTube logosi emas)
+  yt: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z"/><path fill="currentColor" d="M10 8.8v6.4l5.4-3.2z"/></svg>`,
   // OsonPDF uchun vaqtinchalik belgi (asl logotip kelguncha)
   doc: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 2.5h8l5 5v14H6zM14 2.5v5h5M9 12h7M9 15.5h7M9 19h4"/></svg>`,
   globe: `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.6 5.7 3.6 9s-1.1 6.3-3.6 9c-2.5-2.7-3.6-5.7-3.6-9S9.5 5.7 12 3z"/></g></svg>`,
@@ -87,22 +89,24 @@ function subnav(l, sections, p) {
 function footer(l) {
   const t = T[l];
   const tg = CFG.telegram ? `<a href="${CFG.telegram}" target="_blank" rel="noopener">Telegram</a>` : "";
+  const yt = CFG.youtube ? `<a href="${CFG.youtube}" target="_blank" rel="noopener">YouTube</a>` : "";
   const mail = CFG.email ? `<a href="mailto:${CFG.email}">${esc(CFG.email)}</a>` : "";
   return `<footer class="foot"><div class="wrap">
 <div class="fcol fmain"><a class="brand" href="${pre(l)}/">${LOGO}<b>oson</b><i>apps</i></a><p>${esc(t.footer)}</p></div>
 <div class="fcol"><h4>${esc(t.home.products)}</h4><a href="${pre(l)}/cad/">OsonCAD</a><a href="${pre(l)}/pdf/">OsonPDF</a><a href="${pre(l)}/silai/">Silai Rahm</a><a href="${pre(l)}/aimpad/">AimPad</a></div>
 <div class="fcol"><h4>OsonCAD</h4><a href="${pre(l)}/cad/#features">${esc(t.nav.features)}</a><a href="${pre(l)}/cad/#install">${esc(t.nav.install)}</a><a href="${pre(l)}/cad/#buy">${esc(t.nav.buy)}</a><a href="${pre(l)}/cad/#faq">${esc(t.nav.faq)}</a></div>
-<div class="fcol"><h4>${esc(t.nav.contact)}</h4>${tg}${mail}</div>
+<div class="fcol"><h4>${esc(t.nav.contact)}</h4>${tg}${yt}${mail}</div>
 <div class="copy"><span>© ${new Date().getFullYear()} Oson</span><span class="langs flangs">${LANGS.map(x => `<a href="${pre(x)}/" data-lang="${x}"${x === l ? ' class="on"' : ""}>${esc(T[x].name)}</a>`).join("")}</span></div>
 </div></footer>
 </body></html>
 `;
 }
 
-function contacts(l) {
+function contacts(l, cad) {
   const t = T[l].cad;
   const items = [];
   if (CFG.telegram) items.push(`<a class="contact" href="${CFG.telegram}" target="_blank" rel="noopener">${ICON.tg}<span>Telegram</span><small>@${CFG.telegram.split("/").pop()}</small></a>`);
+  if (CFG.youtube && cad) items.push(`<a class="contact" href="${CFG.youtube}" target="_blank" rel="noopener">${ICON.yt}<span>YouTube</span><small>@${CFG.youtube.split("@").pop()}</small></a>`);
   if (CFG.email) items.push(`<a class="contact" href="mailto:${CFG.email}">${ICON.mail}<span>E-mail</span><small>${esc(CFG.email)}</small></a>`);
   if (CFG.phone) items.push(`<a class="contact" href="tel:${CFG.phone.replace(/[^+\d]/g, "")}">${ICON.phone}<span>${esc(T[l].nav.contact)}</span><small>${esc(CFG.phone)}</small></a>`);
   return `<section id="contact" class="sec"><div class="wrap narrow center">
@@ -223,13 +227,14 @@ ${bino3d(l)}
 
 <section id="features" class="sec alt"><div class="wrap">
 <h2 class="left">${esc(c.featuresH)}</h2>
-<div class="cards">${c.features.map(([b, h, p]) => `<article class="card"><span class="code">${esc(b)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join("")}</div>
+<div class="cards feat">${c.features.map(([b, h, p]) => `<article class="card"><span class="code">${esc(b)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join("")}</div>
 </div></section>
 
 <section id="video" class="sec"><div class="wrap">
 <h2 class="left">${esc(c.videosH)}</h2>
 ${c.videosNote ? `<p class="muted">${esc(c.videosNote)}</p>` : ""}
 <div class="videos">${vids.map((v, i) => `<figure class="vid"><video controls playsinline preload="none" poster="/assets/video/${v}.jpg" width="720" height="1280"><source src="/assets/video/${v}.mp4" type="video/mp4"></video><figcaption><h3>${esc(c.videos[i][0])}</h3><p>${esc(c.videos[i][1])}</p></figcaption></figure>`).join("")}</div>
+${CFG.youtube ? `<div class="ytbox">${ICON.yt}<div><h3>${esc(c.yt.h)}</h3><p>${esc(c.yt.text)}</p></div><a class="btn" href="${CFG.youtube}" target="_blank" rel="noopener">${esc(c.yt.btn)}</a></div>` : ""}
 </div></section>
 
 <section id="gallery" class="sec blueprint"><div class="wrap">
@@ -265,7 +270,7 @@ ${gal.map((g, i) => `<input type="radio" name="g" id="g${i}"${i ? "" : " checked
 <h2 class="left">${esc(c.faqH)}</h2>
 ${PROMO ? `<details class="promo-on"><summary>${esc(c.promo.faq[0])}</summary><p>${esc(c.promo.faq[1])}</p></details>` : ""}${c.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
 </div></section>
-${contacts(l)}
+${contacts(l, true)}
 ${ctaBand(l)}
 </main>` + footer(l);
 }
