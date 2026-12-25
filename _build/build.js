@@ -114,6 +114,25 @@ function contacts(l) {
 const cadWin = (img, alt, title, w, h, lazy) =>
   `<figure class="cadwin"><div class="bar"><i></i><i></i><i></i><span>${esc(title)}</span></div><div class="canvas"><img src="/assets/img/${img}.png" alt="${esc(alt)}"${w ? ` width="${w}" height="${h}"` : ""}${lazy ? ' loading="lazy"' : ""}></div></figure>`;
 
+// OsonCAD lentasi (bosh qism): har bo'lim yorlig'i AutoCAD dagidek - yorliqlar qatori HTML da, tugmalar rasm (osoncad_lenta_<bo'lim>_<til>.webp, 2x).
+// Lenta oynadan keng - CSS uni sekin u yoq-bu yoqqa suradi (.lenta).
+const webpSize = (f) => {
+  const b = fs.readFileSync(path.join(ROOT, "assets/img", f)), t = b.toString("latin1", 12, 16);
+  if (t === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (t === "VP8 ") return [b.readUInt16LE(26) & 16383, b.readUInt16LE(28) & 16383];
+  const n = b.readUInt32LE(21);
+  return [1 + (n & 16383), 1 + ((n >> 14) & 16383)];
+};
+const lentaWin = (l) => {
+  const tabs = [["arch", l === "uz" || l === "en" ? "AR" : "АР"], ["struct", "КЖ"], ["eng", "ВК, ОВ"], ["gp", "ГП"], ["elec", "ЭО"]];
+  const rows = tabs.map(([k, name], i) => {
+    const f = `osoncad_lenta_${k}_${l}.webp`, [w, h] = webpSize(f);
+    const bar = tabs.map(([, n], j) => `<span${j === i ? ' class="on"' : ""}><b>OsonCAD · </b>${n}</span>`).join("");
+    return `<div class="lenta"><div class="ltabs" aria-hidden="true">${bar}</div><div class="lrow"><img src="/assets/img/${f}" alt="OsonCAD · ${name}" width="${w / 2}" height="${h / 2}"></div></div>`;
+  });
+  return `<figure class="cadwin lentawin"><div class="bar"><i></i><i></i><i></i><span>OsonCAD — AutoCAD</span></div><div class="canvas">${rows.join("")}</div></figure>`;
+};
+
 
 function ctaBand(l) {
   const c = T[l].cad;
@@ -195,7 +214,7 @@ function cadPage(l) {
 </div>
 <p class="note">${swap(c.trial, c.promo.trial)} · AutoCAD 2019–2026 · Windows 10/11</p>
 </div>
-${cadWin("lift_shaxta_reja_yoyilma", c.gallery[1], "OsonCAD — AutoCAD", 1280, 740)}
+${lentaWin(l)}
 </div></section>
 <section class="stats"><div class="wrap"><ul>${c.facts.map((f, i) => `<li>${i === 2 ? swap(f, c.promo.fact) : esc(f)}</li>`).join("")}</ul></div></section>
 

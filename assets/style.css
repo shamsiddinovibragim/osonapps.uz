@@ -145,6 +145,19 @@ p { margin: 0 0 1em; }
 .hero.classic .cadwin .bar i:first-child { background: #e0605a; } .hero.classic .cadwin .bar i:nth-child(2) { background: #e3b341; } .hero.classic .cadwin .bar i:nth-child(3) { background: #4fbf67; }
 .hero.classic .cadwin .canvas { background: #212830; }
 .hero.classic .cadwin img { filter: invert(1) hue-rotate(180deg) brightness(1.1); mix-blend-mode: screen; }
+/* OsonCAD lentasi: ranglar - AutoCAD ning to'q mavzusi */
+.hero.classic .lentawin .canvas { padding: 8px 0; display: grid; gap: 8px; container-type: inline-size; }
+.lenta { background: #222933; overflow: hidden; }
+.ltabs { display: flex; gap: 2px; padding: 0 4px; font-size: 11px; line-height: 20px; white-space: nowrap; color: rgba(245,245,245,.6); }
+.ltabs span { padding: 0 8px; }
+.ltabs b { font-weight: inherit; }
+.ltabs .on { background: #3b4453; color: #f5f5f5; }
+.lrow { background: #3b4453; overflow: hidden; }
+@container (max-width: 480px) { .ltabs b { display: none; } .ltabs .on b { display: inline; } }   /* telefonda faqat faol yorliq to'liq nomi bilan */
+.hero.classic .lentawin img { display: block; width: auto; height: 84px; height: clamp(62px, 11cqw, 95px); max-width: none; margin: 0; filter: none; mix-blend-mode: normal; animation: lenta 46s ease-in-out var(--d, 0s) infinite alternate; }
+.lenta:nth-child(2) img { --d: -13s; } .lenta:nth-child(3) img { --d: -7s; } .lenta:nth-child(4) img { --d: -15s; } .lenta:nth-child(5) img { --d: -5s; }   /* har qator boshqa joydan - bir xil tugmalar takrorlanib turmasin */
+.hero.classic .lentawin:hover img { animation-play-state: paused; }
+@keyframes lenta { 0%, 6% { transform: none; } 94%, 100% { transform: translateX(min(0px, calc(100cqw - 100%))); } }
 /* Dastur oynasi skrinshoti (OsonPDF) */
 .shot { margin: 0; justify-self: center; }
 .shot img { border-radius: 8px; box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06); }

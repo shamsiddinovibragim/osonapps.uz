@@ -39,6 +39,8 @@ parol, token, server manzillari, akkaunt ma'lumotlari, egasining shaxsiy ma'lumo
   `osonpdf_list_<til>.png` / `osonpdf_ribbon_<til>.png` (OsonPDF 1.0.12 oynasi va lentasi, 4 tilda; interfeys o'zgarsa yangilanadi),
   `silairahm.png` (192px belgi), `silairahm_banner.jpg` (Play banneri 1024×500); `aimpad.png` (192px), `aimpad_banner.jpg`,
   `aimpad_types.jpg` / `aimpad_editor.jpg` / `aimpad_menu.jpg` (ilova skrinshotlari, inglizcha interfeys).
+- `assets/img/osoncad_lenta_<arch|struct|eng|gp|elec>_<til>.webp` — OsonCAD sahifasi bosh qismidagi lentalar (`lentaWin()` / `.lenta`): plagin tugmalari AutoCAD lenta komponentida
+  (to'q mavzu, 2x, 190px baland), har bo'lim alohida qator, CSS sekin suradi. Foydalanuvchi tanlovi (2026-12-25): yangi rangli 3D belgilar, 0.11.20 dan keyingi versiya; belgilar o'zgarsa rasmlar qayta olinadi.
 - `assets/video/` — OsonCAD videolari (vertikal 9:16, yozuvlari o'zbekcha): `cad_bosh_reja`, `cad_fundament`, `cad_yopma`
   (`.mp4` + `.jpg` muqova). Yangi video: ffmpeg bilan 720×1280, H.264 CRF 27, maxrate 1400k, AAC 96k, `+faststart`
   (har biri ~5–8 MB); `<video preload="none" poster>` bilan, OsonCAD sahifasidagi `#video` bo'limiga. OsonPDF videosi — `pdf_reklama_uz` / `pdf_reklama_ru` (`T[l].pdf.video`: uz sahifada o'zbekcha, qolganlarida ruscha; `.howvid`, "3 qadamda PDF" yonida).

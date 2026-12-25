@@ -5,3 +5,6 @@ CLAUDE.local.md
 _stats/wrangler.toml
 _stats/.wrangler/
 _stats/.dev.vars
+
+# OsonCAD lentasini rasmga oluvchi vosita (plagin yig'masi kerak)
+_build/lenta/
