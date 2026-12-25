@@ -2,8 +2,8 @@
 // Sozlamalar: CFG (versiya, yuklab olish havolasi, aloqa).
 const CFG = {
   domain: "osonapps.uz",
-  cadVersion: "0.11.19",
-  cadDate: "2026-12-14",
+  cadVersion: "0.11.21",
+  cadDate: "2026-12-25",
   // Domen ulangach serverga "api.osonapps.uz" nomi beriladi (bot'siz to'g'ridan-to'g'ri yuklab olish)
   download: "https://api.osonapps.uz/api/download",
   telegram: "https://t.me/OsonApps_support",  // aloqa (support akkaunt)
@@ -816,16 +816,17 @@ const T = {
 // 3D bino qismlari (tartibi - bino.js dagi qism raqami, T[l].cad.b3d.parts bilan bir xil): bo'lim va buyruqlar.
 // Faqat botda chop etilgan versiyada bor buyruqlar yoziladi; tavsiflar - plaginning o'z tarjimalari (strings.tsv, tip.OC_...).
 const CAD_PARTS = [
-  ["ГП",["OC_GPBUILDING","OC_ROAD","OC_PARKING"]],
+  ["ГП",["OC_GPBUILDING","OC_GPBLDELEV","OC_ROAD","OC_PARKING"]],
   ["КЖ",["OC_FOUNDATION","OC_COLF","OC_STRIPF","OC_COLFSPEC"]],
-  ["АР",["OC_AXISGRID","OC_COLUMN","OC_EXPL_COLUMNS"]],
+  ["АР · КЖ",["OC_AXISGRID","OC_COLUMN","OC_COLREBAR","OC_EXPL_COLUMNS","OC_FRAMESPEC"]],
   ["КЖ",["OC_SLAB","OC_SLABSPEC"]],
-  ["АР",["OC_WALL","OC_DOOR","OC_WINDOW","OC_LINTEL","OC_EXPL_FILL"]],
-  ["АР",["OC_STAIR","OC_SHAFT"]],
+  ["АР",["OC_WALL","OC_DOOR","OC_WINDOW","OC_LINTEL","OC_EXPL_FILL","OC_FACADE"]],
+  ["АР · КЖ",["OC_STAIR","OC_SHAFT","OC_SHAFTREBAR"]],
   ["АР",["OC_ROOF"]],
 ];
 const CAD_CMDS = {
   OC_GPBUILDING: { uz: "Bosh rejadagi bino: kontur, rejadagi raqam, qavatlar. Eksplikatsiya va qaydnomaga o'zi tushadi.", ru: "Здание на генплане: контур, номер на плане, этажность. Само попадает в экспликацию и ведомость.", en: "Building on the site plan: outline, number, storeys. Goes to the explication and schedule automatically.", tg: "Бино дар нақшаи генералӣ: контур, рақам, ошёнаҳо. Худаш ба экспликатсия ва ведомост меафтад." },
+  OC_GPBLDELEV: { uz: "Binoni tanlang — har burchagiga loyiha va mavjud otmetka qo'yiladi.", ru: "Выберите здание — в каждом углу ставятся проектная и существующая отметки.", en: "Select a building — design and existing elevations are placed at every corner.", tg: "Биноро интихоб кунед — дар ҳар кунҷ нишонаи лоиҳавӣ ва мавҷуда гузошта мешавад." },
   OC_ROAD: { uz: "Yo'llar tarmog'i: eni, trotuari va razmetkasi bilan.", ru: "Сеть дорог с шириной, тротуарами и разметкой.", en: "Road network with width, sidewalks and markings.", tg: "Шабакаи роҳҳо бо паҳнӣ, пиёдагард ва хатҳо." },
   OC_PARKING: { uz: "Avtomobil to'xtash joylari qatorlari.", ru: "Ряды машино-мест.", en: "Rows of parking spaces.", tg: "Қаторҳои ҷойҳои истгоҳи мошин." },
   OC_FOUNDATION: { uz: "Binoni tanlang — mos fundament va kotlovan avtomatik yaratiladi.", ru: "Выберите здание — фундамент и котлован создаются автоматически.", en: "Select a building — foundation and excavation are created automatically.", tg: "Биноро интихоб кунед — таҳкурсӣ ва чуқурӣ худкор сохта мешаванд." },
@@ -834,7 +835,9 @@ const CAD_CMDS = {
   OC_COLFSPEC: { uz: "Ustunli fundament elementlari spetsifikatsiyasi.", ru: "Спецификация столбчатых фундаментов.", en: "Pad foundation specification.", tg: "Мушаххасоти таҳкурсиҳои сутунӣ." },
   OC_AXISGRID: { uz: "To'rtburchak o'qlar to'rini bir oynada yaratadi.", ru: "Создаёт прямоугольную сетку осей в одном окне.", en: "Creates a rectangular grid of axes in one dialog.", tg: "Тӯри росткунҷаи тирҳоро дар як равзана месозад." },
   OC_COLUMN: { uz: "Kolonna: kesimi va markasi bilan.", ru: "Колонна с сечением и маркой.", en: "Column with section and mark.", tg: "Сутун бо бурриш ва марка." },
+  OC_COLREBAR: { uz: "Kolonna armaturasi: ko'rinish va kesim 1-1, bo'ylama sterjenlar, xomutlar, o'lchamlar, pozitsiyalar.", ru: "Армирование колонны: вид и сечение 1-1, продольные стержни, хомуты, размеры, позиции.", en: "Column reinforcement: elevation and section 1-1, longitudinal bars, stirrups, dimensions, positions.", tg: "Арматураи сутун: намуд ва буриши 1-1, милаҳои тӯлӣ, хомутҳо, андозаҳо, мавқеъҳо." },
   OC_EXPL_COLUMNS: { uz: "Ustunlar spetsifikatsiyasi.", ru: "Спецификация колонн.", en: "Column specification.", tg: "Мушаххасоти сутунҳо." },
+  OC_FRAMESPEC: { uz: "Karkas elementlari spetsifikatsiyasi: kolonnalar, rigellar va diafragmalar.", ru: "Спецификация элементов каркаса: колонны, ригели и диафрагмы.", en: "Frame element schedule: columns, beams and shear walls.", tg: "Мушаххасоти унсурҳои каркас: сутунҳо, ригелҳо ва диафрагмаҳо." },
   OC_SLAB: { uz: "Yopma plitalarini yotqizish rejasi.", ru: "Схема расположения плит перекрытия.", en: "Floor slab layout.", tg: "Нақшаи ҷойгиршавии плитаҳои болопӯш." },
   OC_SLABSPEC: { uz: "Yopma plitalari spetsifikatsiyasi.", ru: "Спецификация плит перекрытия.", en: "Floor slab specification.", tg: "Мушаххасоти плитаҳои болопӯш." },
   OC_WALL: { uz: "Devorlarni chizadi. Eshik va derazalar devorga joylanadi va u bilan birga suriladi.", ru: "Рисует стены. Двери и окна вставляются в стену и перемещаются вместе с ней.", en: "Draws walls. Doors and windows are placed in the wall and move with it.", tg: "Деворҳоро мекашад. Дару тиреза ба девор гузошта мешаванд ва бо он ҳаракат мекунанд." },
@@ -842,8 +845,10 @@ const CAD_CMDS = {
   OC_WINDOW: { uz: "Deraza: devorga joylanadi va vedomostga tushadi.", ru: "Окно: вставляется в стену и попадает в ведомость.", en: "Window: placed in a wall and listed in the schedule.", tg: "Тиреза: ба девор гузошта мешавад ва ба ведомост меафтад." },
   OC_LINTEL: { uz: "Eshik va derazalar ustidagi peremichkalar.", ru: "Перемычки над проёмами.", en: "Lintels over openings.", tg: "Перемичкаҳо болои дару тиреза." },
   OC_EXPL_FILL: { uz: "Teshiklarni to'ldirish spetsifikatsiyasi.", ru: "Спецификация заполнения проёмов.", en: "Opening fill specification.", tg: "Мушаххасоти пуркунии сӯрохиҳо." },
+  OC_FACADE: { uz: "Rejalardan avtomatik fasad: devorlar, derazalar, eshiklar, tom. Reja o'zgarsa, fasad ham yangilanadi.", ru: "Автоматический фасад по планам: стены, окна, двери, кровля. При изменении планов фасад обновляется.", en: "Automatic elevation from plans: walls, windows, doors, roof. Updates when plans change.", tg: "Фасади худкор аз нақшаҳо: деворҳо, тирезаҳо, дарҳо, бом. Ҳангоми тағйири нақшаҳо нав мешавад." },
   OC_STAIR: { uz: "Zinapoya: marshlar va maydonchalar bilan.", ru: "Лестница с маршами и площадками.", en: "Stair with flights and landings.", tg: "Зинапоя бо маршҳо ва майдончаҳо." },
   OC_SHAFT: { uz: "Shaxta: kontur, diagonal xoch va marka.", ru: "Шахта с контуром, крестом и маркой.", en: "Shaft with outline, cross and mark.", tg: "Шахта бо контур, салиб ва марка." },
+  OC_SHAFTREBAR: { uz: "Lift shaxtasi armaturasi: bitta varaqda reja, kesim, devorlar yoyilmasi va to'rlar chizmasi.", ru: "Армирование шахты лифта: на одном чертеже план, разрез, развёртка стен и чертежи сеток.", en: "Lift shaft reinforcement: plan, section, wall development and mesh drawings on one sheet.", tg: "Арматураи шахтаи лифт: дар як варақ нақша, буриш, густурдаи деворҳо ва нақшаи тӯрҳо." },
   OC_ROOF: { uz: "Tom rejasi: nishablar, konyok, otmetkalar va voronkalar.", ru: "План кровли: уклоны, коньки, отметки, воронки.", en: "Roof plan: slopes, ridges, levels and drains.", tg: "Плани бом: нишебиҳо, тег, нишонаҳо ва қифҳо." },
 };
 
