@@ -124,6 +124,7 @@ p { margin: 0 0 1em; }
     linear-gradient(rgba(124,196,245,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(124,196,245,.03) 1px, transparent 1px);
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; }
 .hero.classic.pdf { --hl: #ff8f87; --cta-c: #d63031; --cta-h: #e5504d; --glow: rgba(214,48,49,.26); }
+.hero.classic.bim { --hl: #8fb8ff; --cta-c: #2563eb; --cta-h: #3b78f5; --glow: rgba(37,99,235,.36); }
 .hero.classic.aimpad { --hl: #ffa04d; --cta-c: #e8700f; --cta-h: #f7841f; --glow: rgba(255,124,27,.24); }
 .hero.classic .soon { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border: 1px dashed rgba(255,255,255,.35); border-radius: var(--radius); color: #c3ccd4; font-weight: 600; }
 .hero.classic .soon svg { width: 16px; height: 16px; opacity: .7; }
@@ -368,6 +369,17 @@ video { position: relative; z-index: 13; }
 .pimg.pdfbg { background: radial-gradient(500px 300px at 50% 40%, var(--pdf-glow), var(--canvas)); }
 .pimg.pdfbg > img { border-radius: 32px; box-shadow: 0 24px 60px rgba(220,60,60,.35); }
 .pbody { padding: 26px 26px 30px; }
+/* OsonBIM kartasi: butun qator, chapda skrinshot, o'ngda matn */
+.product.wide { grid-column: 1 / -1; flex-direction: row; }
+.product.wide .pimg { flex: 0 0 60%; height: auto; aspect-ratio: 16 / 9; }
+.product.wide .pbody { align-self: center; }
+.pimg.shotbg > img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.product:hover .pimg.shotbg > img { transform: scale(1.03); }
+.pimg.shotbg::after { display: none; }
+.pname2 { display: flex; align-items: center; gap: 12px; color: var(--ink); font-size: 24px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 14px; }
+.pname2 img { border-radius: 8px; }
+.product .wip { display: inline-block; margin: 0 0 16px; padding: 7px 12px; border: 1px dashed var(--muted); border-radius: var(--radius); color: var(--ink); font-size: 14px; font-weight: 600; }
+.product.wide .link { display: table; }
 .product p { color: var(--muted); }
 .biglogo { border-radius: 26px; margin: 0 auto 28px; box-shadow: 0 24px 70px rgba(220,60,60,.4); }
 
@@ -429,6 +441,9 @@ video { position: relative; z-index: 13; }
   .beta { font-size: 12px; }
   .beta-l { display: none; } .beta-s { display: inline; }
   .pimg.banner { height: auto; aspect-ratio: 1024 / 500; }
+  .product.wide { flex-direction: column; }
+  .product.wide .pimg { flex: none; width: 100%; }
+  .product.wide .pbody { align-self: stretch; }
   .sec { padding: 72px 0; }
   .sn-brand { display: none; }
   .pane .cadwin .canvas { height: 380px; }
