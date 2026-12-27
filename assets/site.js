@@ -20,7 +20,7 @@
   var lb = document.querySelector(".lb"), openLb = null;
   if (lb && lb.showModal) (function () {
     var st = lb.querySelector(".lb-stage"), cap = lb.querySelector(".lb-cap"), pr = lb.querySelector(".lb-prev"), nx = lb.querySelector(".lb-next");
-    var pic = document.createElement("img"), list = [], at = 0, cb = null, k = 1, moved = false, d = null, root = document.documentElement;
+    var pic = document.createElement("img"), list = [], at = 0, cb = null, k = 1, moved = false, d = null, back = false, next = null, root = document.documentElement;
     pic.draggable = false; pic.alt = "";
     function size(big, fx, fy) {
       var nw = pic.naturalWidth, nh = pic.naturalHeight, cs = getComputedStyle(st);
@@ -46,6 +46,7 @@
       if (cb) cb(at);
     }
     openLb = function (imgs, i, onchange) {
+      if (back) { next = [imgs, i, onchange]; return; } // oldingi oynaning history.back() i tugasin, aks holda u yangi oynani yopib qo'yadi
       if (lb.open) return;
       list = imgs; cb = onchange || null;
       root.style.paddingRight = innerWidth - root.clientWidth + "px"; root.style.overflow = "hidden";
@@ -56,9 +57,10 @@
     function shut() { if (lb.open) lb.close(); }
     lb.addEventListener("close", function () {
       root.style.overflow = root.style.paddingRight = "";
-      if (history.state && history.state.lb) history.back();
+      if (history.state && history.state.lb) { back = true; history.back(); setTimeout(ready, 800); }
     });
-    window.addEventListener("popstate", shut);
+    function ready() { if (!back) return; var n = next; back = false; next = null; if (n) openLb(n[0], n[1], n[2]); }
+    window.addEventListener("popstate", function () { if (back) ready(); else shut(); });
     window.addEventListener("resize", function () { if (lb.open) size(); });
     lb.querySelector(".lb-x").addEventListener("click", shut);
     pr.addEventListener("click", function () { show(at - 1); });
