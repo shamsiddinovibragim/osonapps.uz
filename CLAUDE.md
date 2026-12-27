@@ -89,6 +89,7 @@ Boshqa kompaniyalarning logosi, shrifti, matni, rasmlari **ko'chirilmaydi**.
   OsonCAD: `.videos` / `.vid` (video kartalar); Silai Rahm: `.quote` (iqtibos), `.code.emo` (emoji nishon), `.pcar` (bosh qismda, yuklab olish yonida aylantiriladigan skrinshotlar - site.js; foydalanuvchi tanlovi: pastga uzun rasm qatori qo'yilmaydi); AimPad: `.shots2` (ikki skrinshot); bosh sahifada
   `.pimg.banner` (Play banneri bilan karta), `.product.wide` — OsonBIM kartasi butun qatorda (qolganlari 2 ustun). Chizmalar (oq fonda qora PNG): qorong'ida `invert` + `screen`,
   yorug'da asl holida + `multiply`.
+- Rasm ochish: `main` ichidagi har bir `figure img` va `.pcar` rasmi shu sahifada kattalashadi (`.lb` oynasi, `footer()` va site.js; X, Esc, fon, telefonda "orqaga"). Rasmga `target="_blank"` havola **qo'yilmaydi** (foydalanuvchi talabi).
 - Tugmalar: `.btn` — qorong'ida oq, yorug'da qora; `.btn.outline`, `.big` / `.sm`. Rangli to'liq tugma ishlatilmaydi.
 - Beta lentasi: `.beta` — header ustida, har sahifada (`T[l].beta` / `betaShort` (telefonda) / `betaLink`, havola —
   Telegram support). Sayt beta'dan chiqqanda `header()` dagi lentani olib tashla.

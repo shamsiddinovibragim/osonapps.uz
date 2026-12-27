@@ -16,10 +16,88 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     sn.forEach(function (a) { var s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
   }
+  // Rasmni shu sahifada kattalashtirib ko'rish: X, Esc, fon yoki telefondagi "orqaga" yopadi; ‹ ›, strelkalar, surish - keyingi rasm; rasmni bosish - yaqinlashtirish
+  var lb = document.querySelector(".lb"), openLb = null;
+  if (lb && lb.showModal) (function () {
+    var st = lb.querySelector(".lb-stage"), cap = lb.querySelector(".lb-cap"), pr = lb.querySelector(".lb-prev"), nx = lb.querySelector(".lb-next");
+    var pic = document.createElement("img"), list = [], at = 0, cb = null, k = 1, moved = false, d = null, root = document.documentElement;
+    pic.draggable = false; pic.alt = "";
+    function size(big, fx, fy) {
+      var nw = pic.naturalWidth, nh = pic.naturalHeight, cs = getComputedStyle(st);
+      if (!nw) return;
+      var w = st.offsetWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), h = st.offsetHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      k = Math.min(w / nw, h / nh, 1.6);
+      var g = list[at], s0 = Math.min(g.offsetWidth / nw, g.offsetHeight / nh); // sahifadagi masshtabi
+      if (big === undefined) { big = nw > nh * 5 && k < s0 * .95; fx = fy = 0; } // juda uzun rasm (lenta): kichrayib qolmasin, surib ko'riladi
+      var z = big ? Math.max(Math.min(Math.max(1, k * 1.5), k * 3), Math.min(1, s0 * 2)) : k;
+      st.classList.toggle("big", !!big);
+      pic.style.width = nw * z + "px"; pic.style.height = nh * z + "px";
+      if (big) { st.scrollLeft = (st.scrollWidth - st.clientWidth) * fx; st.scrollTop = (st.scrollHeight - st.clientHeight) * fy; }
+    }
+    function show(i) {
+      at = (i + list.length) % list.length;
+      var g = list[at];
+      pic.className = g.closest(".cadwin") ? "draw-w" : "";
+      pic.style.width = pic.style.height = ""; pic.style.visibility = "hidden";
+      pic.onload = function () { size(); pic.style.visibility = ""; };
+      pic.src = g.currentSrc || g.src; pic.alt = cap.textContent = g.alt;
+      pr.hidden = nx.hidden = list.length < 2;
+      if (list.length > 1) [1, -1].forEach(function (s) { new Image().src = list[(at + s + list.length) % list.length].src; });
+      if (cb) cb(at);
+    }
+    openLb = function (imgs, i, onchange) {
+      if (lb.open) return;
+      list = imgs; cb = onchange || null;
+      root.style.paddingRight = innerWidth - root.clientWidth + "px"; root.style.overflow = "hidden";
+      if (!pic.parentNode) st.appendChild(pic);
+      lb.showModal(); show(i); lb.querySelector(".lb-x").focus();
+      try { history.pushState({ lb: 1 }, ""); } catch (e) {}
+    };
+    function shut() { if (lb.open) lb.close(); }
+    lb.addEventListener("close", function () {
+      root.style.overflow = root.style.paddingRight = "";
+      if (history.state && history.state.lb) history.back();
+    });
+    window.addEventListener("popstate", shut);
+    window.addEventListener("resize", function () { if (lb.open) size(); });
+    lb.querySelector(".lb-x").addEventListener("click", shut);
+    pr.addEventListener("click", function () { show(at - 1); });
+    nx.addEventListener("click", function () { show(at + 1); });
+    lb.addEventListener("keydown", function (e) {
+      if (list.length < 2) return;
+      if (e.key === "ArrowLeft") show(at - 1); else if (e.key === "ArrowRight") show(at + 1);
+    });
+    st.addEventListener("pointerdown", function (e) { moved = false; if (!e.button) d = { x: e.clientX, y: e.clientY, l: st.scrollLeft, t: st.scrollTop, m: e.pointerType === "mouse" }; });
+    st.addEventListener("pointermove", function (e) {
+      if (!d) return;
+      if (Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) > 8) moved = true;
+      if (d.m && st.classList.contains("big")) { st.scrollLeft = d.l + d.x - e.clientX; st.scrollTop = d.t + d.y - e.clientY; }
+    });
+    st.addEventListener("pointercancel", function () { d = null; });
+    st.addEventListener("pointerup", function (e) {
+      if (!d) return;
+      var dx = e.clientX - d.x, dy = e.clientY - d.y; d = null;
+      if (list.length > 1 && !st.classList.contains("big") && !(window.visualViewport && visualViewport.scale > 1.05) && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(at + (dx < 0 ? 1 : -1));
+    });
+    st.addEventListener("click", function (e) {
+      if (moved) { moved = false; return; }
+      if (e.target !== pic) return shut();
+      var r = pic.getBoundingClientRect();
+      size(!st.classList.contains("big"), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    });
+    lb.querySelector(".lb-cap").addEventListener("click", shut);
+    // Sahifadagi rasmlar: bitta bo'limdagilar birga varaqlanadi
+    document.querySelectorAll("main figure img").forEach(function (g) {
+      g.classList.add("zoomable"); g.tabIndex = 0; g.setAttribute("role", "button"); g.setAttribute("aria-haspopup", "dialog");
+      function go() { var l = [].slice.call(g.closest("section").querySelectorAll("figure img.zoomable")); openLb(l, l.indexOf(g)); }
+      g.addEventListener("click", go);
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+  })();
   // Aylantiriladigan skrinshotlar (.pcar): tugma, yon rasmni bosish, surish (barmoq / sichqoncha), klaviatura
   document.querySelectorAll(".pcar").forEach(function (c) {
     var st = c.querySelector(".pc-stage"), im = [].slice.call(st.querySelectorAll("img")), n = im.length;
-    var cap = c.querySelector(".pc-cap"), dots = c.querySelectorAll(".pc-dots i"), cur = 0, x0 = null, dx = 0, w = 1;
+    var cap = c.querySelector(".pc-cap"), dots = c.querySelectorAll(".pc-dots i"), cur = 0, x0 = null, dx = 0, w = 1, lbTap = false;
     function off(i, pos) { return ((i - pos) % n + n * 1.5) % n - n / 2; }
     function place(pos) {
       im.forEach(function (g, i) {
@@ -29,13 +107,19 @@
     }
     function go(k) {
       cur = (k % n + n) % n; place(cur); cap.textContent = im[cur].alt;
-      im.forEach(function (g, i) { if (i === cur) g.removeAttribute("aria-hidden"); else g.setAttribute("aria-hidden", "true"); });
+      im.forEach(function (g, i) {
+        var on = i === cur;
+        if (on) g.removeAttribute("aria-hidden"); else g.setAttribute("aria-hidden", "true");
+        if (openLb) { g.classList.toggle("zoomable", on); g.tabIndex = on ? 0 : -1; if (on) g.setAttribute("role", "button"); else g.removeAttribute("role"); }
+      });
       dots.forEach(function (d, i) { d.classList.toggle("on", i === cur); });
     }
     c.querySelector(".pc-bar").hidden = c.querySelector(".pc-dots").hidden = false;
     c.querySelector(".pc-prev").addEventListener("click", function () { go(cur - 1); });
     c.querySelector(".pc-next").addEventListener("click", function () { go(cur + 1); });
-    c.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") go(cur - 1); else if (e.key === "ArrowRight") go(cur + 1); });
+    function zoom() { if (openLb) openLb(im, cur, go); } // katta oynada varaqlansa, bu yerda ham o'sha rasm turadi
+    if (openLb) go(0);
+    c.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.tagName === "IMG") { e.preventDefault(); zoom(); } else if (e.key === "ArrowLeft") go(cur - 1); else if (e.key === "ArrowRight") go(cur + 1); });
     st.addEventListener("pointerdown", function (e) {
       if (e.button) return;
       x0 = e.clientX; dx = 0; w = im[cur].getBoundingClientRect().width * .76;
@@ -52,9 +136,10 @@
       if (e.type === "pointercancel") return go(cur);
       if (Math.abs(dx) > 4) return go(cur - (Math.abs(dx) > w * .2 ? (dx > 0 ? 1 : -1) : 0));
       var r = im[cur].getBoundingClientRect(); // surilmadi: yon rasm bosilgan bo'lsa, o'shanga o'tadi
-      go(cur + (e.clientX > r.right ? 1 : e.clientX < r.left ? -1 : 0));
+      if (e.clientX > r.right) go(cur + 1); else if (e.clientX < r.left) go(cur - 1); else if (e.clientY >= r.top && e.clientY <= r.bottom) lbTap = true;
     }
     st.addEventListener("pointerup", end); st.addEventListener("pointercancel", end);
+    st.addEventListener("click", function () { if (lbTap) { lbTap = false; zoom(); } }); // click'da: barmoq bosishining davomi ochilgan oynaga tushmasin
   });
   // Yorug' / qorong'i rejim: tanlov eslab qolinadi (boshlang'ich holatni <head> dagi skript qo'yadi)
   var tb = document.querySelector(".tbtn");

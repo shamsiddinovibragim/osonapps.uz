@@ -100,6 +100,7 @@ function footer(l) {
 <div class="fcol"><h4>${esc(t.nav.contact)}</h4>${tg}${yt}${mail}</div>
 <div class="copy"><span>© ${new Date().getFullYear()} Oson</span><span class="langs flangs">${LANGS.map(x => `<a href="${pre(x)}/" data-lang="${x}"${x === l ? ' class="on"' : ""}>${esc(T[x].name)}</a>`).join("")}</span></div>
 </div></footer>
+<dialog class="lb"><div class="lb-stage"></div><p class="lb-cap" aria-live="polite"></p><button type="button" class="lb-prev" aria-label="${esc(T[l].ui.prev)}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="lb-next" aria-label="${esc(T[l].ui.next)}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="lb-x" aria-label="${esc(T[l].ui.close)}" title="${esc(T[l].ui.close)}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></dialog>
 </body></html>
 `;
 }
@@ -366,7 +367,7 @@ ${first}
 </div>
 <p class="note">${esc(p.note)}</p>
 </div>
-<figure class="shot"><a href="/assets/img/osonbim_split.webp" target="_blank"><img src="/assets/img/osonbim_split.webp" alt="${esc(p.heroAlt)}" width="1440" height="810"></a></figure>
+<figure class="shot"><img src="/assets/img/osonbim_split.webp" alt="${esc(p.heroAlt)}" width="1440" height="810"></figure>
 </div></section>
 <section class="stats"><div class="wrap"><ul>${p.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></section>
 
@@ -378,7 +379,7 @@ ${first}
 <section class="sec blueprint"><div class="wrap">
 <h2 class="left">${esc(p.shotsH)}</h2>
 <div class="shots2">
-${imgs.map((n, i) => `<figure><a href="/assets/img/osonbim_${n}.webp" target="_blank"><img src="/assets/img/osonbim_${n}.webp" alt="${esc(p.shots[i])}" width="1440" height="810" loading="lazy"></a><figcaption>${esc(p.shots[i])}</figcaption></figure>`).join("\n")}
+${imgs.map((n, i) => `<figure><img src="/assets/img/osonbim_${n}.webp" alt="${esc(p.shots[i])}" width="1440" height="810" loading="lazy"><figcaption>${esc(p.shots[i])}</figcaption></figure>`).join("\n")}
 </div>
 </div></section>
 
@@ -521,7 +522,7 @@ ${dl ? `${dlBtn}<a class="btn big outline" href="#features">${esc(p.more)}</a>` 
 </div>
 <p class="note">${esc(p.note)}</p>
 </div>
-<figure class="shot"><a href="/assets/img/bumbu_hero.webp" target="_blank"><img src="/assets/img/bumbu_hero.webp" alt="${esc(p.heroAlt)}" width="1440" height="810"></a></figure>
+<figure class="shot"><img src="/assets/img/bumbu_hero.webp" alt="${esc(p.heroAlt)}" width="1440" height="810"></figure>
 </div></section>
 <section class="stats"><div class="wrap"><ul>${p.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></section>
 
@@ -533,7 +534,7 @@ ${dl ? `${dlBtn}<a class="btn big outline" href="#features">${esc(p.more)}</a>` 
 <section class="sec blueprint"><div class="wrap">
 <h2 class="left">${esc(p.shotsH)}</h2>
 <div class="shots2">
-${imgs.map((n, i) => `<figure><a href="/assets/img/bumbu_${n}.webp" target="_blank"><img src="/assets/img/bumbu_${n}.webp" alt="${esc(p.shots[i])}" width="1440" height="810" loading="lazy"></a><figcaption>${esc(p.shots[i])}</figcaption></figure>`).join("\n")}
+${imgs.map((n, i) => `<figure><img src="/assets/img/bumbu_${n}.webp" alt="${esc(p.shots[i])}" width="1440" height="810" loading="lazy"><figcaption>${esc(p.shots[i])}</figcaption></figure>`).join("\n")}
 </div>
 </div></section>
 

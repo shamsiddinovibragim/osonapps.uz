@@ -36,7 +36,7 @@ const T = {
   uz: {
     name: "O'zbekcha", htmlLang: "uz",
     beta: "Sayt beta versiyada ishlamoqda — xato yoki kamchilik ko'rsangiz, bizga yozing.", betaShort: "Sayt beta versiyada", betaLink: "Yozish",
-    ui: { prev: "Oldingi rasm", next: "Keyingi rasm", menu: "Menyu", lang: "Til", theme: "Yorug' / qorong'i rejim" },
+    ui: { close: "Yopish", prev: "Oldingi rasm", next: "Keyingi rasm", menu: "Menyu", lang: "Til", theme: "Yorug' / qorong'i rejim" },
     nav: { home: "Bosh sahifa", cad: "OsonCAD", pdf: "OsonPDF", features: "Imkoniyatlar", install: "O'rnatish", buy: "Sotib olish", faq: "Savollar", video: "Videolar", contact: "Aloqa" },
     home: {
       title: "Oson — loyihachilar uchun qulay dasturlar",
@@ -303,7 +303,7 @@ const T = {
   ru: {
     name: "Русский", htmlLang: "ru",
     beta: "Сайт работает в бета-версии — если заметите ошибку или неточность, напишите нам.", betaShort: "Сайт в бета-версии", betaLink: "Написать",
-    ui: { prev: "Предыдущий снимок", next: "Следующий снимок", menu: "Меню", lang: "Язык", theme: "Светлая / тёмная тема" },
+    ui: { close: "Закрыть", prev: "Предыдущий снимок", next: "Следующий снимок", menu: "Меню", lang: "Язык", theme: "Светлая / тёмная тема" },
     nav: { home: "Главная", cad: "OsonCAD", pdf: "OsonPDF", features: "Возможности", install: "Установка", buy: "Купить", faq: "Вопросы", video: "Видео", contact: "Контакты" },
     home: {
       title: "Oson — удобные программы для проектировщиков",
@@ -570,7 +570,7 @@ const T = {
   en: {
     name: "English", htmlLang: "en",
     beta: "This site is in beta — if you spot a bug or a mistake, please let us know.", betaShort: "The site is in beta", betaLink: "Write to us",
-    ui: { prev: "Previous screenshot", next: "Next screenshot", menu: "Menu", lang: "Language", theme: "Light / dark mode" },
+    ui: { close: "Close", prev: "Previous screenshot", next: "Next screenshot", menu: "Menu", lang: "Language", theme: "Light / dark mode" },
     nav: { home: "Home", cad: "OsonCAD", pdf: "OsonPDF", features: "Features", install: "Install", buy: "Buy", faq: "FAQ", video: "Videos", contact: "Contact" },
     home: {
       title: "Oson — handy software for designers",
@@ -837,7 +837,7 @@ const T = {
   tg: {
     name: "Тоҷикӣ", htmlLang: "tg",
     beta: "Сайт дар версияи бета кор мекунад — агар хато ё камбудӣ бинед, ба мо нависед.", betaShort: "Сайт дар версияи бета", betaLink: "Навиштан",
-    ui: { prev: "Сурати қаблӣ", next: "Сурати навбатӣ", menu: "Меню", lang: "Забон", theme: "Ҳолати равшан / торик" },
+    ui: { close: "Пӯшидан", prev: "Сурати қаблӣ", next: "Сурати навбатӣ", menu: "Меню", lang: "Забон", theme: "Ҳолати равшан / торик" },
     nav: { home: "Асосӣ", cad: "OsonCAD", pdf: "OsonPDF", features: "Имкониятҳо", install: "Насб", buy: "Харидан", faq: "Саволҳо", video: "Видеоҳо", contact: "Тамос" },
     home: {
       title: "Oson — барномаҳои қулай барои лоиҳакашон",
