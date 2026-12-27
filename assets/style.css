@@ -126,6 +126,7 @@ p { margin: 0 0 1em; }
 .hero.classic.pdf { --hl: #ff8f87; --cta-c: #d63031; --cta-h: #e5504d; --glow: rgba(214,48,49,.26); }
 .hero.classic.bim { --hl: #8fb8ff; --cta-c: #2563eb; --cta-h: #3b78f5; --glow: rgba(37,99,235,.36); }
 .hero.classic.aimpad { --hl: #ffa04d; --cta-c: #e8700f; --cta-h: #f7841f; --glow: rgba(255,124,27,.24); }
+.hero.classic.bumbu { --hl: #4fdcf2; --cta-c: #d4213a; --cta-h: #e93a52; --glow: rgba(140,60,255,.36); }
 .hero.classic .soon { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border: 1px dashed rgba(255,255,255,.35); border-radius: var(--radius); color: #c3ccd4; font-weight: 600; }
 .hero.classic .soon svg { width: 16px; height: 16px; opacity: .7; }
 .hero.classic.silai { --hl: #e9c46a; --cta-c: #1f8a4c; --cta-h: #27a35b; --glow: rgba(46,160,90,.28); }
@@ -415,7 +416,7 @@ video { position: relative; z-index: 13; }
   .subnav .btn svg { width: 20px; height: 20px; }
 }
 /* Header burgerga planshetdayoq o'tadi: ruscha menyu ~800px dan torda sig'maydi */
-@media (max-width: 880px) {
+@media (max-width: 960px) {
   .top .wrap { gap: 10px; }
   .hdr-r { gap: 0; }
   .burger { display: block; margin-right: -8px; }

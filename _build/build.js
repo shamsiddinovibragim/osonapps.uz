@@ -1,5 +1,5 @@
 // Statik sayt yig'uvchisi: node _build/build.js -> ildizga HTML sahifalar (GitHub Pages shu papkani ko'rsatadi).
-// Sahifalar: / (uz), /ru/, /en/, /tg/ + har birida cad/, pdf/, bim/, silai/, aimpad/; 404.html, sitemap.xml, robots.txt, CNAME.
+// Sahifalar: / (uz), /ru/, /en/, /tg/ + har birida cad/, pdf/, bim/, silai/, aimpad/, bumbu/; 404.html, sitemap.xml, robots.txt, CNAME.
 const fs = require("fs");
 const path = require("path");
 const { CFG, T, CAD_PARTS, CAD_CMDS } = require("./content");
@@ -59,7 +59,7 @@ ${CFG.cfBeacon ? `<script defer src="https://static.cloudflareinsights.com/beaco
 function header(l, page, sticky = true) {
   const langs = LANGS.map(x => `<a href="${pre(x)}/${page}" hreflang="${T[x].htmlLang}" data-lang="${x}"${x === l ? ' class="on" aria-current="true"' : ""}>${esc(T[x].name)}<small>${x.toUpperCase()}</small></a>`).join("");
   const on = p => (page === p ? ' class="on"' : "");
-  const contactHref = ["cad/", "pdf/", "bim/", "silai/", "aimpad/"].includes(page) ? "#contact" : `${pre(l)}/cad/#contact`;
+  const contactHref = ["cad/", "pdf/", "bim/", "silai/", "aimpad/", "bumbu/"].includes(page) ? "#contact" : `${pre(l)}/cad/#contact`;
   // Beta lentasi: sayt sinov holatida - xato topilsa yozish uchun havola
   const fb = CFG.telegram ? `href="${CFG.telegram}" target="_blank" rel="noopener"` : CFG.email ? `href="mailto:${CFG.email}"` : "";
   const beta = `<div class="beta" role="note"><div class="wrap"><span class="beta-tag">BETA</span><span class="beta-l">${esc(T[l].beta)}</span><span class="beta-s">${esc(T[l].betaShort)}</span>${fb ? ` <a ${fb}>${esc(T[l].betaLink)} →</a>` : ""}</div></div>`;
@@ -67,7 +67,7 @@ function header(l, page, sticky = true) {
   const promo = PROMO && (page === "" || page === "cad/") ? `<div class="promo-strip promo-on" role="note"><div class="wrap"><span class="promo-tag">${esc(pm.tag)}</span><span class="beta-l">${esc(pm.strip)}</span><span class="beta-s">${esc(pm.short)}</span> <a href="${page === "cad/" ? "" : pre(l) + "/cad/"}#aksiya">${esc(pm.link)} →</a></div></div>` : "";
   return promo + beta + `<header class="top${sticky ? " sticky" : ""}"><div class="wrap">
 <a class="brand" href="${pre(l)}/">${LOGO}<b>oson</b><i>apps</i></a>
-<nav class="menu" id="menu"><a href="${pre(l)}/cad/"${on("cad/")}>OsonCAD</a><a href="${pre(l)}/pdf/"${on("pdf/")}>OsonPDF</a><a href="${pre(l)}/bim/"${on("bim/")}>OsonBIM</a><a href="${pre(l)}/silai/"${on("silai/")}>Silai Rahm</a><a href="${pre(l)}/aimpad/"${on("aimpad/")}>AimPad</a><a href="${contactHref}">${esc(T[l].nav.contact)}</a></nav>
+<nav class="menu" id="menu"><a href="${pre(l)}/cad/"${on("cad/")}>OsonCAD</a><a href="${pre(l)}/pdf/"${on("pdf/")}>OsonPDF</a><a href="${pre(l)}/bim/"${on("bim/")}>OsonBIM</a><a href="${pre(l)}/silai/"${on("silai/")}>Silai Rahm</a><a href="${pre(l)}/aimpad/"${on("aimpad/")}>AimPad</a><a href="${pre(l)}/bumbu/"${on("bumbu/")}>BUMBU</a><a href="${contactHref}">${esc(T[l].nav.contact)}</a></nav>
 <div class="hdr-r">
 <details class="lang"><summary aria-label="${esc(T[l].ui.lang)}">${ICON.globe}${l.toUpperCase()}${ICON.chev}</summary><div class="lmenu langs">${langs}</div></details>
 <button class="tbtn" type="button" aria-label="${esc(T[l].ui.theme)}" title="${esc(T[l].ui.theme)}">${ICON.sun}${ICON.moon}</button>
@@ -93,7 +93,7 @@ function footer(l) {
   const mail = CFG.email ? `<a href="mailto:${CFG.email}">${esc(CFG.email)}</a>` : "";
   return `<footer class="foot"><div class="wrap">
 <div class="fcol fmain"><a class="brand" href="${pre(l)}/">${LOGO}<b>oson</b><i>apps</i></a><p>${esc(t.footer)}</p></div>
-<div class="fcol"><h4>${esc(t.home.products)}</h4><a href="${pre(l)}/cad/">OsonCAD</a><a href="${pre(l)}/pdf/">OsonPDF</a><a href="${pre(l)}/bim/">OsonBIM</a><a href="${pre(l)}/silai/">Silai Rahm</a><a href="${pre(l)}/aimpad/">AimPad</a></div>
+<div class="fcol"><h4>${esc(t.home.products)}</h4><a href="${pre(l)}/cad/">OsonCAD</a><a href="${pre(l)}/pdf/">OsonPDF</a><a href="${pre(l)}/bim/">OsonBIM</a><a href="${pre(l)}/silai/">Silai Rahm</a><a href="${pre(l)}/aimpad/">AimPad</a><a href="${pre(l)}/bumbu/">BUMBU</a></div>
 <div class="fcol"><h4>OsonCAD</h4><a href="${pre(l)}/cad/#features">${esc(t.nav.features)}</a><a href="${pre(l)}/cad/#install">${esc(t.nav.install)}</a><a href="${pre(l)}/cad/#buy">${esc(t.nav.buy)}</a><a href="${pre(l)}/cad/#faq">${esc(t.nav.faq)}</a></div>
 <div class="fcol"><h4>${esc(t.nav.contact)}</h4>${tg}${yt}${mail}</div>
 <div class="copy"><span>© ${new Date().getFullYear()} Oson</span><span class="langs flangs">${LANGS.map(x => `<a href="${pre(x)}/" data-lang="${x}"${x === l ? ' class="on"' : ""}>${esc(T[x].name)}</a>`).join("")}</span></div>
@@ -167,6 +167,7 @@ ${cadWin("vinoska_gost", c.featuresH, "OsonCAD — AutoCAD", 1280, 689)}
 <a class="product wide" href="${pre(l)}/bim/"><div class="pimg shotbg"><img src="/assets/img/osonbim_split.webp" alt="${esc(t.bim.heroAlt)}" width="1440" height="810" loading="lazy"></div><div class="pbody"><span class="pname2"><img src="/assets/img/osonbim.png" alt="" width="40" height="40">OsonBIM</span><p>${esc(t.bim.cardText)}</p>${CFG.bimDownload ? "" : `<p class="wip">${esc(t.bim.soon)}</p>`}<span class="link">${esc(h.more)} →</span></div></a>
 <a class="product" href="${pre(l)}/silai/"><div class="pimg banner"><img src="/assets/img/silairahm_banner.jpg" alt="${esc(t.silai.bannerAlt)}" width="1024" height="500" loading="lazy"></div><div class="pbody"><p>${esc(t.silai.cardText)}</p><span class="link">${esc(h.more)} →</span></div></a>
 <a class="product" href="${pre(l)}/aimpad/"><div class="pimg banner"><img src="/assets/img/aimpad_banner.jpg" alt="${esc(t.aimpad.bannerAlt)}" width="1024" height="500" loading="lazy"></div><div class="pbody"><p>${esc(t.aimpad.cardText)}</p><span class="link">${esc(h.more)} →</span></div></a>
+<a class="product wide" href="${pre(l)}/bumbu/"><div class="pimg shotbg"><img src="/assets/img/bumbu_hero.webp" alt="${esc(t.bumbu.heroAlt)}" width="1440" height="810" loading="lazy"></div><div class="pbody"><span class="pname2"><img src="/assets/img/bumbu.png" alt="" width="40" height="40">BUMBU</span><p>${esc(t.bumbu.cardText)}</p>${CFG.bumbuDownload ? "" : `<p class="wip">${esc(t.bumbu.soon)}</p>`}<span class="link">${esc(h.more)} →</span></div></a>
 </div></div></section>
 ${ctaBand(l)}
 </main>` + footer(l);
@@ -481,6 +482,52 @@ ${contacts(l)}
 </main>` + footer(l);
 }
 
+// BUMBU - Windows uchun poyga o'yini. Hero - klassik, binafsha-qizil variant (tungi shahar).
+// CFG.bumbuDownload bo'sh bo'lsa, yuklab olish o'rniga "Tez orada" yozuvi chiqadi. Skrinshotlar: bumbu_<nom>.webp (1440x810).
+function bumbuPage(l) {
+  const t = T[l], p = t.bumbu, dl = CFG.bumbuDownload;
+  const dlBtn = dl ? `<a class="btn big" href="${dl}?l=${l}">${ICON.dl}${esc(p.download)}</a>` : "";
+  const sn = dl
+    ? { name: "BUMBU", logo: "bumbu.png", href: `${dl}?l=${l}`, label: p.download, attrs: "" }
+    : { name: "BUMBU", logo: "bumbu.png", href: "#contact", label: t.nav.contact, attrs: "", icon: ICON.tg };
+  const imgs = ["race", "start", "shock", "garage", "track", "room"];
+  return head(l, p.title, p.desc, "bumbu/") + header(l, "bumbu/", false) + subnav(l, [["features", "features"]], sn) + `
+<main id="top">
+<section class="hero classic bumbu"><div class="wrap hero-grid">
+<div>
+<p class="eyebrow"><img src="/assets/img/bumbu.png" alt="" width="20" height="20"> BUMBU · Windows</p>
+<h1>${p.h1}</h1>
+<p class="lead">${esc(p.lead)}</p>
+<div class="cta">
+${dl ? `${dlBtn}<a class="btn big outline" href="#features">${esc(p.more)}</a>` : `<a class="btn big" href="#features">${esc(p.more)}</a><span class="soon">${esc(p.soon)}</span>`}
+</div>
+<p class="note">${esc(p.note)}</p>
+</div>
+<figure class="shot"><a href="/assets/img/bumbu_hero.webp" target="_blank"><img src="/assets/img/bumbu_hero.webp" alt="${esc(p.heroAlt)}" width="1440" height="810"></a></figure>
+</div></section>
+<section class="stats"><div class="wrap"><ul>${p.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></section>
+
+<section id="features" class="sec"><div class="wrap">
+<h2 class="left">${esc(p.featuresH)}</h2>
+<div class="cards">${p.features.map(([b, h, x]) => `<article class="card"><span class="code">${esc(b)}</span><h3>${esc(h)}</h3><p>${esc(x)}</p></article>`).join("")}</div>
+</div></section>
+
+<section class="sec blueprint"><div class="wrap">
+<h2 class="left">${esc(p.shotsH)}</h2>
+<div class="shots2">
+${imgs.map((n, i) => `<figure><a href="/assets/img/bumbu_${n}.webp" target="_blank"><img src="/assets/img/bumbu_${n}.webp" alt="${esc(p.shots[i])}" width="1440" height="810" loading="lazy"></a><figcaption>${esc(p.shots[i])}</figcaption></figure>`).join("\n")}
+</div>
+</div></section>
+
+<section class="sec alt"><div class="wrap buy">
+<div><h2 class="left">${esc(dl ? p.readyH : p.statusH)}</h2><p class="lead">${esc(dl ? p.readyText : p.statusText)}</p>
+<div class="cta">${dlBtn || `<a class="btn big" href="${CFG.telegram}" target="_blank" rel="noopener">${ICON.tg}${esc(p.ask)}</a>`}</div></div>
+<ul class="lic">${p.status.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+</div></section>
+${contacts(l)}
+</main>` + footer(l);
+}
+
 function notFound() {
   const l = "uz", n = T[l].notFound;
   return head(l, n.title, n.text, "404.html") + header(l, "") + `
@@ -510,7 +557,8 @@ for (const l of LANGS) {
   write(path.join(p, "bim", "index.html"), bimPage(l));
   write(path.join(p, "silai", "index.html"), silaiPage(l));
   write(path.join(p, "aimpad", "index.html"), aimpadPage(l));
-  for (const pg of ["", "cad/", "pdf/", "bim/", "silai/", "aimpad/"]) urls.push(`https://${CFG.domain}${pre(l)}/${pg}`);
+  write(path.join(p, "bumbu", "index.html"), bumbuPage(l)); // bumbu/ dagi holat.json va reklama/ - o'yin o'qiydigan qo'lda qo'yiladigan fayllar, build tegmaydi
+  for (const pg of ["", "cad/", "pdf/", "bim/", "silai/", "aimpad/", "bumbu/"]) urls.push(`https://${CFG.domain}${pre(l)}/${pg}`);
 }
 write("404.html", notFound());
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);

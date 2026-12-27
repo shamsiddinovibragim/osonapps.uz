@@ -3,7 +3,7 @@
 "Oson" dasturlari oilasining rasmiy sayti: **OsonCAD** (AutoCAD plagini), **OsonPDF** (AutoCAD plagini),
 **OsonBIM** (Windows uchun mustaqil BIM dasturi, ishlab chiqilmoqda),
 **Silai Rahm** (Android ilova: oila shajarasi va qarindoshlar bilan bog'lanish eslatmasi, Google Play'da) va **AimPad**
-(Android ilova: o'yinlarda klaviatura / sichqoncha / gamepad'ni ekranga teginishga aylantiradi; Google Play'da). Asosiy maqsad — Telegram
+(Android ilova: o'yinlarda klaviatura / sichqoncha / gamepad'ni ekranga teginishga aylantiradi; Google Play'da) va **BUMBU** (Windows uchun bepul poyga o'yini, tez orada). Asosiy maqsad — Telegram
 bloklangan mamlakatlardagi (Rossiya va b.) foydalanuvchilar ham dasturni yuklab olishi, ma'lumot olishi va sotib olish
 uchun bog'lanishi. Foydalanuvchiga **o'zbekcha (lotin)**, qisqa javob ber. Kod izohlari o'zbekcha.
 
@@ -16,7 +16,7 @@ parol, token, server manzillari, akkaunt ma'lumotlari, egasining shaxsiy ma'lumo
   Telegram, YouTube (OsonCAD kanali: videolar ostida `.ytbox`, footer, OsonCAD aloqasi), email, telefon, `cname`) va `T` — 4 til lug'ati (`uz` asosiy, `ru`, `en`, `tg`). Yangi matn kaliti **to'rttala**
   tilga qo'shiladi. Bo'sh `email` / `phone` saytda ko'rsatilmaydi.
 - `_build/build.js` — shablonlar (`head`, `header`, `subnav`, `footer`, `contacts`, `cadWin`, `ctaBand`, `homePage`,
-  `cadPage`, `pdfPage`, `bimPage`, `silaiPage`, `aimpadPage`, `notFound`). Ildizga `index.html`, `cad/`, `pdf/`, `bim/`, `silai/`, `aimpad/`, `ru|en|tg/...`, `404.html`, `sitemap.xml`,
+  `cadPage`, `pdfPage`, `bimPage`, `silaiPage`, `aimpadPage`, `bumbuPage`, `notFound`). Ildizga `index.html`, `cad/`, `pdf/`, `bim/`, `silai/`, `aimpad/`, `bumbu/`, `ru|en|tg/...`, `404.html`, `sitemap.xml`,
   `robots.txt`, `CNAME` yoziladi. `write()` ichida `/...` havolalar nisbiyga aylantiriladi (404 dan tashqari).
 - `_build/serve.js` — mahalliy ko'rish serveri (:8090, Range so'rovlari bilan — video surish uchun). Yangi fayl turi
   (.webp ...) qo'shilsa, `MIME` ga ham yoz. `write()` `href`, `src`, `poster` dagi `/...` ni nisbiyga aylantiradi.
@@ -41,6 +41,9 @@ parol, token, server manzillari, akkaunt ma'lumotlari, egasining shaxsiy ma'lumo
   `silairahm.png` (192px belgi), `silairahm_banner.jpg` (Play banneri 1024×500); `aimpad.png` (192px), `aimpad_banner.jpg`,
   `aimpad_types.jpg` / `aimpad_editor.jpg` / `aimpad_menu.jpg` (ilova skrinshotlari, inglizcha interfeys).
 - `assets/img/osonbim_<split|cut|section|types|family|sheet|mat>.webp` — OsonBIM skrinshotlari (1440×810, dasturning "Namuna uy" loyihasidan, interfeys o'zbekcha), `osonbim.png` — belgisi.
+- `assets/img/bumbu_<hero|race|start|shock|garage|track|room>.webp` — BUMBU skrinshotlari (1440×810, ism / IP / FPS yozuvisiz), `bumbu.png` — belgisi.
+- `bumbu/holat.json` va `bumbu/reklama/` (`reklama.json` + PNG) — **tarqatilgan o'yin nusxalari shu manzillarni o'qiydi** (to'xtatish, yangi versiya, bannerlar): nomi va joyi
+  o'zgarmaydi, o'chirilmaydi. Qo'lda qo'yiladi (asli o'yin loyihasida), build tegmaydi. JSON buzuq bo'lmasin; Pages keshi 10 daqiqa.
 - `assets/img/osoncad_lenta_<arch|struct|eng|gp|elec>_<til>.webp` — OsonCAD sahifasi bosh qismidagi lentalar (`lentaWin()` / `.lenta`): plagin tugmalari AutoCAD lenta komponentida
   (to'q mavzu, 2x, 190px baland), har bo'lim alohida qator, CSS sekin suradi. Foydalanuvchi tanlovi (2026-12-25): yangi rangli 3D belgilar, hozirgisi 0.11.21 dan; belgilar o'zgarsa rasmlar qayta olinadi.
 - `assets/video/` — OsonCAD videolari (vertikal 9:16, yozuvlari o'zbekcha): `cad_bosh_reja`, `cad_fundament`, `cad_yopma`
@@ -77,7 +80,7 @@ Boshqa kompaniyalarning logosi, shrifti, matni, rasmlari **ko'chirilmaydi**.
   (h1 800, `<span>` och ko'k #7cc4f5), ko'k tugma (#2f8fe0), o'ngda `cadWin(...)` (rangli nuqtali AutoCAD oynasi).
   Ikkala mavzuda ham qorong'i (o'zgaruvchilar blok ichida qayta belgilanadi). `.hero.classic.pdf` — OsonPDF uchun qizil
   variant, o'ngda `.shot` (dastur oynasi skrinshoti); `.hero.classic.silai` — Silai Rahm uchun yashil-oltin
-  (ilova belgisi ranglari); `.hero.classic.aimpad` — to'q sariq; `.hero.classic.bim` — to'q ko'k; `.soon` — "Tez orada Google Play'da" yozuvi.
+  (ilova belgisi ranglari); `.hero.classic.aimpad` — to'q sariq; `.hero.classic.bim` — to'q ko'k; `.hero.classic.bumbu` — binafsha nur, qizil tugma; `.soon` — "Tez orada Google Play'da" yozuvi.
   980px dan pastda bir ustun.
 - Komponentlar: `.blueprint` (chizma qog'ozi bloki: xira to'r), `.eyebrow`, `.stats`, `.cards` (`.code` АР/КЖ...), `.cadwin` (ko'rgazma ramkasi), `.tabs` (JS'siz radio, faol — sariq
   pill), `.why`, `.steps`, `.dlbox`, `.buy` + `.mods`, `.faq details`, `.contacts`, `.band` (CTA lenta), `.products`
@@ -93,13 +96,13 @@ Boshqa kompaniyalarning logosi, shrifti, matni, rasmlari **ko'chirilmaydi**.
   tashqariga bosilsa / Esc yopiladi) va mavzu tugmasi; telefonda burger). OsonCAD sahifasida ostida yopishqoq `.subnav`.
   Til matnlari: `T[l].ui.lang`, `T[l].ui.theme`.
 - Chizma rasmi qo'shish: oq fonli PNG, ~1200–1300px eni, `assets/img/` ga; `cadWin("nom", alt, sarlavha, w, h, lazy)`.
-- Responsive: 980px va 760px chegaralar; header 880px da burgerga o'tadi, 400px dan torda ixchamlashadi; 1680 / 2200 / 3200px dan keng monitorlarda `.wrap` kengayadi va `body { zoom }` kattalashtiradi. Har o'zgarishdan keyin **kompyuter (1366px) va telefon (375px)** o'lchamida
+- Responsive: 980px va 760px chegaralar; header 960px da burgerga o'tadi, 400px dan torda ixchamlashadi; 1680 / 2200 / 3200px dan keng monitorlarda `.wrap` kengayadi va `body { zoom }` kattalashtiradi. Har o'zgarishdan keyin **kompyuter (1366px) va telefon (375px)** o'lchamida
   ko'rib chiq; gorizontal toshib chiqish bo'lmasin. `prefers-reduced-motion` hurmat qilinadi.
 
 ## Qat'iy qoidalar
 - Raqobatchi dasturlar nomi va ularga ishoralar saytda yozilmaydi (solishtirish ham yo'q).
 - Muallif / egasining ismi, familiyasi, shaxsiy ma'lumotlari saytda ko'rsatilmaydi — brend faqat "Oson" va mahsulot nomlari
-  (OsonCAD, OsonPDF, OsonBIM, Silai Rahm, AimPad). Egasining GitHub foydalanuvchi nomi bor manzillar (`*.github.io/...`) ham saytga qo'yilmaydi.
+  (OsonCAD, OsonPDF, OsonBIM, Silai Rahm, AimPad, BUMBU). Egasining GitHub foydalanuvchi nomi bor manzillar (`*.github.io/...`) ham saytga qo'yilmaydi.
 - OsonCAD yuklab olish manzili faqat `https://api.osonapps.uz/api/download` (`CFG.download`), OsonPDF —
   `https://pdf.osonapps.uz/api/download` (`CFG.pdfDownload`; botda `/release` qilingan oxirgi zip). Saytdagi tugmalar
   ularga statistika serveri orqali boradi (`dlHref()` → `dl.osonapps.uz/cad|pdf?l=til`, `CFG.stats` bo'sh bo'lsa —
@@ -110,6 +113,7 @@ Boshqa kompaniyalarning logosi, shrifti, matni, rasmlari **ko'chirilmaydi**.
   o'zingdan yozma — faqat do'kon matnidagisi (tojikchasi tarjima, foydalanuvchi tekshiradi).
 - OsonBIM: `CFG.bimDownload` bo'sh — "Tez orada" (yuklab olish yo'q); manzil yozilsa, tugmalar o'zi chiqadi. Faqat loyihada ishlashi tekshirilgan imkoniyatlar yoziladi,
   boshqa BIM dasturlari nomi (solishtirish ham) yozilmaydi.
+- BUMBU: `CFG.bumbuDownload` bo'sh — "Tez orada"; manzil yozilsa tugmalar o'zi chiqadi. Real mashina markalari yozilmaydi; sinalmagan narsa (geympad, minimal talablar) yozilmaydi.
 - AimPad: matnlar Play do'kon tavsifidan. O'yin nomlari / logotiplari yozilmaydi; "cheat", "aimbot" kabi so'zlar ishlatilmaydi;
   "Muhim" bo'limidagi ogohlantirish (o'yin qoidalari, javobgarlik) olib tashlanmaydi. Faqat Google Play havolasi (`CFG.aimpadPlay`; bo'sh bo'lsa — "Tez orada").
 - OsonCAD versiyasi saytda **botda chop etilgan** versiya bilan bir xil bo'lsin (yuklab olish aynan shuni beradi).
