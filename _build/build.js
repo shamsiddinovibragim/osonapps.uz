@@ -165,7 +165,7 @@ ${cadWin("vinoska_gost", c.featuresH, "OsonCAD — AutoCAD", 1280, 689)}
 <a class="product" href="${pre(l)}/cad/"><div class="pimg"><img class="draw" src="/assets/img/kolonna_km.png" alt="${esc(c.gallery[0])}" width="1275" height="804" loading="lazy"><span class="pname"><img src="/assets/img/osoncad.png" alt="" width="40" height="40">OsonCAD</span></div><div class="pbody"><p>${esc(h.cadText)}</p><span class="link">${esc(h.more)} →</span></div></a>
 <a class="product" href="${pre(l)}/pdf/"><div class="pimg pdfbg"><img src="/assets/img/osonpdf.png" alt="" width="150" height="150" loading="lazy"><span class="pname"><img src="/assets/img/osonpdf.png" alt="" width="40" height="40">OsonPDF</span></div><div class="pbody"><p>${esc(h.pdfText)}</p><span class="link">${esc(h.more)} →</span></div></a>
 <a class="product wide" href="${pre(l)}/bim/"><div class="pimg shotbg"><img src="/assets/img/osonbim_split.webp" alt="${esc(t.bim.heroAlt)}" width="1440" height="810" loading="lazy"></div><div class="pbody"><span class="pname2"><img src="/assets/img/osonbim.png" alt="" width="40" height="40">OsonBIM</span><p>${esc(t.bim.cardText)}</p>${CFG.bimDownload ? "" : `<p class="wip">${esc(t.bim.soon)}</p>`}<span class="link">${esc(h.more)} →</span></div></a>
-<a class="product" href="${pre(l)}/silai/"><div class="pimg banner"><img src="/assets/img/silairahm_banner.jpg" alt="${esc(t.silai.bannerAlt)}" width="1024" height="500" loading="lazy"></div><div class="pbody"><p>${esc(t.silai.cardText)}</p><span class="link">${esc(h.more)} →</span></div></a>
+<a class="product" href="${pre(l)}/silai/"><div class="pimg banner"><img src="/assets/img/silairahm_card.webp" alt="${esc(t.silai.bannerAlt)}" width="1536" height="750" loading="lazy"></div><div class="pbody"><p>${esc(t.silai.cardText)}</p><span class="link">${esc(h.more)} →</span></div></a>
 <a class="product" href="${pre(l)}/aimpad/"><div class="pimg banner"><img src="/assets/img/aimpad_banner.jpg" alt="${esc(t.aimpad.bannerAlt)}" width="1024" height="500" loading="lazy"></div><div class="pbody"><p>${esc(t.aimpad.cardText)}</p><span class="link">${esc(h.more)} →</span></div></a>
 <a class="product wide" href="${pre(l)}/bumbu/"><div class="pimg shotbg"><img src="/assets/img/bumbu_hero.webp" alt="${esc(t.bumbu.heroAlt)}" width="1440" height="810" loading="lazy"></div><div class="pbody"><span class="pname2"><img src="/assets/img/bumbu.png" alt="" width="40" height="40">BUMBU</span><p>${esc(t.bumbu.cardText)}</p>${CFG.bumbuDownload ? "" : `<p class="wip">${esc(t.bumbu.soon)}</p>`}<span class="link">${esc(h.more)} →</span></div></a>
 </div></div></section>
@@ -393,7 +393,7 @@ ${contacts(l)}
 function silaiPage(l) {
   const t = T[l], p = t.silai;
   const play = `href="${CFG.silaiPlay}" target="_blank" rel="noopener"`;
-  const navSections = [["features", "features"], ["contact", "contact"]];
+  const navSections = [["features", "features"], ["video", "video"], ["contact", "contact"]];
   return head(l, p.title, p.desc, "silai/") + header(l, "silai/", false) + subnav(l, navSections, { name: "Silai Rahm", logo: "silairahm.png", href: CFG.silaiPlay, label: "Google Play", attrs: 'target="_blank" rel="noopener"' }) + `
 <main id="top">
 <section class="hero classic silai"><div class="wrap hero-grid">
@@ -407,7 +407,7 @@ function silaiPage(l) {
 </div>
 <p class="note">${esc(p.note)}</p>
 </div>
-<figure class="shot"><img src="/assets/img/silairahm_banner.jpg" alt="${esc(p.bannerAlt)}" width="1024" height="500"></figure>
+<figure class="phones" role="img" aria-label="${esc(p.bannerAlt)}">${["remind", "home", "dark"].map(n => `<img src="/assets/img/silairahm_${n}.webp" alt="" width="540" height="1168">`).join("")}</figure>
 </div></section>
 <section class="stats"><div class="wrap"><ul>${p.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></section>
 
@@ -418,6 +418,21 @@ function silaiPage(l) {
 <section id="features" class="sec"><div class="wrap">
 <h2 class="left">${esc(p.featuresH)}</h2>
 <div class="cards">${p.features.map(([b, h, x]) => `<article class="card"><span class="code emo">${b}</span><h3>${esc(h)}</h3><p>${esc(x)}</p></article>`).join("")}</div>
+</div></section>
+
+<section id="video" class="sec blueprint"><div class="wrap">
+<h2 class="left">${esc(p.videoH)}</h2>
+<div class="howvid last">
+<figure class="vid"><video controls playsinline preload="none" poster="/assets/video/silai_reklama_${p.video}.jpg" width="720" height="1280" aria-label="Silai Rahm — ${esc(p.videoH)}"><source src="/assets/video/silai_reklama_${p.video}.mp4" type="video/mp4"></video></figure>
+<div><ol class="steps">${p.how.map(([h, x]) => `<li><h3>${esc(h)}</h3><p>${esc(x)}</p></li>`).join("")}</ol>${p.videoNote ? `<p class="note">${esc(p.videoNote)}</p>` : ""}</div>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2 class="left">${esc(p.shotsH)}</h2>
+<div class="pshots">
+${["home", "tree", "remind", "holiday", "around", "list", "growth", "dark"].map((n, i) => `<figure><a href="/assets/img/silairahm_${n}.webp" target="_blank"><img src="/assets/img/silairahm_${n}.webp" alt="${esc(p.shots[i])}" width="540" height="1168" loading="lazy"></a><figcaption>${esc(p.shots[i])}</figcaption></figure>`).join("\n")}
+</div>${p.shotsNote ? `<p class="note">${esc(p.shotsNote)}</p>` : ""}
 </div></section>
 
 <section class="sec alt"><div class="wrap buy">

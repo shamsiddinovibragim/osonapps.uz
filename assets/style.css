@@ -329,6 +329,18 @@ video { position: relative; z-index: 13; }
 .shots2 figure { margin: 0; }
 .shots2 img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #0b0d10; }
 .shots2 figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+/* Telefon skrinshotlari (Silai Rahm): .phones - bosh qismda uchta telefon, .pshots - galereya */
+.phones { margin: 0; display: grid; grid-template-columns: 1fr 1.14fr 1fr; align-items: center; }
+.phones img { width: 100%; height: auto; border: 6px solid #0c0f0d; border-radius: 28px; box-shadow: 0 0 0 1px rgba(233,196,106,.45), 0 24px 60px rgba(0,0,0,.5); }
+.phones img:nth-child(1) { transform: translateX(10%); }
+.phones img:nth-child(2) { position: relative; z-index: 1; }
+.phones img:nth-child(3) { transform: translateX(-10%); }
+.pshots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; }
+.pshots figure { margin: 0; }
+.pshots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 22px; }
+.pshots figcaption { color: var(--muted); font-size: 14px; margin-top: 12px; }
+.pshots + .note { margin-top: 28px; }
+.howvid.last { margin-bottom: 0; }
 
 /* Sotib olish */
 .buy { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: center; }
@@ -429,6 +441,9 @@ video { position: relative; z-index: 13; }
   .wrap { padding: 0 20px; }
   .cards, .why, .products { grid-template-columns: 1fr; }
   .shots2, .howvid, .promo-box { grid-template-columns: 1fr; }
+  .pshots { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
+  .phones { max-width: 460px; margin: 0 auto; }
+  .phones img { border-width: 4px; border-radius: 18px; }
   .promo-strip { font-size: 13px; }
   .promo-sec { padding-top: 36px; } .promo-box { padding: 28px 22px; }
   .howvid .vid { width: 100%; max-width: 360px; margin: 0 auto; }

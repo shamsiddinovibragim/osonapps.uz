@@ -38,7 +38,7 @@ parol, token, server manzillari, akkaunt ma'lumotlari, egasining shaxsiy ma'lumo
   (`wrangler.toml` git'da yo'q). Sanash xato bersa ham yo'naltirish ishlashi shart — yuklab olish to'xtamasin.
 - `assets/img/` — `osoncad.png` (128px), `osonpdf.png` (256px), `favicon.svg`, chizma rasmlari (oq fonda qora chiziq),
   `osonpdf_list_<til>.png` / `osonpdf_ribbon_<til>.png` (OsonPDF 1.0.12 oynasi va lentasi, 4 tilda; interfeys o'zgarsa yangilanadi),
-  `silairahm.png` (192px belgi), `silairahm_banner.jpg` (Play banneri 1024×500); `aimpad.png` (192px), `aimpad_banner.jpg`,
+  `silairahm.png` (192px belgi), `silairahm_<home|tree|remind|holiday|around|list|growth|dark>.webp` (1.2.0 dan boshlangan yangi dizayn skrinshotlari, 540×1168, holat qatori kesilgan, o'zbekcha, namuna ismlar), `silairahm_card.webp` (bosh sahifa kartasi, shu skrinshotlardan yig'ilgan), `silairahm_banner.jpg` (Play banneri, hozir ishlatilmaydi); `aimpad.png` (192px), `aimpad_banner.jpg`,
   `aimpad_types.jpg` / `aimpad_editor.jpg` / `aimpad_menu.jpg` (ilova skrinshotlari, inglizcha interfeys).
 - `assets/img/osonbim_<split|cut|section|types|family|sheet|mat>.webp` — OsonBIM skrinshotlari (1440×810, dasturning "Namuna uy" loyihasidan, interfeys o'zbekcha), `osonbim.png` — belgisi.
 - `assets/img/bumbu_<hero|race|start|shock|garage|track|room>.webp` — BUMBU skrinshotlari (1440×810, ism / IP / FPS yozuvisiz), `bumbu.png` — belgisi.
@@ -48,7 +48,7 @@ parol, token, server manzillari, akkaunt ma'lumotlari, egasining shaxsiy ma'lumo
   (to'q mavzu, 2x, 190px baland), har bo'lim alohida qator, CSS sekin suradi. Foydalanuvchi tanlovi (2026-12-25): yangi rangli 3D belgilar, hozirgisi 0.11.21 dan; belgilar o'zgarsa rasmlar qayta olinadi.
 - `assets/video/` — OsonCAD videolari (vertikal 9:16, yozuvlari o'zbekcha): `cad_bosh_reja`, `cad_fundament`, `cad_yopma`
   (`.mp4` + `.jpg` muqova). Yangi video: ffmpeg bilan 720×1280, H.264 CRF 27, maxrate 1400k, AAC 96k, `+faststart`
-  (har biri ~5–8 MB); `<video preload="none" poster>` bilan, OsonCAD sahifasidagi `#video` bo'limiga. OsonPDF videosi — `pdf_reklama_uz` / `pdf_reklama_ru` (`T[l].pdf.video`: uz sahifada o'zbekcha, qolganlarida ruscha; `.howvid`, "3 qadamda PDF" yonida).
+  (har biri ~5–8 MB); `<video preload="none" poster>` bilan, OsonCAD sahifasidagi `#video` bo'limiga. OsonPDF videosi — `pdf_reklama_uz` / `pdf_reklama_ru` (`T[l].pdf.video`: uz sahifada o'zbekcha, qolganlarida ruscha; `.howvid`, "3 qadamda PDF" yonida); Silai Rahm videosi — `silai_reklama_uz` / `silai_reklama_ru` (`T[l].silai.video`, xuddi shu tartib).
 - `yandex_7cfd286360dd7b20.html` — Yandex Webmaster egalik tasdig'i (qo'lda qo'yilgan, build tegmaydi): **o'chirilmaydi**.
 - Generatsiya qilingan HTML fayllar ham commit qilinadi (GitHub Pages ildizdan ko'rsatadi). **HTML'ni qo'lda tahrirlama** —
   `content.js` / `build.js` ni o'zgartir va qayta yig'.
@@ -85,7 +85,7 @@ Boshqa kompaniyalarning logosi, shrifti, matni, rasmlari **ko'chirilmaydi**.
 - Komponentlar: `.blueprint` (chizma qog'ozi bloki: xira to'r), `.eyebrow`, `.stats`, `.cards` (`.code` АР/КЖ...), `.cadwin` (ko'rgazma ramkasi), `.tabs` (JS'siz radio, faol — sariq
   pill), `.why`, `.steps`, `.dlbox`, `.buy` + `.mods`, `.faq details`, `.contacts`, `.band` (CTA lenta), `.products`
   (rasmli kartalar, `.pname`), `.foot` (4 ustun); OsonPDF: `.ribbon` (lenta skrinshoti), `.lic` (litsenziya shartlari);
-  OsonCAD: `.videos` / `.vid` (video kartalar); Silai Rahm: `.quote` (iqtibos), `.code.emo` (emoji nishon); AimPad: `.shots2` (ikki skrinshot); bosh sahifada
+  OsonCAD: `.videos` / `.vid` (video kartalar); Silai Rahm: `.quote` (iqtibos), `.code.emo` (emoji nishon), `.phones` (bosh qismda uch telefon), `.pshots` (skrinshotlar galereyasi); AimPad: `.shots2` (ikki skrinshot); bosh sahifada
   `.pimg.banner` (Play banneri bilan karta), `.product.wide` — OsonBIM kartasi butun qatorda (qolganlari 2 ustun). Chizmalar (oq fonda qora PNG): qorong'ida `invert` + `screen`,
   yorug'da asl holida + `multiply`.
 - Tugmalar: `.btn` — qorong'ida oq, yorug'da qora; `.btn.outline`, `.big` / `.sm`. Rangli to'liq tugma ishlatilmaydi.
