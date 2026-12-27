@@ -32,7 +32,7 @@ parol, token, server manzillari, akkaunt ma'lumotlari, egasining shaxsiy ma'lumo
 - Aksiya (OsonCAD): `CFG.promoEnd` va `T[l].cad.promo`. `head()` skripti shu vaqtgacha `<html class="promo">` qo'yadi — `.promo-on` ko'rinadi, `.promo-off`
   (odatdagi "30 kun") yashirinadi; muddat tugagach o'zi eski holatga qaytadi, keyin `promoEnd: ""` qilib qayta yig'. Shart litsenziya serveriga mos bo'lsin.
 - `_stats/` — statistika serveri (alohida Cloudflare Worker `osonapps-stats`, D1 baza `osonapps-stats`; Pages'da chiqmaydi).
-  `dl.osonapps.uz/cad|pdf` — yuklab olishni sanab, asl manzilga 302; `dl.osonapps.uz/v` — site.js tashrif signali;
+  `dl.osonapps.uz/cad|pdf` — yuklab olishni sanab, asl manzilga 302; `dl.osonapps.uz/v` — site.js tashrif signali; `/bumbu` — BUMBU ZIP (`BUMBU_REPO` bo'sh bo'lsa — sahifaga), `/o` — o'yin signali (identifikatorsiz);
   `stats.osonapps.uz` — egasi paneli (parol — Worker secret `PANEL_PASSWORD`, egasi o'zi kiritadi). Saqlanadi: kunlik
   yig'indilar (sahifa, davlat, qayerdan, til), IP / cookie emas. Joylash: `_stats` da `npx wrangler deploy`
   (`wrangler.toml` git'da yo'q). Sanash xato bersa ham yo'naltirish ishlashi shart — yuklab olish to'xtamasin.

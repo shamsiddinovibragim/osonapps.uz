@@ -220,7 +220,7 @@ const T = {
       readyH: "Yuklab olishdan oldin",
       readyText: "ZIP faylni oddiy papkaga oching va BUMBU.exe ni ishga tushiring. Windows birinchi marta ogohlantirishi mumkin, chunki faylda hali kod imzosi yo'q.",
       ask: "Telegram'da yozish",
-      status: ["O'rnatilmaydi: ZIP fayl ochiladi va BUMBU.exe ishga tushiriladi. Diskda taxminan 450 MB joy kerak.","Interfeys o'zbek, rus va ingliz tilida.","Klaviatura va sichqoncha bilan o'ynaladi.","GTX 1050 videokartasida shahar trassasida Full HD, yuqori sifatda o'rtacha 80–90 FPS. Boshqa kompyuterlarda hali sinalmagan, grafikani pasaytirish mumkin.","Birga o'ynash uchun hamma kompyuter bitta tarmoqda bo'lishi kerak, internet orqali o'yin yo'q."],
+      status: ["O'rnatilmaydi: ZIP fayl ochiladi va BUMBU.exe ishga tushiriladi. Diskda taxminan 450 MB joy kerak.","Interfeys o'zbek, rus va ingliz tilida.","Klaviatura va sichqoncha bilan o'ynaladi.","GTX 1050 videokartasida shahar trassasida Full HD, yuqori sifatda o'rtacha 80–90 FPS. Boshqa kompyuterlarda hali sinalmagan, grafikani pasaytirish mumkin.","Birga o'ynash uchun hamma kompyuter bitta tarmoqda bo'lishi kerak, internet orqali o'yin yo'q.","O'yin anonim hisob yuboradi: ochilgani, necha daqiqa o'ynalgani va versiyasi, davlatni server aniqlaydi. Ism, IP yoki kompyuter raqami saqlanmaydi. Sozlamalarda o'chirish mumkin."],
       cardText: "Windows uchun bepul poyga o'yini: 27 ta mashina, 7 ta trassa, botlar bilan yoki bitta Wi-Fi'da 8 kishigacha.",
     },
     // Silai Rahm (Android) - Play do'kon matnlari asosida
@@ -482,7 +482,7 @@ const T = {
       readyH: "Перед скачиванием",
       readyText: "Распакуйте ZIP в обычную папку и запустите BUMBU.exe. При первом запуске Windows может показать предупреждение: у файла пока нет цифровой подписи.",
       ask: "Написать в Telegram",
-      status: ["Без установки: распакуйте ZIP и запустите BUMBU.exe. На диске нужно около 450 МБ.","Интерфейс на узбекском, русском и английском.","Управление с клавиатуры и мыши.","На видеокарте GTX 1050 на городской трассе в Full HD на высоких настройках в среднем 80–90 FPS. На других компьютерах пока не проверяли, графику можно снизить.","Для игры вместе все компьютеры должны быть в одной сети, игры через интернет нет."],
+      status: ["Без установки: распакуйте ZIP и запустите BUMBU.exe. На диске нужно около 450 МБ.","Интерфейс на узбекском, русском и английском.","Управление с клавиатуры и мыши.","На видеокарте GTX 1050 на городской трассе в Full HD на высоких настройках в среднем 80–90 FPS. На других компьютерах пока не проверяли, графику можно снизить.","Для игры вместе все компьютеры должны быть в одной сети, игры через интернет нет.","Игра отправляет анонимную статистику: факт запуска, минуты в игре и версию, страну определяет сервер. Имя, IP и номер компьютера не сохраняются. Отключается в настройках."],
       cardText: "Бесплатная гоночная игра для Windows: 27 машин, 7 трасс, с ботами или до 8 игроков в одной сети Wi-Fi.",
     },
     // Silai Rahm (Android) - Play do'kon matnlari asosida
@@ -744,7 +744,7 @@ const T = {
       readyH: "Before you download",
       readyText: "Unpack the ZIP into an ordinary folder and run BUMBU.exe. Windows may show a warning the first time, because the file is not code-signed yet.",
       ask: "Write on Telegram",
-      status: ["No installation: unpack the ZIP and run BUMBU.exe. It needs about 450 MB of disk space.","The interface is in Uzbek, Russian and English.","Played with a keyboard and mouse.","80–90 FPS on average on a GTX 1050 on the city track, in Full HD at high settings. It has not been tested on other computers yet, and you can lower the graphics.","To play together, all computers must be on the same network. There is no online play."],
+      status: ["No installation: unpack the ZIP and run BUMBU.exe. It needs about 450 MB of disk space.","The interface is in Uzbek, Russian and English.","Played with a keyboard and mouse.","80–90 FPS on average on a GTX 1050 on the city track, in Full HD at high settings. It has not been tested on other computers yet, and you can lower the graphics.","To play together, all computers must be on the same network. There is no online play.","The game sends anonymous statistics: that it was opened, minutes played and its version, and the server works out the country. No name, IP address or computer ID is stored. You can turn this off in the settings."],
       cardText: "A free racing game for Windows: 27 cars, 7 tracks, against bots or with up to 8 players on the same Wi-Fi.",
     },
     // Silai Rahm (Android) - Play do'kon matnlari asosida
@@ -1006,7 +1006,7 @@ const T = {
       readyH: "Пеш аз боргирӣ",
       readyText: "Файли ZIP-ро дар папкаи оддӣ кушоед ва BUMBU.exe-ро ба кор андозед. Windows бори аввал метавонад огоҳӣ диҳад, зеро файл ҳоло имзои рақамӣ надорад.",
       ask: "Дар Telegram навиштан",
-      status: ["Насб карда намешавад: ZIP-ро мекушоед ва BUMBU.exe-ро ба кор меандозед. Дар диск тақрибан 450 МБ ҷой лозим аст.","Интерфейс бо забонҳои ӯзбекӣ, русӣ ва англисӣ.","Бо клавиатура ва муш бозӣ мекунед.","Дар видеокартаи GTX 1050 дар трассаи шаҳрӣ бо Full HD ва сифати баланд ба ҳисоби миёна 80–90 FPS. Дар компютерҳои дигар ҳоло санҷида нашудааст, графикаро паст кардан мумкин аст.","Барои якҷоя бозӣ кардан ҳамаи компютерҳо бояд дар як шабака бошанд, бозӣ тавассути интернет нест."],
+      status: ["Насб карда намешавад: ZIP-ро мекушоед ва BUMBU.exe-ро ба кор меандозед. Дар диск тақрибан 450 МБ ҷой лозим аст.","Интерфейс бо забонҳои ӯзбекӣ, русӣ ва англисӣ.","Бо клавиатура ва муш бозӣ мекунед.","Дар видеокартаи GTX 1050 дар трассаи шаҳрӣ бо Full HD ва сифати баланд ба ҳисоби миёна 80–90 FPS. Дар компютерҳои дигар ҳоло санҷида нашудааст, графикаро паст кардан мумкин аст.","Барои якҷоя бозӣ кардан ҳамаи компютерҳо бояд дар як шабака бошанд, бозӣ тавассути интернет нест.","Бозӣ омори беном мефиристад: кушода шудан, дақиқаҳои бозӣ ва версия, кишварро сервер муайян мекунад. Ном, IP ё рақами компютер нигоҳ дошта намешавад. Дар танзимот хомӯш кардан мумкин аст."],
       cardText: "Бозии ройгони пойга барои Windows: 27 мошин, 7 трасса, бо ботҳо ё то 8 нафар дар як Wi-Fi.",
     },
     // Silai Rahm (Android) - Play do'kon matnlari asosida

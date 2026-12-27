@@ -4,18 +4,25 @@
 //   dl.osonapps.uz/cad , /pdf   - yuklab olishni sanaydi va asl manzilga yo'naltiradi (302).
 //                                 Sanash xato bersa ham yo'naltirish ishlaydi.
 //   dl.osonapps.uz/v  (POST)    - saytdan tashrif signali (site.js, sendBeacon): sahifa yo'li, qayerdan kelgani.
+//   dl.osonapps.uz/bumbu        - BUMBU o'yini ZIP'i (GitHub Releases, env.BUMBU_REPO = "tashkilot/ombor"): 302 oxirgi relizga;
+//                                 ?v=1.2.0 - aniq versiya (o'yin ichidan yangilanish, alohida sanaladi). BUMBU_REPO bo'sh - sahifaga.
+//   dl.osonapps.uz/o  (POST)    - BUMBU o'yini signali {v, t, n}: yangi | kun | ochildi | daqiqa. Identifikator yo'q.
 //   stats.osonapps.uz           - egasi paneli, parol bilan. Parol - Worker secret PANEL_PASSWORD, egasining o'zi
 //                                 kiritadi:  npx wrangler secret put PANEL_PASSWORD   (10 belgidan qisqa / yo'q - yopiq).
 //                                 Kirgach imzolangan cookie (30 kun); parol almashtirilsa, eski kirishlar bekor bo'ladi.
 //                                 Bir manzildan 15 daqiqada 5 noto'g'ri urinish - blok (IP o'zi emas, kunlik xeshi saqlanadi).
 //
-// Saqlanadigan narsa: kunlik yig'indilar (sahifa, davlat kodi, qayerdan kelgan domen, sayt tili).
+// Saqlanadigan narsa: kunlik yig'indilar (sahifa, davlat kodi, qayerdan kelgan domen, sayt tili;
+// BUMBU: signal turi, versiya, davlat kodi, soni).
 // Tashrif buyuruvchilarning IP'si, cookie'si, brauzer ma'lumoti saqlanmaydi.
 
 const TARGETS = {
   cad: "https://api.osonapps.uz/api/download",
   pdf: "https://pdf.osonapps.uz/api/download",
 };
+// BUMBU: o'yin versiyasi (1.2.0) va signal turlari
+const VER = /^\d{1,2}\.\d{1,2}(\.\d{1,3})?$/;
+const GAME_TYPES = ["yangi", "kun", "ochildi", "daqiqa"];
 const SITE_HOSTS = /^(www\.)?osonapps\.uz$/;
 const BOT_UA = /bot|crawl|spider|slurp|preview|facebookexternalhit|telegram|whatsapp|vkshare|curl|wget|python|java\/|go-http|headless|lighthouse|monitor/i;
 const TZ_OFFSET = 5 * 3600 * 1000; // Toshkent
@@ -35,6 +42,7 @@ export default {
       // Yuklab olish hech qachon to'xtamasin
       const t = TARGETS[url.pathname.slice(1)];
       if (t) return Response.redirect(t, 302);
+      if (url.pathname === "/bumbu") return bumbuRedirect(env, url);
       return new Response("error", { status: 500 });
     }
   },
@@ -54,6 +62,30 @@ async function publicRoutes(request, env, ctx, url) {
       ctx.waitUntil(add(env, "dl", product, country(request), lang).catch((e) => console.error("dl count:", String(e))));
     }
     return new Response(null, { status: 302, headers: { location: TARGETS[product], "cache-control": "no-store" } });
+  }
+
+  if (path === "/bumbu") {
+    const ua = request.headers.get("user-agent") || "", v = url.searchParams.get("v") || "";
+    const res = bumbuRedirect(env, url);
+    if (env.BUMBU_REPO && res.status === 302 && request.method === "GET" && !BOT_UA.test(ua)) {
+      const l = url.searchParams.get("l") || "";
+      const job = v ? add(env, "upd", "bumbu", country(request), v) : add(env, "dl", "bumbu", country(request), /^(uz|ru|en|tg)$/.test(l) ? l : "");
+      ctx.waitUntil(job.catch((e) => console.error("bumbu count:", String(e))));
+    }
+    return res;
+  }
+
+  // O'yin signali. Brauzerdan (Origin bor) kelgani va noto'g'risi jim tashlanadi; javob doim 204 - o'yin kutmasin.
+  if (path === "/o" && request.method === "POST") {
+    const no = new Response(null, { status: 204 });
+    if (request.headers.get("origin") || BOT_UA.test(request.headers.get("user-agent") || "")) return no;
+    let d = null;
+    try { d = JSON.parse((await request.text()).slice(0, 200)); } catch {}
+    if (!d || typeof d !== "object" || typeof d.v !== "string" || !VER.test(d.v) || !GAME_TYPES.includes(d.t)) return no;
+    const n = d.t === "daqiqa" ? d.n : 1;
+    if (!Number.isInteger(n) || n < 1 || n > 10) return no;
+    ctx.waitUntil(add(env, "game", d.t, country(request), d.v, n).catch((e) => console.error("game count:", String(e))));
+    return no;
   }
 
   if (path === "/v" && request.method === "POST") {
@@ -79,16 +111,25 @@ async function publicRoutes(request, env, ctx, url) {
   return new Response("not found", { status: 404 });
 }
 
+function bumbuRedirect(env, url) {
+  const v = url.searchParams.get("v"), headers = { "cache-control": "no-store" };
+  // Aniq versiya so'ralganda HTML sahifaga yubormaymiz: o'yin ZIP kutadi
+  if (v !== null && (!VER.test(v) || !env.BUMBU_REPO)) return new Response("not found", { status: 404, headers });
+  headers.location = !env.BUMBU_REPO ? "https://osonapps.uz/bumbu/"
+    : `https://github.com/${env.BUMBU_REPO}/releases/${v ? `download/v${v}` : "latest/download"}/BUMBU.zip`;
+  return new Response(null, { status: 302, headers });
+}
+
 function country(request) {
   const c = (request.cf && request.cf.country) || "";
   return /^[A-Z]{2}$/.test(c) ? c : "";
 }
 
-async function add(env, kind, k, c, ref) {
+async function add(env, kind, k, c, ref, n = 1) {
   await env.DB.prepare(
-    "INSERT INTO hits (day, kind, k, country, ref, n) VALUES (?1, ?2, ?3, ?4, ?5, 1) " +
-    "ON CONFLICT (day, kind, k, country, ref) DO UPDATE SET n = n + 1"
-  ).bind(today(), kind, k, c, ref).run();
+    "INSERT INTO hits (day, kind, k, country, ref, n) VALUES (?1, ?2, ?3, ?4, ?5, ?6) " +
+    "ON CONFLICT (day, kind, k, country, ref) DO UPDATE SET n = n + ?6"
+  ).bind(today(), kind, k, c, ref, n).run();
 }
 
 // ===================== Kirish (parol) =====================
@@ -187,7 +228,7 @@ async function panel(request, env, url) {
   const from = daysAgo(d - 1), t = today();
   const q = (sql, ...a) => env.DB.prepare(sql).bind(...a).all().then((r) => r.results || []);
 
-  const [tot, totToday, totAll, daily, pages, vCountries, refs, dlCountries, dlLangs] = await Promise.all([
+  const [tot, totToday, totAll, daily, pages, vCountries, refs, dlCountries, dlLangs, gVers, gCountries] = await Promise.all([
     q("SELECT kind, k, SUM(n) s FROM hits WHERE day >= ?1 GROUP BY kind, k", from),
     q("SELECT kind, k, SUM(n) s FROM hits WHERE day = ?1 GROUP BY kind, k", t),
     q("SELECT kind, k, SUM(n) s FROM hits GROUP BY kind, k"),
@@ -197,6 +238,8 @@ async function panel(request, env, url) {
     q("SELECT ref, SUM(n) s FROM hits WHERE kind = 'visit' AND day >= ?1 GROUP BY ref ORDER BY s DESC LIMIT 20", from),
     q("SELECT country, k, SUM(n) s FROM hits WHERE kind = 'dl' AND day >= ?1 GROUP BY country, k ORDER BY s DESC LIMIT 40", from),
     q("SELECT ref, k, SUM(n) s FROM hits WHERE kind = 'dl' AND day >= ?1 GROUP BY ref, k ORDER BY s DESC", from),
+    q("SELECT ref, k, SUM(n) s FROM hits WHERE kind = 'game' AND day >= ?1 GROUP BY ref, k", from),
+    q("SELECT country, SUM(n) s FROM hits WHERE kind = 'game' AND k = 'yangi' AND day >= ?1 GROUP BY country ORDER BY s DESC LIMIT 20", from),
   ]);
 
   const sum = (rows, kind, k) => rows.filter((r) => r.kind === kind && (!k || r.k === k)).reduce((a, r) => a + r.s, 0);
@@ -211,8 +254,10 @@ async function panel(request, env, url) {
   for (let i = 0; i < d; i++) days.push(daysAgo(i));
   const byDay = {};
   for (const r of daily) {
-    const o = (byDay[r.day] ||= { visit: 0, pv: 0, cad: 0, pdf: 0 });
-    if (r.kind === "dl") o[r.k] = (o[r.k] || 0) + r.s; else o[r.kind] += r.s;
+    const o = (byDay[r.day] ||= { visit: 0, pv: 0, cad: 0, pdf: 0, g: {} });
+    if (r.kind === "dl") o[r.k] = (o[r.k] || 0) + r.s;
+    else if (r.kind === "game") o.g[r.k] = r.s;
+    else if (r.kind in o) o[r.kind] += r.s;
   }
   const maxV = Math.max(1, ...Object.values(byDay).map((o) => o.visit));
   const rows = days.map((day) => {
@@ -226,11 +271,32 @@ async function panel(request, env, url) {
 
   const dlBy = (rowsIn, key, name) => {
     const m = {};
-    for (const r of rowsIn) (m[r[key]] ||= { cad: 0, pdf: 0 })[r.k] += r.s;
-    return Object.entries(m).sort((a, b) => b[1].cad + b[1].pdf - a[1].cad - a[1].pdf)
-      .map(([v, o]) => [name(v), `CAD ${o.cad} · PDF ${o.pdf}`]);
+    for (const r of rowsIn) (m[r[key]] ||= { cad: 0, pdf: 0, bumbu: 0 })[r.k] += r.s;
+    return Object.entries(m).sort((a, b) => b[1].cad + b[1].pdf + b[1].bumbu - a[1].cad - a[1].pdf - a[1].bumbu)
+      .map(([v, o]) => [name(v), `CAD ${o.cad} · PDF ${o.pdf}${o.bumbu ? ` · BUMBU ${o.bumbu}` : ""}`]);
   };
   const langName = (v) => ({ uz: "O'zbekcha", ru: "Русский", en: "English", tg: "Тоҷикӣ" })[v] || "noma'lum";
+
+  // BUMBU o'yini: "yangi" - shu kompyuterda birinchi ochilish, "kun" - shu kuni birinchi ochilish (kunlik faol)
+  const dur = (m = 0) => m < 60 ? `${m} daq` : `${fmt(Math.floor(m / 60))} soat${m % 60 ? ` ${m % 60} daq` : ""}`;
+  const gCard = (label, kind, k, f = fmt) => `<div class="card"><div class="lbl">${label}</div><div class="big">${f(sum(tot, kind, k))}</div>
+<div class="sub">bugun ${f(sum(totToday, kind, k))} · jami ${f(sum(totAll, kind, k))}</div></div>`;
+  const gDays = days.filter((x) => byDay[x] && Object.keys(byDay[x].g).length).map((x) => {
+    const g = byDay[x].g;
+    return `<tr><td>${dayLabel(x)}</td><td>${fmt(g.kun)}</td><td>${fmt(g.yangi)}</td><td>${fmt(g.ochildi)}</td><td>${dur(g.daqiqa)}</td></tr>`;
+  }).join("");
+  const vers = {};
+  for (const r of gVers) (vers[r.ref] ||= {})[r.k] = r.s;
+  const verNum = (v) => v.split(".").reduce((a, x) => a * 1000 + +x, 0) * (v.split(".").length === 2 ? 1000 : 1);
+  const game = `<h2 class="gh">BUMBU o'yini</h2>
+<div class="cards">${gCard("Yangi kompyuterlar", "game", "yangi")}${gCard("O'yin ochilishi", "game", "ochildi")}${gCard("O'ynalgan vaqt", "game", "daqiqa", dur)}${gCard("Saytdan yuklab olish", "dl", "bumbu")}</div>
+<div class="grid">
+<section style="grid-row:span 2"><h2>Kunlar bo'yicha</h2>${gDays ? `<table><tr><th>Sana</th><th>Faol kompyuter</th><th>Yangi</th><th>Ochilgan</th><th>Vaqt</th></tr>${gDays}</table>` : `<p class="muted">Hali ma'lumot yo'q</p>`}</section>
+${list("Versiyalar", Object.entries(vers).sort((a, b) => verNum(b[0]) - verNum(a[0])).map(([v, o]) => [esc(v), `${fmt(o.ochildi)} ochilish · ${dur(o.daqiqa)}`]))}
+${list("Davlatlar (yangi kompyuterlar)", gCountries.map((r) => [countryName(r.country), r.s]))}
+</div>
+<p class="foot">O'yin raqamlari taxminiy: internetsiz o'yin va statistikani o'chirganlar sanalmaydi, qayta o'rnatilgan o'yin yana «yangi» bo'lib sanalishi mumkin.
+O'yin ichidan yangilanishlar: ${fmt(sum(tot, "upd", "bumbu"))}.</p>`;
 
   return page("osonapps — statistika", `<div class="wrap">
 <header><h1>oson<span>apps</span> — statistika</h1><div class="hr"><nav class="tabs">${[7, 30, 90, 365].map((n) => `<a href="?d=${n}"${n === d ? ' class="on"' : ""}>${n} kun</a>`).join("")}</nav><a class="out" href="/logout">Chiqish</a></div></header>
@@ -245,6 +311,7 @@ ${list("Yuklab olish — sayt tili", dlBy(dlLangs, "ref", langName))}
 </div>
 <p class="foot">Vaqt — Toshkent (UTC+5). Tashrif — saytga tashqaridan kirish (bir kishi bir kunda bir necha marta kirsa, har biri sanaladi).
 Yuklab olish — saytdagi tugma bosilishi; plagin ichidan yangilash bu yerga kirmaydi. Botlar sanalmaydi.</p>
+${game}
 </div>`, 200);
 }
 
@@ -268,6 +335,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:5px 6px;border-bottom:1px solid #1f242a;text-align:left;white-space:nowrap}th{color:#9aa3ad;font-weight:500;font-size:12px}
 td.num{text-align:right}.bar{position:relative;width:45%}
 .bar span{position:absolute;left:0;top:5px;bottom:5px;background:#1f5f8b;border-radius:3px}.bar b{position:relative;padding-left:6px;font-weight:600}
+.gh{font-size:20px;margin:34px 0 14px;padding-top:24px;border-top:1px solid #23282f}
 .muted{color:#7d8690}.foot{color:#7d8690;font-size:12px;margin-top:20px}.foot a{color:#9aa3ad}
 .login{max-width:340px;margin:12vh auto;padding:28px;background:#14181d;border:1px solid #23282f;border-radius:12px;display:grid;gap:12px}
 .login h1{font-size:26px}.login p{margin:0}
