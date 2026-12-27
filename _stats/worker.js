@@ -25,6 +25,8 @@ const VER = /^\d{1,2}\.\d{1,2}(\.\d{1,3})?$/;
 const GAME_TYPES = ["yangi", "kun", "ochildi", "daqiqa"];
 const SITE_HOSTS = /^(www\.)?osonapps\.uz$/;
 const BOT_UA = /bot|crawl|spider|slurp|preview|facebookexternalhit|telegram|whatsapp|vkshare|curl|wget|python|java\/|go-http|headless|lighthouse|monitor/i;
+// BUMBU so'rovlari uchun: Unity'ning User-Agent'ida "libcurl" bor, u robot emas
+const isBotGame = (ua) => !/^UnityPlayer\//.test(ua) && BOT_UA.test(ua);
 const TZ_OFFSET = 5 * 3600 * 1000; // Toshkent
 
 const dayOf = (ms) => new Date(ms + TZ_OFFSET).toISOString().slice(0, 10);
@@ -67,7 +69,7 @@ async function publicRoutes(request, env, ctx, url) {
   if (path === "/bumbu") {
     const ua = request.headers.get("user-agent") || "", v = url.searchParams.get("v") || "";
     const res = bumbuRedirect(env, url);
-    if (env.BUMBU_REPO && res.status === 302 && request.method === "GET" && !BOT_UA.test(ua)) {
+    if (env.BUMBU_REPO && res.status === 302 && request.method === "GET" && !isBotGame(ua)) {
       const l = url.searchParams.get("l") || "";
       const job = v ? add(env, "upd", "bumbu", country(request), v) : add(env, "dl", "bumbu", country(request), /^(uz|ru|en|tg)$/.test(l) ? l : "");
       ctx.waitUntil(job.catch((e) => console.error("bumbu count:", String(e))));
@@ -75,16 +77,18 @@ async function publicRoutes(request, env, ctx, url) {
     return res;
   }
 
-  // O'yin signali. Brauzerdan (Origin bor) kelgani va noto'g'risi jim tashlanadi; javob doim 204 - o'yin kutmasin.
+  // O'yin signali. Brauzerdan (Origin bor) kelgani va noto'g'risi jim tashlanadi (204).
   if (path === "/o" && request.method === "POST") {
     const no = new Response(null, { status: 204 });
-    if (request.headers.get("origin") || BOT_UA.test(request.headers.get("user-agent") || "")) return no;
+    if (request.headers.get("origin") || isBotGame(request.headers.get("user-agent") || "")) return no;
     let d = null;
     try { d = JSON.parse((await request.text()).slice(0, 200)); } catch {}
     if (!d || typeof d !== "object" || typeof d.v !== "string" || !VER.test(d.v) || !GAME_TYPES.includes(d.t)) return no;
     const n = d.t === "daqiqa" ? d.n : 1;
     if (!Number.isInteger(n) || n < 1 || n > 10) return no;
-    ctx.waitUntil(add(env, "game", d.t, country(request), d.v, n).catch((e) => console.error("game count:", String(e))));
+    // Yozilishi kutiladi: o'yin 2xx ni "qabul qilindi" deb oladi, 503 da esa hodisani saqlab, keyin qayta yuboradi
+    try { await add(env, "game", d.t, country(request), d.v, n); }
+    catch (e) { console.error("game count:", String(e)); return new Response(null, { status: 503, headers: { "retry-after": "600" } }); }
     return no;
   }
 
