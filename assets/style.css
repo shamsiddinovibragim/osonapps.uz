@@ -329,17 +329,22 @@ video { position: relative; z-index: 13; }
 .shots2 figure { margin: 0; }
 .shots2 img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #0b0d10; }
 .shots2 figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
-/* Telefon skrinshotlari (Silai Rahm): .phones - bosh qismda uchta telefon, .pshots - galereya */
-.phones { margin: 0; display: grid; grid-template-columns: 1fr 1.14fr 1fr; align-items: center; }
-.phones img { width: 100%; height: auto; border: 6px solid #0c0f0d; border-radius: 28px; box-shadow: 0 0 0 1px rgba(233,196,106,.45), 0 24px 60px rgba(0,0,0,.5); }
-.phones img:nth-child(1) { transform: translateX(10%); }
-.phones img:nth-child(2) { position: relative; z-index: 1; }
-.phones img:nth-child(3) { transform: translateX(-10%); }
-.pshots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; }
-.pshots figure { margin: 0; }
-.pshots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 22px; }
-.pshots figcaption { color: var(--muted); font-size: 14px; margin-top: 12px; }
-.pshots + .note { margin-top: 28px; }
+/* Silai Rahm skrinshotlari: bosh qismda aylantiriladigan halqa (site.js). --d - markazdan necha qadam, --a - uning moduli */
+.pcar { min-width: 0; text-align: center; }
+.pc-stage { display: grid; justify-items: center; overflow: hidden; padding: 12px 0 28px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.pc-stage.drag { cursor: grabbing; }
+.pc-stage img { grid-area: 1 / 1; width: clamp(170px, 42%, 236px); height: auto; border: 5px solid #0c0f0d; border-radius: 26px; box-shadow: 0 0 0 1px rgba(233,196,106,.45), 0 14px 26px rgba(0,0,0,.45);
+  transform: translateX(calc(var(--d) * 76%)) scale(calc(1 - var(--a) * .18)); opacity: calc(1.6 - var(--a) * .85); transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .45s; }
+.pc-stage.drag img { transition: none; }
+.pc-bar { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.pc-bar[hidden], .pc-dots[hidden] { display: none; }
+.pc-bar button { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid rgba(233,196,106,.5); border-radius: 50%; background: rgba(233,196,106,.1); color: #f0d38a; cursor: pointer; transition: background .2s; }
+.pc-bar button:hover { background: rgba(233,196,106,.28); }
+.pc-cap { flex: 0 1 270px; min-height: 2.8em; margin: 0; display: grid; place-items: center; color: var(--ink); font-size: 15px; line-height: 1.4; }
+.pc-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.pc-dots i { width: 7px; height: 7px; border-radius: 4px; background: rgba(255,255,255,.28); transition: width .25s, background .25s; }
+.pc-dots i.on { width: 20px; background: #e9c46a; }
+.pc-note { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
 .howvid.last { margin-bottom: 0; }
 
 /* Sotib olish */
@@ -441,9 +446,6 @@ video { position: relative; z-index: 13; }
   .wrap { padding: 0 20px; }
   .cards, .why, .products { grid-template-columns: 1fr; }
   .shots2, .howvid, .promo-box { grid-template-columns: 1fr; }
-  .pshots { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
-  .phones { max-width: 460px; margin: 0 auto; }
-  .phones img { border-width: 4px; border-radius: 18px; }
   .promo-strip { font-size: 13px; }
   .promo-sec { padding-top: 36px; } .promo-box { padding: 28px 22px; }
   .howvid .vid { width: 100%; max-width: 360px; margin: 0 auto; }

@@ -3,6 +3,8 @@
 const fs = require("fs");
 const path = require("path");
 const { CFG, T, CAD_PARTS, CAD_CMDS } = require("./content");
+// style.css / site.js o'zgarsa manzili ham o'zgaradi: yangi sahifa brauzer keshidagi eski uslub bilan ochilib qolmasin
+const ver = f => "?v=" + require("crypto").createHash("sha1").update(fs.readFileSync(path.join(__dirname, "..", "assets", f), "utf8").replace(/\r/g, "")).digest("hex").slice(0, 8);
 
 const ROOT = path.join(__dirname, "..");
 const LANGS = ["uz", "ru", "en", "tg"];
@@ -48,8 +50,8 @@ ${page === "404.html" ? '<meta name="robots" content="noindex">' : `<link rel="c
 ${alt}`}
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}${PROMO ? `if(Date.now()<${PROMO})document.documentElement.classList.add("promo")` : ""}</script>
-<link rel="stylesheet" href="/assets/style.css">
-<script defer src="/assets/site.js"${CFG.stats ? ` data-stats="${CFG.stats}"` : ""}></script>
+<link rel="stylesheet" href="/assets/style.css${ver("style.css")}">
+<script defer src="/assets/site.js${ver("site.js")}"${CFG.stats ? ` data-stats="${CFG.stats}"` : ""}></script>
 ${CFG.cfBeacon ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CFG.cfBeacon}"}'></script>
 ` : ""}</head>
 <body>`;
@@ -407,7 +409,15 @@ function silaiPage(l) {
 </div>
 <p class="note">${esc(p.note)}</p>
 </div>
-<figure class="phones" role="img" aria-label="${esc(p.bannerAlt)}">${["remind", "home", "dark"].map(n => `<img src="/assets/img/silairahm_${n}.webp" alt="" width="540" height="1168">`).join("")}</figure>
+<div class="pcar" role="group" aria-label="${esc(p.bannerAlt)}">
+<div class="pc-stage">${["home", "tree", "remind", "holiday", "around", "list", "growth", "dark"].map((n, i, a) => {
+  const d = i > a.length / 2 ? i - a.length : i; // markazdan necha qadam (halqa bo'ylab)
+  return `<img src="/assets/img/silairahm_${n}.webp" alt="${esc(p.shots[i])}" width="540" height="1168" draggable="false" style="--d:${d};--a:${Math.abs(d)};z-index:${9 - Math.abs(d)}"${i ? ' aria-hidden="true"' : ""}>`;
+}).join("")}</div>
+<div class="pc-bar" hidden><button type="button" class="pc-prev" aria-label="${esc(t.ui.prev)}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="pc-cap" aria-live="polite">${esc(p.shots[0])}</p><button type="button" class="pc-next" aria-label="${esc(t.ui.next)}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="pc-dots" hidden aria-hidden="true">${p.shots.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>
+${p.shotsNote ? `<p class="pc-note">${esc(p.shotsNote)}</p>` : ""}
+</div>
 </div></section>
 <section class="stats"><div class="wrap"><ul>${p.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div></section>
 
@@ -426,13 +436,6 @@ function silaiPage(l) {
 <figure class="vid"><video controls playsinline preload="none" poster="/assets/video/silai_reklama_${p.video}.jpg" width="720" height="1280" aria-label="Silai Rahm — ${esc(p.videoH)}"><source src="/assets/video/silai_reklama_${p.video}.mp4" type="video/mp4"></video></figure>
 <div><ol class="steps">${p.how.map(([h, x]) => `<li><h3>${esc(h)}</h3><p>${esc(x)}</p></li>`).join("")}</ol>${p.videoNote ? `<p class="note">${esc(p.videoNote)}</p>` : ""}</div>
 </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-<h2 class="left">${esc(p.shotsH)}</h2>
-<div class="pshots">
-${["home", "tree", "remind", "holiday", "around", "list", "growth", "dark"].map((n, i) => `<figure><a href="/assets/img/silairahm_${n}.webp" target="_blank"><img src="/assets/img/silairahm_${n}.webp" alt="${esc(p.shots[i])}" width="540" height="1168" loading="lazy"></a><figcaption>${esc(p.shots[i])}</figcaption></figure>`).join("\n")}
-</div>${p.shotsNote ? `<p class="note">${esc(p.shotsNote)}</p>` : ""}
 </div></section>
 
 <section class="sec alt"><div class="wrap buy">

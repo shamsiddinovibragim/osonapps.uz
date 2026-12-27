@@ -16,6 +16,46 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     sn.forEach(function (a) { var s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
   }
+  // Aylantiriladigan skrinshotlar (.pcar): tugma, yon rasmni bosish, surish (barmoq / sichqoncha), klaviatura
+  document.querySelectorAll(".pcar").forEach(function (c) {
+    var st = c.querySelector(".pc-stage"), im = [].slice.call(st.querySelectorAll("img")), n = im.length;
+    var cap = c.querySelector(".pc-cap"), dots = c.querySelectorAll(".pc-dots i"), cur = 0, x0 = null, dx = 0, w = 1;
+    function off(i, pos) { return ((i - pos) % n + n * 1.5) % n - n / 2; }
+    function place(pos) {
+      im.forEach(function (g, i) {
+        var d = off(i, pos), a = Math.abs(d);
+        g.style.setProperty("--d", d); g.style.setProperty("--a", a); g.style.zIndex = Math.round(90 - a * 10);
+      });
+    }
+    function go(k) {
+      cur = (k % n + n) % n; place(cur); cap.textContent = im[cur].alt;
+      im.forEach(function (g, i) { if (i === cur) g.removeAttribute("aria-hidden"); else g.setAttribute("aria-hidden", "true"); });
+      dots.forEach(function (d, i) { d.classList.toggle("on", i === cur); });
+    }
+    c.querySelector(".pc-bar").hidden = c.querySelector(".pc-dots").hidden = false;
+    c.querySelector(".pc-prev").addEventListener("click", function () { go(cur - 1); });
+    c.querySelector(".pc-next").addEventListener("click", function () { go(cur + 1); });
+    c.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") go(cur - 1); else if (e.key === "ArrowRight") go(cur + 1); });
+    st.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      x0 = e.clientX; dx = 0; w = im[cur].getBoundingClientRect().width * .76;
+      try { st.setPointerCapture(e.pointerId); } catch (er) {}
+    });
+    st.addEventListener("pointermove", function (e) {
+      if (x0 === null) return;
+      dx = e.clientX - x0;
+      if (Math.abs(dx) > 4) { st.classList.add("drag"); place(cur - Math.max(-1.4, Math.min(1.4, dx / w))); }
+    });
+    function end(e) {
+      if (x0 === null) return;
+      x0 = null; st.classList.remove("drag");
+      if (e.type === "pointercancel") return go(cur);
+      if (Math.abs(dx) > 4) return go(cur - (Math.abs(dx) > w * .2 ? (dx > 0 ? 1 : -1) : 0));
+      var r = im[cur].getBoundingClientRect(); // surilmadi: yon rasm bosilgan bo'lsa, o'shanga o'tadi
+      go(cur + (e.clientX > r.right ? 1 : e.clientX < r.left ? -1 : 0));
+    }
+    st.addEventListener("pointerup", end); st.addEventListener("pointercancel", end);
+  });
   // Yorug' / qorong'i rejim: tanlov eslab qolinadi (boshlang'ich holatni <head> dagi skript qo'yadi)
   var tb = document.querySelector(".tbtn");
   if (tb) tb.addEventListener("click", function () {

@@ -20,6 +20,7 @@ parol, token, server manzillari, akkaunt ma'lumotlari, egasining shaxsiy ma'lumo
   `robots.txt`, `CNAME` yoziladi. `write()` ichida `/...` havolalar nisbiyga aylantiriladi (404 dan tashqari).
 - `_build/serve.js` — mahalliy ko'rish serveri (:8090, Range so'rovlari bilan — video surish uchun). Yangi fayl turi
   (.webp ...) qo'shilsa, `MIME` ga ham yoz. `write()` `href`, `src`, `poster` dagi `/...` ni nisbiyga aylantiradi.
+- `style.css` / `site.js` havolasiga `build.js` `?v=<hash>` qo'shadi (Pages keshi 10 daqiqa: yangi sahifa eski uslub bilan ochilmasin) — ular o'zgarsa, qayta yig' va hamma HTML'ni commit qil.
 - `assets/style.css` — butun uslub (tashqi shrift / CDN yo'q). Yagona tashqi skript — Cloudflare Web Analytics hisoblagichi
   (`CFG.cfBeacon`, `head()` da; cookie'siz). localhost'da konsolda CORS xatosi chiqadi — bu normal, faqat osonapps.uz sanaladi. `assets/site.js` — mobil menyu, mavzu tugmasi, til ro'yxatini yopish, ichki menyuda joriy
   bo'limni belgilash, bir vaqtda bitta video, tashrif signali (`ping`, faqat osonapps.uz da), til tanlovini eslab qolish,
@@ -85,7 +86,7 @@ Boshqa kompaniyalarning logosi, shrifti, matni, rasmlari **ko'chirilmaydi**.
 - Komponentlar: `.blueprint` (chizma qog'ozi bloki: xira to'r), `.eyebrow`, `.stats`, `.cards` (`.code` АР/КЖ...), `.cadwin` (ko'rgazma ramkasi), `.tabs` (JS'siz radio, faol — sariq
   pill), `.why`, `.steps`, `.dlbox`, `.buy` + `.mods`, `.faq details`, `.contacts`, `.band` (CTA lenta), `.products`
   (rasmli kartalar, `.pname`), `.foot` (4 ustun); OsonPDF: `.ribbon` (lenta skrinshoti), `.lic` (litsenziya shartlari);
-  OsonCAD: `.videos` / `.vid` (video kartalar); Silai Rahm: `.quote` (iqtibos), `.code.emo` (emoji nishon), `.phones` (bosh qismda uch telefon), `.pshots` (skrinshotlar galereyasi); AimPad: `.shots2` (ikki skrinshot); bosh sahifada
+  OsonCAD: `.videos` / `.vid` (video kartalar); Silai Rahm: `.quote` (iqtibos), `.code.emo` (emoji nishon), `.pcar` (bosh qismda, yuklab olish yonida aylantiriladigan skrinshotlar - site.js; foydalanuvchi tanlovi: pastga uzun rasm qatori qo'yilmaydi); AimPad: `.shots2` (ikki skrinshot); bosh sahifada
   `.pimg.banner` (Play banneri bilan karta), `.product.wide` — OsonBIM kartasi butun qatorda (qolganlari 2 ustun). Chizmalar (oq fonda qora PNG): qorong'ida `invert` + `screen`,
   yorug'da asl holida + `multiply`.
 - Tugmalar: `.btn` — qorong'ida oq, yorug'da qora; `.btn.outline`, `.big` / `.sm`. Rangli to'liq tugma ishlatilmaydi.

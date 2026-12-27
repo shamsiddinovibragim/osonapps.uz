@@ -36,7 +36,7 @@ const T = {
   uz: {
     name: "O'zbekcha", htmlLang: "uz",
     beta: "Sayt beta versiyada ishlamoqda — xato yoki kamchilik ko'rsangiz, bizga yozing.", betaShort: "Sayt beta versiyada", betaLink: "Yozish",
-    ui: { menu: "Menyu", lang: "Til", theme: "Yorug' / qorong'i rejim" },
+    ui: { prev: "Oldingi rasm", next: "Keyingi rasm", menu: "Menyu", lang: "Til", theme: "Yorug' / qorong'i rejim" },
     nav: { home: "Bosh sahifa", cad: "OsonCAD", pdf: "OsonPDF", features: "Imkoniyatlar", install: "O'rnatish", buy: "Sotib olish", faq: "Savollar", video: "Videolar", contact: "Aloqa" },
     home: {
       title: "Oson — loyihachilar uchun qulay dasturlar",
@@ -255,7 +255,7 @@ const T = {
       video: "uz", videoNote: "", // assets/video/silai_reklama_<uz|ru>
       videoH: "Qanday ishlaydi",
       how: [["Shajarangizni tuzing","Ota va ona tomonini bitta daraxtga kiriting. Ilova har bir odam sizga kim bo'lishini ko'rsatadi."],["Har hafta eslatma keladi","Ilova navbatdagi qarindoshingizni tanlab, hol-ahvol so'rashni eslatadi. Kun va sonini o'zingiz belgilaysiz."],["Bir tugma bilan bog'laning","Qo'ng'iroq qiling yoki tayyor iliq xabarni SMS, WhatsApp yoki Telegram orqali yuboring."],["Daraxtingiz o'sadi","Har bir bog'lanishdan silai rahm daraxti barg yozadi, gullaydi va meva beradi."]],
-      shotsH: "Ilovaning yangi ko'rinishi", shotsNote: "",
+      shotsNote: "",
       shots: ["Bosh sahifa: kunning hadisi va bu oyning daraxti","Shajara: har bir oila rangli ramkada","Haftalik eslatma: qo'ng'iroq yoki xabar","Bayram tabriklari: hammasi bir joyda","Atrofim: ota-ona, turmush o'rtog'i, farzandlar","Ro'yxat: avlodlar tartib bilan","Silai rahm daraxti va bu haftaning qarindoshlari","Tungi rejim"],
     },
     // AimPad (Android) - Play do'kon matnlari asosida
@@ -303,7 +303,7 @@ const T = {
   ru: {
     name: "Русский", htmlLang: "ru",
     beta: "Сайт работает в бета-версии — если заметите ошибку или неточность, напишите нам.", betaShort: "Сайт в бета-версии", betaLink: "Написать",
-    ui: { menu: "Меню", lang: "Язык", theme: "Светлая / тёмная тема" },
+    ui: { prev: "Предыдущий снимок", next: "Следующий снимок", menu: "Меню", lang: "Язык", theme: "Светлая / тёмная тема" },
     nav: { home: "Главная", cad: "OsonCAD", pdf: "OsonPDF", features: "Возможности", install: "Установка", buy: "Купить", faq: "Вопросы", video: "Видео", contact: "Контакты" },
     home: {
       title: "Oson — удобные программы для проектировщиков",
@@ -522,7 +522,7 @@ const T = {
       video: "ru", videoNote: "", // assets/video/silai_reklama_<uz|ru>
       videoH: "Как это работает",
       how: [["Составьте древо","Внесите родню по отцу и по матери в одно древо. Приложение покажет, кем вам приходится каждый человек."],["Каждую неделю — напоминание","Приложение выбирает очередного родственника и напоминает узнать, как у него дела. Дни и количество задаёте вы."],["Свяжитесь одним нажатием","Позвоните или отправьте готовое тёплое сообщение через SMS, WhatsApp или Telegram."],["Ваше дерево растёт","С каждым разговором дерево силаи рахм распускает листья, цветёт и приносит плоды."]],
-      shotsH: "Новый вид приложения", shotsNote: "На снимках — узбекский интерфейс.",
+      shotsNote: "На снимках — узбекский интерфейс.",
       shots: ["Главная: хадис дня и дерево этого месяца","Древо: каждая семья в своей цветной рамке","Напоминание недели: звонок или сообщение","Поздравления с праздниками в одном месте","Мой круг: родители, супруг, дети","Список: поколения по порядку","Дерево силаи рахм и родственники этой недели","Тёмная тема"],
     },
     // AimPad (Android) - Play do'kon matnlari asosida
@@ -570,7 +570,7 @@ const T = {
   en: {
     name: "English", htmlLang: "en",
     beta: "This site is in beta — if you spot a bug or a mistake, please let us know.", betaShort: "The site is in beta", betaLink: "Write to us",
-    ui: { menu: "Menu", lang: "Language", theme: "Light / dark mode" },
+    ui: { prev: "Previous screenshot", next: "Next screenshot", menu: "Menu", lang: "Language", theme: "Light / dark mode" },
     nav: { home: "Home", cad: "OsonCAD", pdf: "OsonPDF", features: "Features", install: "Install", buy: "Buy", faq: "FAQ", video: "Videos", contact: "Contact" },
     home: {
       title: "Oson — handy software for designers",
@@ -789,7 +789,7 @@ const T = {
       video: "ru", videoNote: "The video is in Russian.", // assets/video/silai_reklama_<uz|ru>
       videoH: "How it works",
       how: [["Build your tree","Add your father's and mother's side to one tree. The app shows how each person is related to you."],["Get a reminder every week","The app picks the next relative and reminds you to ask how they are. You choose the days and how many."],["Get in touch with one tap","Call, or send a ready warm message by SMS, WhatsApp or Telegram."],["Watch your tree grow","With every contact your silai rahm tree leafs, blossoms and bears fruit."]],
-      shotsH: "The app's new look", shotsNote: "The screenshots show the Uzbek interface.",
+      shotsNote: "The screenshots show the Uzbek interface.",
       shots: ["Home: hadith of the day and this month's tree","Family tree: each family in its own coloured frame","Weekly reminder: call or message","Holiday greetings, all in one place","Around me: parents, spouse, children","List: generations in order","Your silai rahm tree and this week's relatives","Dark mode"],
     },
     // AimPad (Android) - Play do'kon matnlari asosida
@@ -837,7 +837,7 @@ const T = {
   tg: {
     name: "Тоҷикӣ", htmlLang: "tg",
     beta: "Сайт дар версияи бета кор мекунад — агар хато ё камбудӣ бинед, ба мо нависед.", betaShort: "Сайт дар версияи бета", betaLink: "Навиштан",
-    ui: { menu: "Меню", lang: "Забон", theme: "Ҳолати равшан / торик" },
+    ui: { prev: "Сурати қаблӣ", next: "Сурати навбатӣ", menu: "Меню", lang: "Забон", theme: "Ҳолати равшан / торик" },
     nav: { home: "Асосӣ", cad: "OsonCAD", pdf: "OsonPDF", features: "Имкониятҳо", install: "Насб", buy: "Харидан", faq: "Саволҳо", video: "Видеоҳо", contact: "Тамос" },
     home: {
       title: "Oson — барномаҳои қулай барои лоиҳакашон",
@@ -1056,7 +1056,7 @@ const T = {
       video: "ru", videoNote: "Видео бо забони русӣ.", // assets/video/silai_reklama_<uz|ru>
       videoH: "Чӣ тавр кор мекунад",
       how: [["Шаҷараатонро созед","Хешовандони падарӣ ва модариро ба як дарахт дохил кунед. Барнома нишон медиҳад, ки ҳар кас ба шумо кӣ мешавад."],["Ҳар ҳафта ёдоварӣ меояд","Барнома хешованди навбатиро интихоб карда, ҳолпурсиро ёдрас мекунад. Рӯз ва шумораро худатон муайян мекунед."],["Бо як тугма робита кунед","Занг занед ё паёми гарми тайёрро бо SMS, WhatsApp ё Telegram фиристед."],["Дарахтатон месабзад","Аз ҳар робита дарахти силаи раҳм барг мекунад, гул мекунад ва мева медиҳад."]],
-      shotsH: "Намуди нави барнома", shotsNote: "Дар суратҳо интерфейси ӯзбекӣ нишон дода шудааст.",
+      shotsNote: "Дар суратҳо интерфейси ӯзбекӣ нишон дода шудааст.",
       shots: ["Саҳифаи асосӣ: ҳадиси рӯз ва дарахти ин моҳ","Шаҷара: ҳар оила дар чорчӯбаи ранга","Ёдоварии ҳафта: занг ё паём","Табрикоти идона дар як ҷо","Атрофи ман: падару модар, ҳамсар, фарзандон","Рӯйхат: наслҳо бо тартиб","Дарахти силаи раҳм ва хешовандони ин ҳафта","Реҷаи шабона"],
     },
     // AimPad (Android) - Play do'kon matnlari asosida
