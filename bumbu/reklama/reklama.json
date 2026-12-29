@@ -1,11 +1,12 @@
 {
   "yangilash": "https://osonapps.uz/bumbu/reklama/reklama.json",
+  "sana": "2026-12-28 19:23:18",
   "soniya": 7,
   "reklamalar": [
-    { "nomi": "Oson Apps", "shior": "Foydali dasturlar bir joyda", "belgi": "oson-apps.png", "rang1": "#0f3a5c", "rang2": "#2f8fe0", "sayt": "osonapps.uz" },
-    { "nomi": "OsonCAD", "shior": "AutoCAD uchun qulay plagin", "belgi": "oson-cad.png", "rang1": "#0b1117", "rang2": "#1f5f8b", "sayt": "osonapps.uz/cad" },
-    { "nomi": "OsonPDF", "shior": "Chizmalar bir bosishda PDF", "belgi": "oson-pdf.png", "rang1": "#2a0b0d", "rang2": "#8e2023", "sayt": "osonapps.uz/pdf" },
-    { "nomi": "OsonBIM", "shior": "Bino loyihalash. Tez orada", "belgi": "oson-bim.png", "rang1": "#0a1633", "rang2": "#173f9c", "sayt": "osonapps.uz/bim" },
-    { "nomi": "AimPad", "shior": "Telefon o'yinlari klaviatura va sichqonchada", "belgi": "aimpad.png", "rang1": "#5a2305", "rang2": "#d9640f", "sayt": "osonapps.uz/aimpad" }
+    {"nomi":"Oson Apps","shior":"Foydali dasturlar bir joyda","belgi":"oson-apps.png","rang1":"#0f3a5c","rang2":"#2f8fe0","sayt":"osonapps.uz"},
+    {"nomi":"OsonCAD","shior":"AutoCAD uchun qulay plagin","belgi":"oson-cad.png","rang1":"#0b1117","rang2":"#1f5f8b","sayt":"osonapps.uz/cad"},
+    {"nomi":"OsonPDF","shior":"Chizmalar bir bosishda PDF","belgi":"oson-pdf.png","rang1":"#2a0b0d","rang2":"#8e2023","sayt":"osonapps.uz/pdf"},
+    {"nomi":"OsonBIM","shior":"Bino loyihalash. Tez orada","belgi":"osonbim-3cbe0c12.png","rang1":"#0a1633","rang2":"#173f9c","sayt":"osonapps.uz/bim"},
+    {"nomi":"AimPad","shior":"Telefon o'yinlari klaviatura va sichqonchada","belgi":"aimpad.png","rang1":"#5a2305","rang2":"#d9640f","sayt":"osonapps.uz/aimpad"}
   ]
 }
