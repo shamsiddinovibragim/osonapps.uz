@@ -3,7 +3,7 @@
 "Oson" dasturlari oilasining rasmiy sayti: **OsonCAD** (AutoCAD plagini), **OsonPDF** (AutoCAD plagini),
 **OsonBIM** (Windows uchun mustaqil BIM dasturi, ishlab chiqilmoqda),
 **Silai Rahm** (Android ilova: oila shajarasi va qarindoshlar bilan bog'lanish eslatmasi, Google Play'da) va **AimPad**
-(Android ilova: o'yinlarda klaviatura / sichqoncha / gamepad'ni ekranga teginishga aylantiradi; Google Play'da) va **BUMBU** (Windows uchun bepul poyga o'yini, tez orada). Asosiy maqsad — Telegram
+(Android ilova: o'yinlarda klaviatura / sichqoncha / gamepad'ni ekranga teginishga aylantiradi; Google Play'da) va **BUMBU** (Windows uchun bepul poyga o'yini). Asosiy maqsad — Telegram
 bloklangan mamlakatlardagi (Rossiya va b.) foydalanuvchilar ham dasturni yuklab olishi, ma'lumot olishi va sotib olish
 uchun bog'lanishi. Foydalanuvchiga **o'zbekcha (lotin)**, qisqa javob ber. Kod izohlari o'zbekcha.
 
@@ -115,7 +115,7 @@ Boshqa kompaniyalarning logosi, shrifti, matni, rasmlari **ko'chirilmaydi**.
   o'zingdan yozma — faqat do'kon matnidagisi (tojikchasi tarjima, foydalanuvchi tekshiradi).
 - OsonBIM: `CFG.bimDownload` bo'sh — "Tez orada" (yuklab olish yo'q); manzil yozilsa, tugmalar o'zi chiqadi. Faqat loyihada ishlashi tekshirilgan imkoniyatlar yoziladi,
   boshqa BIM dasturlari nomi (solishtirish ham) yozilmaydi.
-- BUMBU: `CFG.bumbuDownload` bo'sh — "Tez orada"; manzil yozilsa tugmalar o'zi chiqadi. Real mashina markalari yozilmaydi; sinalmagan narsa (geympad, minimal talablar) yozilmaydi.
+- BUMBU: `CFG.bumbuDownload` bo'sh — "Tez orada"; manzil yozilsa tugmalar o'zi chiqadi. Hozir `dl.osonapps.uz/bumbu` (GitHub Releases, `osonapps/bumbu`, oxirgi reliz). Real mashina markalari yozilmaydi; sinalmagan narsa (geympad, minimal talablar) yozilmaydi.
 - AimPad: matnlar Play do'kon tavsifidan. O'yin nomlari / logotiplari yozilmaydi; "cheat", "aimbot" kabi so'zlar ishlatilmaydi;
   "Muhim" bo'limidagi ogohlantirish (o'yin qoidalari, javobgarlik) olib tashlanmaydi. Faqat Google Play havolasi (`CFG.aimpadPlay`; bo'sh bo'lsa — "Tez orada").
 - OsonCAD versiyasi saytda **botda chop etilgan** versiya bilan bir xil bo'lsin (yuklab olish aynan shuni beradi).

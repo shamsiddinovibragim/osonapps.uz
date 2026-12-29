@@ -22,7 +22,7 @@ const CFG = {
   // OsonBIM yuklab olish manzili; bo'sh bo'lsa "Tez orada" ko'rsatiladi
   bimDownload: "",
   // BUMBU (Windows o'yini) yuklab olish manzili; bo'sh bo'lsa "Tez orada" ko'rsatiladi
-  bumbuDownload: "",
+  bumbuDownload: "https://dl.osonapps.uz/bumbu",
   // Silai Rahm (Android) Google Play sahifasi
   silaiPlay: "https://play.google.com/store/apps/details?id=uz.silairahm.app",
   // AimPad (Android) Google Play sahifasi; bo'sh bo'lsa "Tez orada" ko'rsatiladi
@@ -195,7 +195,7 @@ const T = {
     // BUMBU (Windows, poyga o'yini) - faktlar o'yinning o'z matnlaridan
     bumbu: {
       title: "BUMBU — kompyuter uchun bepul poyga o'yini (Windows)",
-      desc: "BUMBU: Windows uchun bepul poyga o'yini. 27 ta mashina, 7 ta trassa, botlar bilan yoki bitta Wi-Fi'da 8 kishigacha. O'zbek, rus va ingliz tilida. Tez orada chiqadi.",
+      desc: "BUMBU: Windows uchun bepul poyga o'yini. 27 ta mashina, 7 ta trassa, botlar bilan yoki bitta Wi-Fi'da 8 kishigacha. O'zbek, rus va ingliz tilida.",
       h1: "Shahar ko'chalarida <span>tungi poyga</span>",
       lead: "BUMBU — Windows uchun bepul poyga o'yini. Botlarga qarshi yoki bitta Wi-Fi'dagi do'stlaringiz bilan poyga qilasiz: drift, nitro, raketa va qalqon bilan.",
       soon: "Tez orada chiqadi",
@@ -220,7 +220,7 @@ const T = {
       readyH: "Yuklab olishdan oldin",
       readyText: "ZIP faylni oddiy papkaga oching va BUMBU.exe ni ishga tushiring. Windows birinchi marta ogohlantirishi mumkin, chunki faylda hali kod imzosi yo'q.",
       ask: "Telegram'da yozish",
-      status: ["O'rnatilmaydi: ZIP fayl ochiladi va BUMBU.exe ishga tushiriladi. Diskda taxminan 450 MB joy kerak.","Interfeys o'zbek, rus va ingliz tilida.","Klaviatura va sichqoncha bilan o'ynaladi.","GTX 1050 videokartasida shahar trassasida Full HD, yuqori sifatda o'rtacha 80–90 FPS. Boshqa kompyuterlarda hali sinalmagan, grafikani pasaytirish mumkin.","Birga o'ynash uchun hamma kompyuter bitta tarmoqda bo'lishi kerak, internet orqali o'yin yo'q.","O'yin anonim hisob yuboradi: ochilgani, necha daqiqa o'ynalgani va versiyasi, davlatni server aniqlaydi. Ism, IP yoki kompyuter raqami saqlanmaydi. Sozlamalarda o'chirish mumkin."],
+      status: ["O'rnatilmaydi: ZIP fayl ochiladi va BUMBU.exe ishga tushiriladi. ZIP hajmi 301 MB, ochilganda diskda taxminan 690 MB joy oladi.","Interfeys o'zbek, rus va ingliz tilida.","Klaviatura va sichqoncha bilan o'ynaladi.","GTX 1050 videokartasida shahar trassasida Full HD, yuqori sifatda o'rtacha 80–90 FPS. Boshqa kompyuterlarda hali sinalmagan, grafikani pasaytirish mumkin.","Birga o'ynash uchun hamma kompyuter bitta tarmoqda bo'lishi kerak, internet orqali o'yin yo'q.","O'yin anonim hisob yuboradi: ochilgani, necha daqiqa o'ynalgani va versiyasi, davlatni server aniqlaydi. Ism, IP yoki kompyuter raqami saqlanmaydi. Sozlamalarda o'chirish mumkin."],
       cardText: "Windows uchun bepul poyga o'yini: 27 ta mashina, 7 ta trassa, botlar bilan yoki bitta Wi-Fi'da 8 kishigacha.",
     },
     // Silai Rahm (Android) - Play do'kon matnlari asosida
@@ -462,7 +462,7 @@ const T = {
     // BUMBU (Windows, poyga o'yini) - faktlar o'yinning o'z matnlaridan
     bumbu: {
       title: "BUMBU — бесплатная гоночная игра для компьютера (Windows)",
-      desc: "BUMBU: бесплатная гоночная игра для Windows. 27 машин, 7 трасс, гонки с ботами или до 8 игроков в одной сети Wi-Fi. На узбекском, русском и английском. Скоро выйдет.",
+      desc: "BUMBU: бесплатная гоночная игра для Windows. 27 машин, 7 трасс, гонки с ботами или до 8 игроков в одной сети Wi-Fi. На узбекском, русском и английском.",
       h1: "Ночные гонки <span>по улицам города</span>",
       lead: "BUMBU — бесплатная гоночная игра для Windows. Соревнуйтесь с ботами или с друзьями в одной сети Wi-Fi: дрифт, нитро, ракеты и щиты.",
       soon: "Скоро выйдет",
@@ -487,7 +487,7 @@ const T = {
       readyH: "Перед скачиванием",
       readyText: "Распакуйте ZIP в обычную папку и запустите BUMBU.exe. При первом запуске Windows может показать предупреждение: у файла пока нет цифровой подписи.",
       ask: "Написать в Telegram",
-      status: ["Без установки: распакуйте ZIP и запустите BUMBU.exe. На диске нужно около 450 МБ.","Интерфейс на узбекском, русском и английском.","Управление с клавиатуры и мыши.","На видеокарте GTX 1050 на городской трассе в Full HD на высоких настройках в среднем 80–90 FPS. На других компьютерах пока не проверяли, графику можно снизить.","Для игры вместе все компьютеры должны быть в одной сети, игры через интернет нет.","Игра отправляет анонимную статистику: факт запуска, минуты в игре и версию, страну определяет сервер. Имя, IP и номер компьютера не сохраняются. Отключается в настройках."],
+      status: ["Без установки: распакуйте ZIP и запустите BUMBU.exe. Размер ZIP — 301 МБ, после распаковки игра занимает около 690 МБ.","Интерфейс на узбекском, русском и английском.","Управление с клавиатуры и мыши.","На видеокарте GTX 1050 на городской трассе в Full HD на высоких настройках в среднем 80–90 FPS. На других компьютерах пока не проверяли, графику можно снизить.","Для игры вместе все компьютеры должны быть в одной сети, игры через интернет нет.","Игра отправляет анонимную статистику: факт запуска, минуты в игре и версию, страну определяет сервер. Имя, IP и номер компьютера не сохраняются. Отключается в настройках."],
       cardText: "Бесплатная гоночная игра для Windows: 27 машин, 7 трасс, с ботами или до 8 игроков в одной сети Wi-Fi.",
     },
     // Silai Rahm (Android) - Play do'kon matnlari asosida
@@ -729,7 +729,7 @@ const T = {
     // BUMBU (Windows, poyga o'yini) - faktlar o'yinning o'z matnlaridan
     bumbu: {
       title: "BUMBU — a free racing game for Windows PC",
-      desc: "BUMBU: a free racing game for Windows. 27 cars, 7 tracks, race against bots or with up to 8 players on the same Wi-Fi. In Uzbek, Russian and English. Coming soon.",
+      desc: "BUMBU: a free racing game for Windows. 27 cars, 7 tracks, race against bots or with up to 8 players on the same Wi-Fi. In Uzbek, Russian and English.",
       h1: "Night racing <span>through the city</span>",
       lead: "BUMBU is a free racing game for Windows. Race against bots or against friends on the same Wi-Fi, with drifting, nitro, rockets and shields.",
       soon: "Coming soon",
@@ -754,7 +754,7 @@ const T = {
       readyH: "Before you download",
       readyText: "Unpack the ZIP into an ordinary folder and run BUMBU.exe. Windows may show a warning the first time, because the file is not code-signed yet.",
       ask: "Write on Telegram",
-      status: ["No installation: unpack the ZIP and run BUMBU.exe. It needs about 450 MB of disk space.","The interface is in Uzbek, Russian and English.","Played with a keyboard and mouse.","80–90 FPS on average on a GTX 1050 on the city track, in Full HD at high settings. It has not been tested on other computers yet, and you can lower the graphics.","To play together, all computers must be on the same network. There is no online play.","The game sends anonymous statistics: that it was opened, minutes played and its version, and the server works out the country. No name, IP address or computer ID is stored. You can turn this off in the settings."],
+      status: ["No installation: unpack the ZIP and run BUMBU.exe. The ZIP is 301 MB and takes about 690 MB on disk once unpacked.","The interface is in Uzbek, Russian and English.","Played with a keyboard and mouse.","80–90 FPS on average on a GTX 1050 on the city track, in Full HD at high settings. It has not been tested on other computers yet, and you can lower the graphics.","To play together, all computers must be on the same network. There is no online play.","The game sends anonymous statistics: that it was opened, minutes played and its version, and the server works out the country. No name, IP address or computer ID is stored. You can turn this off in the settings."],
       cardText: "A free racing game for Windows: 27 cars, 7 tracks, against bots or with up to 8 players on the same Wi-Fi.",
     },
     // Silai Rahm (Android) - Play do'kon matnlari asosida
@@ -996,7 +996,7 @@ const T = {
     // BUMBU (Windows, poyga o'yini) - faktlar o'yinning o'z matnlaridan
     bumbu: {
       title: "BUMBU — бозии ройгони пойга барои компютер (Windows)",
-      desc: "BUMBU: бозии ройгони пойга барои Windows. 27 мошин, 7 трасса, бо ботҳо ё то 8 нафар дар як Wi-Fi. Бо забонҳои ӯзбекӣ, русӣ ва англисӣ. Ба наздикӣ мебарояд.",
+      desc: "BUMBU: бозии ройгони пойга барои Windows. 27 мошин, 7 трасса, бо ботҳо ё то 8 нафар дар як Wi-Fi. Бо забонҳои ӯзбекӣ, русӣ ва англисӣ.",
       h1: "Пойгаи шабона <span>дар кӯчаҳои шаҳр</span>",
       lead: "BUMBU — бозии ройгони пойга барои Windows. Бо ботҳо ё бо дӯстонатон дар як Wi-Fi мусобиқа кунед: дрифт, нитро, ракета ва сипар.",
       soon: "Ба наздикӣ мебарояд",
@@ -1021,7 +1021,7 @@ const T = {
       readyH: "Пеш аз боргирӣ",
       readyText: "Файли ZIP-ро дар папкаи оддӣ кушоед ва BUMBU.exe-ро ба кор андозед. Windows бори аввал метавонад огоҳӣ диҳад, зеро файл ҳоло имзои рақамӣ надорад.",
       ask: "Дар Telegram навиштан",
-      status: ["Насб карда намешавад: ZIP-ро мекушоед ва BUMBU.exe-ро ба кор меандозед. Дар диск тақрибан 450 МБ ҷой лозим аст.","Интерфейс бо забонҳои ӯзбекӣ, русӣ ва англисӣ.","Бо клавиатура ва муш бозӣ мекунед.","Дар видеокартаи GTX 1050 дар трассаи шаҳрӣ бо Full HD ва сифати баланд ба ҳисоби миёна 80–90 FPS. Дар компютерҳои дигар ҳоло санҷида нашудааст, графикаро паст кардан мумкин аст.","Барои якҷоя бозӣ кардан ҳамаи компютерҳо бояд дар як шабака бошанд, бозӣ тавассути интернет нест.","Бозӣ омори беном мефиристад: кушода шудан, дақиқаҳои бозӣ ва версия, кишварро сервер муайян мекунад. Ном, IP ё рақами компютер нигоҳ дошта намешавад. Дар танзимот хомӯш кардан мумкин аст."],
+      status: ["Насб карда намешавад: ZIP-ро мекушоед ва BUMBU.exe-ро ба кор меандозед. Андозаи ZIP 301 МБ, пас аз кушодан дар диск тақрибан 690 МБ ҷой мегирад.","Интерфейс бо забонҳои ӯзбекӣ, русӣ ва англисӣ.","Бо клавиатура ва муш бозӣ мекунед.","Дар видеокартаи GTX 1050 дар трассаи шаҳрӣ бо Full HD ва сифати баланд ба ҳисоби миёна 80–90 FPS. Дар компютерҳои дигар ҳоло санҷида нашудааст, графикаро паст кардан мумкин аст.","Барои якҷоя бозӣ кардан ҳамаи компютерҳо бояд дар як шабака бошанд, бозӣ тавассути интернет нест.","Бозӣ омори беном мефиристад: кушода шудан, дақиқаҳои бозӣ ва версия, кишварро сервер муайян мекунад. Ном, IP ё рақами компютер нигоҳ дошта намешавад. Дар танзимот хомӯш кардан мумкин аст."],
       cardText: "Бозии ройгони пойга барои Windows: 27 мошин, 7 трасса, бо ботҳо ё то 8 нафар дар як Wi-Fi.",
     },
     // Silai Rahm (Android) - Play do'kon matnlari asosida
