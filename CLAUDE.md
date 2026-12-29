@@ -46,7 +46,7 @@ parol, token, server manzillari, akkaunt ma'lumotlari, egasining shaxsiy ma'lumo
 - `bumbu/holat.json` va `bumbu/reklama/` (`reklama.json` + PNG) — **tarqatilgan o'yin nusxalari shu manzillarni o'qiydi** (to'xtatish, yangi versiya, bannerlar): nomi va joyi
   o'zgarmaydi, o'chirilmaydi. Qo'lda qo'yiladi (asli o'yin loyihasida), build tegmaydi. JSON buzuq bo'lmasin; Pages keshi 10 daqiqa.
 - `assets/img/osoncad_lenta_<arch|struct|eng|gp|elec>_<til>.webp` — OsonCAD sahifasi bosh qismidagi lentalar (`lentaWin()` / `.lenta`): plagin tugmalari AutoCAD lenta komponentida
-  (to'q mavzu, 2x, 190px baland), har bo'lim alohida qator, CSS sekin suradi. Foydalanuvchi tanlovi (2026-12-25): yangi rangli 3D belgilar, hozirgisi 0.11.21 dan; belgilar o'zgarsa rasmlar qayta olinadi.
+  (to'q mavzu, 2x, 190px baland), har bo'lim alohida qator, CSS sekin suradi. Foydalanuvchi tanlovi (2026-12-25): yangi rangli 3D belgilar, hozirgisi 0.11.22 dan; belgilar o'zgarsa rasmlar qayta olinadi.
 - `assets/video/` — OsonCAD videolari (vertikal 9:16, yozuvlari o'zbekcha): `cad_bosh_reja`, `cad_fundament`, `cad_yopma`
   (`.mp4` + `.jpg` muqova). Yangi video: ffmpeg bilan 720×1280, H.264 CRF 27, maxrate 1400k, AAC 96k, `+faststart`
   (har biri ~5–8 MB); `<video preload="none" poster>` bilan, OsonCAD sahifasidagi `#video` bo'limiga. OsonPDF videosi — `pdf_reklama_uz` / `pdf_reklama_ru` (`T[l].pdf.video`: uz sahifada o'zbekcha, qolganlarida ruscha; `.howvid`, "3 qadamda PDF" yonida); Silai Rahm videosi — `silai_reklama_uz` / `silai_reklama_ru` (`T[l].silai.video`, xuddi shu tartib).

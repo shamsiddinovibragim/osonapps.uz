@@ -2,8 +2,8 @@
 // Sozlamalar: CFG (versiya, yuklab olish havolasi, aloqa).
 const CFG = {
   domain: "osonapps.uz",
-  cadVersion: "0.11.21",
-  cadDate: "2026-12-25",
+  cadVersion: "0.11.22",
+  cadDate: "2026-12-26",
   // Domen ulangach serverga "api.osonapps.uz" nomi beriladi (bot'siz to'g'ridan-to'g'ri yuklab olish)
   download: "https://api.osonapps.uz/api/download",
   youtube: "https://www.youtube.com/@osoncad",  // OsonCAD kanali (darsliklar); bo'sh bo'lsa ko'rsatilmaydi
